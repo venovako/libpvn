@@ -67,7 +67,8 @@ SOFTWARE.
 #else
 #define FLAG_T fexcept_t
 #endif
-
+#define NAN __builtin_nan("")
+#define INFINITY __builtin_inf()
 #include "pow.h"
 
 // Warning: clang also defines __GNUC__
