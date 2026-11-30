@@ -30,7 +30,9 @@ SOFTWARE.
 
 #include <stdint.h>
 #include <fenv.h> // for fexcept_t, fegetexceptflag, FE_INEXACT
+#ifdef CORE_MATH_SUPPORT_ERRNO
 #include <errno.h>
+#endif
 
 #if (defined(__clang__) && __clang_major__ >= 14) || (defined(__GNUC__) && __GNUC__ >= 14 && __BITINT_MAXWIDTH__ && __BITINT_MAXWIDTH__ >= 128)
 typedef unsigned _BitInt(128) u128;
@@ -324,6 +326,7 @@ cr_hypotl (long double x, long double y)
     exact = 1;
   }
 
+  // eps is not "static const" since we modify it below in some cases
   double eps = 0x1p-53;
 
   /* In the midpoint case, we have hh + ll = (th+1/2)^2 thus

@@ -993,7 +993,7 @@ exp_1 (double *eh, double *el, double rh, double rl, double s) {
          where there might be overflow or not, thus we set eh = el = NaN,
          which will set res_min = res_max = NaN, the comparison
          res_min == res_max will fail: we defer to the 2nd phase. */
-      *eh = *el = __builtin_nan("");
+      *eh = *el = NAN;
     return;
   }
 
@@ -1017,7 +1017,7 @@ exp_1 (double *eh, double *el, double rh, double rl, double s) {
       */
     }
     else /* RHO0 <= rh < RHO1 or s < 0: we defer to the 2nd phase */
-      *eh = *el = __builtin_nan("");
+      *eh = *el = NAN;
     return;
   }
 
@@ -1131,11 +1131,10 @@ static void exp_2 (dint64_t *r, dint64_t *x) {
   r->ex = r->ex + M; /* exact */
 }
 
-/* put in r an approximation of exp(x), for |x| < 744.45,
+/* put in r an approximation of exp(x), for |x| < 1024,
    with relative error < 2^-241.10 */
 static void exp_3 (qint64_t *r, qint64_t *x) {
   qint64_t K, y;
-
 
   /* the following multiplication does not need to be fully accurate,
      since it is only used to round x*2^12/log(2) to the nearest integer k */
@@ -1238,7 +1237,7 @@ exact_pow (double *r, double x, double y, const dint64_t *z,
 {
   int64_t _s = z->sgn ? -1 : 1;
 
-  // Check if x = 2^E
+  // Check if |x| = 2^E
   uint64_t m;
   int64_t E;
   extract (&E, &m, x); /* x = 2^E*m with m odd */
@@ -1249,8 +1248,15 @@ exact_pow (double *r, double x, double y, const dint64_t *z,
 
     if (is_int (G)) {
       *r = z->sgn ? -1.0 : 1.0;
-      int64_t g = (int64_t) G;
-      pow2(r, g);
+      int64_t g;
+      if (G <= -1075) // underflow
+        *r = _s * 0x1p-1074 * 0.5;
+      else if (1024 <= G) // overflow
+        *r = _s * (0x1p1023 + 0x1p1023);
+      else {
+        g = (int64_t) G;
+        pow2(r, g);
+      }
 #ifdef CORE_MATH_SUPPORT_ERRNO
       if (g >= 1024 || g <= -1075)
         errno = ERANGE;
@@ -1553,7 +1559,7 @@ double cr_pow (double x, double y) {
         return 0.0;
 
       if (y > 0.0)
-        return __builtin_inf();
+        return INFINITY;
 
       break;
 
@@ -1577,7 +1583,7 @@ double cr_pow (double x, double y) {
 
         // y is a positive odd integer
         else
-          return -__builtin_inf();
+          return -INFINITY;
       }
 
       // y is a negative even integer or is negative non-integer
@@ -1586,7 +1592,7 @@ double cr_pow (double x, double y) {
 
       // y is a positive even integer or is positive non-integer
       if (y > 0.0)
-        return __builtin_inf();
+        return INFINITY;
 
       break;
     }
@@ -1605,20 +1611,20 @@ double cr_pow (double x, double y) {
         return 0.0;
 
       if (x < -1.0 || 1.0 < x)
-        return __builtin_inf();
+        return INFINITY;
 
       break;
 
     // y = -inf
     case 0xfff0000000000000:
         if (x == 0.0)
-          return __builtin_inf();
+          return INFINITY;
 
       if (x == -1.0 || x == 1.0)
         return 1.0;
 
       if (-1.0 < x && x < 1.0)
-        return __builtin_inf();
+        return INFINITY;
 
       if (x < -1.0 || 1.0 < x)
         return 0.0;
@@ -1647,7 +1653,7 @@ double cr_pow (double x, double y) {
 #ifdef CORE_MATH_SUPPORT_ERRNO
           errno = ERANGE;
 #endif
-          return __builtin_inf();
+          return INFINITY;
         }
 
         // y is a positive odd integer
@@ -1663,7 +1669,7 @@ double cr_pow (double x, double y) {
 #ifdef CORE_MATH_SUPPORT_ERRNO
       errno = ERANGE;
 #endif
-      return __builtin_inf();
+      return INFINITY;
 
     // x = -0.0
     case 0x8000000000000000:
@@ -1677,7 +1683,7 @@ double cr_pow (double x, double y) {
           errno = ERANGE;
 #endif
           feraiseexcept(FE_DIVBYZERO);
-          return -__builtin_inf();
+          return -INFINITY;
         }
 
         // y is a positive odd integer
@@ -1694,7 +1700,7 @@ double cr_pow (double x, double y) {
       errno = ERANGE;
 #endif
       feraiseexcept(FE_DIVBYZERO);
-      return __builtin_inf();
+      return INFINITY;
 
     }
 
@@ -1703,10 +1709,10 @@ double cr_pow (double x, double y) {
       errno = EDOM;
 #endif
       feraiseexcept(FE_INVALID);
-      return __builtin_nan("");
+      return NAN;
     }
 
-    double cs[] = {1.0, -1.0};
+    static const double cs[] = {1.0, -1.0};
 
     // set sign to 1 for y even, to -1 for y odd
     int y_parity = __builtin_fabs (y) >= 0x1p53 ? 0 : ((int64_t) y & 0x1);
@@ -1736,7 +1742,7 @@ double cr_pow (double x, double y) {
      |y| < 2^1014. */
   int ey = (_y.u >> 52) & 0x7ff;
   if (__builtin_expect (ey < 0x36 || ey >= 0x7f5, 0))
-    lh = ll = __builtin_nan("");
+    lh = ll = NAN;
 
   // approximate y * log(x)
   double rh, rl;
@@ -1927,6 +1933,14 @@ double cr_pow (double x, double y) {
      bounded by (1+e1)*(1+e2)-1 with e1=2^-250.74 and e2=2*2^-255,
      which gives a relative error less than 2^-250.59:
      qR = y*log|x| * (1+eps1) with |eps1| < 2^-250.59 */
+
+  // If |qR| >= 1024 we have underflow/overflow
+  if (qR.ex >= 10) {
+#ifdef CORE_MATH_SUPPORT_ERRNO
+    errno = ERANGE; // underflow/overflow
+#endif
+    return (qR.sgn == 0) ? 0x1p1023 + 0x1p1023 : 0x1p-1074 * 0.5;
+  }
 
   qint64_t qZ;
   exp_3 (&qZ, &qR); /* relative error < 2^-241.10:
