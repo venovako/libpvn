@@ -448,12 +448,13 @@ static inline double qint_tod(qint64_t *a) {
     errno = ERANGE; // underflow
 #endif
     switch (fegetround()) {
-    case FE_TONEAREST:
+    case FE_TONEAREST: {
       uint64_t rb, sb;
       rb = (a->hh >> 63);        // only used when ex=64
       sb = (a->hh << 1) || a->hl || a->lh || a->ll; ; // idem
       double ret = (ex > 64 || rb == 0 || sb == 0) ? +0.0 : 0x1p-1074;
       return (a->sgn) ? -ret : ret;
+    }
     case FE_DOWNWARD:
       return (a->sgn) ? -0x1p-1074 : +0.0;
     case FE_UPWARD:

@@ -1250,10 +1250,14 @@ exact_pow (double *r, double x, double y, const dint64_t *z,
     if (is_int (G)) {
       *r = z->sgn ? -1.0 : 1.0;
       int64_t g;
-      if (G <= -1075) // underflow
+      if (G <= -1075) { // underflow
         *r = _s * 0x1p-1074 * 0.5;
-      else if (1024 <= G) // overflow
+        g = -1075;
+      }
+      else if (1024 <= G) { // overflow
         *r = _s * (0x1p1023 + 0x1p1023);
+        g = 1024;
+      }
       else {
         g = (int64_t) G;
         pow2(r, g);
@@ -1940,7 +1944,9 @@ double cr_pow (double x, double y) {
 #ifdef CORE_MATH_SUPPORT_ERRNO
     errno = ERANGE; // underflow/overflow
 #endif
-    return (qR.sgn == 0) ? 0x1p1023 + 0x1p1023 : 0x1p-1074 * 0.5;
+    /* to avoid clang bug 157395, we use if (a) return b; else return c;
+       instead of return (a) ? b : c, where both b and c are evaluated */
+    if (qR.sgn == 0) return 0x1p1023 + 0x1p1023; else return 0x1p-1074 * 0.5;
   }
 
   qint64_t qZ;
