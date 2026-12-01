@@ -8,7 +8,7 @@ int main(int argc, char *argv[])
     return EXIT_FAILURE;
   }
 #ifdef _WIN32
-  (void)printf("QueryPerformanceFrequency: %ld Hz.\n", (long)PVN_FABI(pvn_time_mono_freq,PVN_TIME_MONO_FREQ)());
+  (void)printf("QueryPerformanceFrequency: %lld Hz.\n", PVN_FABI(pvn_time_mono_freq,PVN_TIME_MONO_FREQ)());
 #else /* !_WIN32 */
   (void)printf("%s resolution: %lld ns.\n", ((PVN_CLOCK_MONOTONIC == CLOCK_MONOTONIC) ? "CLOCK_MONOTONIC" : "CLOCK_MONOTONIC_RAW"), pvn_time_mono_res());
   unsigned long long rem = 0ull;
