@@ -4,9 +4,9 @@ CXX=$(COMPILER_PREFIX)aoc++$(COMPILER_SUFFIX)
 FC=$(COMPILER_PREFIX)aof$(COMPILER_SUFFIX)
 ifdef NDEBUG
 PFLAGS=-DNDEBUG=$(NDEBUG)
-CFLAGS=-O$(NDEBUG) -fno-math-errno -fvectorize -fslp-vectorize
-CXXFLAGS=-O$(NDEBUG) -fno-math-errno -fvectorize -fslp-vectorize
-FCFLAGS=-cpp -O$(NDEBUG) -fvectorize -fslp-vectorize
+CFLAGS=-O$(NDEBUG) -fno-math-errno -zopt
+CXXFLAGS=-O$(NDEBUG) -fno-math-errno -zopt
+FCFLAGS=-cpp -O$(NDEBUG) -zopt
 else # DEBUG
 PFLAGS=-DPVN_DEBUG=STDERR_FILENO
 CFLAGS=-Og -g
@@ -16,9 +16,9 @@ endif # ?NDEBUG
 ifeq ($(OS),Linux)
 PFLAGS += -D_GNU_SOURCE -D_LARGEFILE64_SOURCE
 endif # Linux
-CFLAGS += -std=gnu2y -fPIC -pthread
-CXXFLAGS += -std=gnu++2c -fPIC -pthread
-FCFLAGS += -fPIC -pthread -fimplicit-none -fstack-arrays
+CFLAGS += -std=gnu2y -pthread
+CXXFLAGS += -std=gnu++2c -pthread
+FCFLAGS += -pthread -fimplicit-none -fstack-arrays
 ifdef STRICT
 PFLAGS += -DPVN_STRICT=$(STRICT)
 CFLAGS += -ffp-model=strict
