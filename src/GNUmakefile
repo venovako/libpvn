@@ -62,6 +62,7 @@ MKFS=GNUmakefile $(COMPILER).mk
 ifeq ($(findstring 86,$(ARCH)),86)
 ifneq ($(COMPILER),clang)
 ifneq ($(COMPILER),nvc)
+ifneq ($(COMPILER),aoc)
 ifndef QUADMATH
 QMD=$(realpath $(shell $(GCC) -print-file-name=libquadmath.$(DYNAMIC)))
 ifeq ($(QMD),)
@@ -73,6 +74,7 @@ else # QMD
 QUADMATH=$(QMD)
 endif # ?QMD
 endif # !QUADMATH
+endif # !aoc
 endif # !nvc
 endif # !clang
 endif # ?86
@@ -425,7 +427,7 @@ all: $(LIBS) $(EXES)
 	@echo "BUILT: $(LIBS) $(EXES)"
 
 help:
-	@echo $(MAKE) "[COMPILER=clang|gcc|icx|nvc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|clean|help]"
+	@echo $(MAKE) "[COMPILER=clang|gcc|icx|nvc|aoc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|clean|help]"
 
 libpvn.a: $(OBJS) $(MKFS)
 	$(AR) $(ARFLAGS) $@ $(OBJS)
