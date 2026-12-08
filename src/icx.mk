@@ -24,7 +24,6 @@ NATIVE=Host
 endif # !NATIVE
 ifndef MARCH
 MARCH=$(NATIVE)
-# common-avx512 for KNLs
 endif # !MARCH
 PFLAGS += -D_GNU_SOURCE -D_LARGEFILE64_SOURCE
 CFLAGS += -std=gnu2x -fPIC -pthread -mprefer-vector-width=512 -vec-threshold0 -x$(MARCH)

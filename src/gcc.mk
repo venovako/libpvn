@@ -40,9 +40,9 @@ endif # ?STRICT
 else # !STRICT
 CFLAGS += -ffp-contract=fast
 CXXFLAGS += -ffp-contract=fast
-FCFLAGS += -ffp-contract=fast $(shell if [ `$(CC) -dumpversion | cut -f1 -d.` -ge 16 ]; then echo -fcx-method=stdc; fi)
+FCFLAGS += -ffp-contract=fast
 endif # ?STRICT
-FCFLAGS += -fprotect-parens
+FCFLAGS += -fprotect-parens $(shell if [ `$(CC) -dumpversion | cut -f1 -d.` -ge 16 ]; then echo -fcx-method=stdc -funsigned; fi)
 ifndef VECLEN
 CFLAGS += -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer
 CXXFLAGS += -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer

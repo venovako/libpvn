@@ -451,7 +451,7 @@ else # !STATIC
 %.exe : %.c $(HDRS) libpvn.$(DYNAMIC) $(MKFS)
 	$(CC) $(CLFLAGS) -DPVN_TEST=1 $< -o $@ $(LDFLAGS) $(LNKX)
 
-pvn.exe: pvn.c $(HDRS) libpvn.a $(MKFS)
+pvn.exe: pvn.c $(HDRS) libpvn.$(DYNAMIC) $(MKFS)
 	$(CC) $(CLFLAGS) -DPVN_TEST=1 $(NATIVE_MARCH) $< -o $@ $(LDFLAGS) $(LNKX)
 endif # ?STATIC
 
