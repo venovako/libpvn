@@ -50,11 +50,13 @@ endif # ?Darwin
 endif # !GCC
 endif # !gcc
 
+ifeq ($(OS),Darwin)
 ifneq ($(COMPILER),clang)
 ifndef CLANG
 CLANG=clang$(LLVM)
 endif # !CLANG
 endif # !clang
+endif # Darwin
 
 include $(COMPILER).mk
 MKFS=GNUmakefile $(COMPILER).mk

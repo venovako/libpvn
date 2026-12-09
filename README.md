@@ -16,16 +16,16 @@ A `getopt(3)`, `getopt_long(3)`, and `getopt_long_only(3)` implementation for Wi
 Several correctly-rounded mathematical functions provided by the [CORE-MATH](https://core-math.gitlabpages.inria.fr) project are used.
 Their slightly modified implementations are included here, in the `inc` subdirectory.
 
-Some norm-related testers, results, and documentation has been *moved* to the [VecNrmP](https://github.com/venovako/VecNrmP) repository.
+Some norm-related testers, results, and documentation have been *moved* to the [VecNrmP](https://github.com/venovako/VecNrmP) repository.
 
 ## Building
 
 The library has been successfully built using:
 | compiler | `uname` | platform |
 | -------- | ------- | -------- |
-| clang(1) | Darwin  | x86_64   |
-| clang(2) | FreeBSD | arm64    |
-| clang(3) | Linux   | x86_64   |
+| aoc(1)   | Linux   | x86_64   |
+| clang(2) | Darwin  | x86_64   |
+| clang(3) | FreeBSD | arm64    |
 | gcc(4)   | Darwin  | x86_64   |
 | gcc(5)   | FreeBSD | arm64    |
 | gcc(6)   | Linux   | aarch64  |
@@ -36,10 +36,10 @@ The library has been successfully built using:
 | nvc(9)   | Linux   | x86_64   |
 
 Recent versions of the compilers have been provided by or used on:
-1. Homebrew (clang 23.1.4),
-2. FreeBSD (clang 19.1.7),
-3. [AOCC](https://www.amd.com/en/developer/aocc.html) 6.0,
-4. gcc.gnu.org (GCC 16.2.0),
+1. [AOCC](https://www.amd.com/en/developer/aocc.html) 6.0,
+2. Homebrew (clang 23.1.4),
+3. FreeBSD (clang 19.1.7),
+4. [GCC](https://gcc.gnu.org) 16.2.0,
 5. FreeBSD (GCC 14.2.0),
 6. openSUSE Tumbleweed (GCC 16.2.1),
 7. Fedora 45 (GCC 16.2.1),
@@ -78,7 +78,7 @@ Fortran (column-major) array order is assumed for the functions that operate on 
 All functions declared with `PVN_FABI` should be callable from Fortran without an explicit interface, just by declaring them `EXTERNAL`.
 If a Fortran-callable function takes a string as an argument, the string should be nul-terminated (e.g., by appending `c_null_char` to it).
 
-The `MARCH` option can be used to indicate another CPU architecture than `native` (for `clang` and `gcc`) or `Host` (for `icx`).
+The `MARCH` option can be used to indicate a CPU architecture other than `native` (or `Host`, for `icx`).
 
 The `OPENMP` option enables OpenMP:
 - `OPENMP=0` only enables the compiler's OpenMP support,
@@ -88,7 +88,7 @@ The `OPENMP` option enables OpenMP:
 Bear in mind, however, that this will introduce a dependency on the OpenMP runtime library!
 If the [OpenCilk](https://www.opencilk.org) compiler is used, please set `OPENMP=cilk` instead.
 
-If `long double` is not the 128-bit floating-point datatype (e.g., on Intel-compatible hardware), the `PVN_QUADMATH` macro should be set automatically to the name of a library implementing quadruple precision arithmetic, unless `COMPILER=clang` is used.
+If `long double` is not the 128-bit floating-point datatype (e.g., on Intel-compatible hardware), the `PVN_QUADMATH` macro should be set automatically to the name of a library implementing quadruple precision arithmetic, when `gcc` or `icx` are used.
 
 The `SAFE` variable lists, as one or more comma-separated short names, the components for which a safe implementation is requested:
 - `NRM` selects `cr_hypot[f|l]` as the default norm computation backend and turns on the vector sorting before the final reductions where applicable, and
