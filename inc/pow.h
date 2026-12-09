@@ -31,7 +31,8 @@ SOFTWARE.
 #define CR_POW_H
 
 #include <stdint.h>
-
+#define NAN __builtin_nan("")
+#define INFINITY __builtin_inf()
 #ifdef CORE_MATH_SUPPORT_ERRNO
 #include <errno.h>
 #endif
@@ -298,7 +299,7 @@ static inline double dint_tod_subnormal(dint64_t *a, int exact) {
 
  end:
   if (underflow && !exact) {
-    feraiseexcept (FE_UNDERFLOW); // raise underflow
+    feraiseexcept (FE_UNDERFLOW | FE_INEXACT); // raise underflow and inexact
 #ifdef CORE_MATH_SUPPORT_ERRNO
     errno = ERANGE; // underflow
 #endif
@@ -349,7 +350,7 @@ static inline double dint_tod(dint64_t *a, int exact) {
       e.u = ((a->ex + 1023) & 0x7ff) << 52;
   } else { // subnormal case
     if (!exact) {
-      feraiseexcept (FE_UNDERFLOW); // raise underflow
+      feraiseexcept (FE_UNDERFLOW | FE_INEXACT); // raise underflow and inexact
 #ifdef CORE_MATH_SUPPORT_ERRNO
       errno = ERANGE; // underflow
 #endif
@@ -443,7 +444,7 @@ static inline double qint_tod(qint64_t *a) {
     // code adapted from dint_tod_subnormal()
     uint64_t ex = -(1011 + a->ex);
     // in all cases we have underflow
-    feraiseexcept (FE_UNDERFLOW); // raise underflow
+    feraiseexcept (FE_UNDERFLOW | FE_INEXACT); // raise underflow and inexact
 #ifdef CORE_MATH_SUPPORT_ERRNO
     errno = ERANGE; // underflow
 #endif
@@ -496,7 +497,7 @@ static inline double qint_tod(qint64_t *a) {
     else
       e.u = ((a->ex + 1023) & 0x7ff) << 52;
   } else { // subnormal case
-    feraiseexcept (FE_UNDERFLOW); // raise underflow
+    feraiseexcept (FE_UNDERFLOW | FE_INEXACT); // raise underflow and inexact
 #ifdef CORE_MATH_SUPPORT_ERRNO
     errno = ERANGE; // underflow
 #endif

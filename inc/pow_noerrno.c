@@ -67,8 +67,7 @@ SOFTWARE.
 #else
 #define FLAG_T fexcept_t
 #endif
-#define NAN __builtin_nan("")
-#define INFINITY __builtin_inf()
+
 #include "pow.h"
 
 // Warning: clang also defines __GNUC__
@@ -100,6 +99,30 @@ get_flag (void)
   fexcept_t flag;
   fegetexceptflag (&flag, FE_INEXACT | FE_UNDERFLOW);
   return flag;
+#endif
+}
+
+// return non-zero if underflow is set, where flag is the result of get_flag()
+// without calling fegetexceptflag again
+static int
+test_underflow (FLAG_T flag)
+{
+#if defined(__x86_64__)
+  return flag & _MM_EXCEPT_UNDERFLOW;
+#else
+  return flag & FE_UNDERFLOW;
+#endif
+}
+
+// clear underflow
+static void
+clear_underflow (void)
+{
+#if defined(__x86_64__)
+  FLAG_T flag = _mm_getcsr ();
+  if (flag & _MM_EXCEPT_UNDERFLOW) _mm_setcsr (flag ^ _MM_EXCEPT_UNDERFLOW);
+#else
+  feclearexcept (FE_UNDERFLOW);
 #endif
 }
 
@@ -1255,7 +1278,7 @@ exact_pow (double *r, double x, double y, const dint64_t *z,
         g = -1075;
       }
       else if (1024 <= G) { // overflow
-        *r = _s * (0x1p1023 + 0x1p1023);
+        *r = _s * 0x1p1023 + _s * 0x1p1023;
         g = 1024;
       }
       else {
@@ -1407,7 +1430,7 @@ is_exact (double x, double y)
     if (y == 0 || y == 1)
       return 1;
     if (m == 1)
-      return -1074 <= y * e && y * e < 1024;
+      return y <= 1074 && -1074 <= y * e && y * e < 1024;
     // now for y < 0 or 33 < y it cannot be exact
     if (y < 0 || 33 < y)
       return 0;
@@ -1420,7 +1443,7 @@ is_exact (double x, double y)
     for (int i = 2; i < y_int; i++)
       my = my * m;
     // my = m^y
-    t = 64 - __builtin_clzll (m);
+    t = 64 - __builtin_clzll (my);
     // 2^(t-1) <= m^y < 2^t thus 2^(e*y + t - 1) <= |x^y| < 2^(e*y + t)
     int64_t ez = e * y_int + t;
     if (ez <= -1074 || 1024 < ez)
@@ -1734,6 +1757,7 @@ double cr_pow (double x, double y) {
   double lh, ll;
 
   FLAG_T flag = get_flag ();
+  int u0 = test_underflow (flag);
 
   // approximate log(x)
   int cancel = log_1 (&lh, &ll, x);
@@ -1787,6 +1811,10 @@ double cr_pow (double x, double y) {
   if (exact)
     // restore inexact flag
     set_flag (flag);
+
+  // restore underflow flag
+  if (!u0 && res_h == res_h && __builtin_fabs (res_h) >= 0x1p-1022)
+    clear_underflow ();
 
   if (__builtin_expect (res_min == res_max, 1)) {
     /* when res_min * ex is in the subnormal range, exp_1() returns NaN
