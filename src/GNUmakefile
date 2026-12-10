@@ -466,9 +466,9 @@ endif # ?STATIC
 clean:
 	-$(RM) *.exe
 	-$(RM) ../etc/*.exe
-	-$(RM) *.so
-	-$(RM) *.dylib
-	-$(RM) *.a
+	-$(RM) libpvn.so
+	-$(RM) libpvn.dylib
+	-$(RM) libpvn.a
 	-$(RM) *.o
 	-$(RM) *.optrpt
 	-$(RM) ../inc/*.o
