@@ -29,7 +29,22 @@ pvn_lds_t *PVN_FABI(pvn_lds_push_ld,PVN_LDS_PUSH_LD)(const pvn_lds_t *const sp, 
   return (ld ? pvn_lds_push_ld(sp, *ld) : (pvn_lds_t*)NULL);
 }
 
-pvn_lds_t *PVN_FABI(pvn_lds_push_ptr,PVN_LDS_PUSH_PTR)(const pvn_lds_t *const sp, void **const ptr)
+pvn_lds_t *PVN_FABI(pvn_lds_push_ull,PVN_LDS_PUSH_ULL)(const pvn_lds_t *const sp, const unsigned long long *const ull)
+{
+  return (ull ? pvn_lds_push_ull(sp, *ull) : (pvn_lds_t*)NULL);
+}
+
+pvn_lds_t *PVN_FABI(pvn_lds_push_ll,PVN_LDS_PUSH_LL)(const pvn_lds_t *const sp, const long long *const ll)
+{
+  return (ll ? pvn_lds_push_ll(sp, *ll) : (pvn_lds_t*)NULL);
+}
+
+pvn_lds_t *PVN_FABI(pvn_lds_push_d,PVN_LDS_PUSH_D)(const pvn_lds_t *const sp, const double *const d)
+{
+  return (d ? pvn_lds_push_d(sp, *d) : (pvn_lds_t*)NULL);
+}
+
+pvn_lds_t *PVN_FABI(pvn_lds_push_ptr,PVN_LDS_PUSH_PTR)(const pvn_lds_t *const sp, void *const *const ptr)
 {
   return (ptr ? pvn_lds_push_ptr(sp, *ptr) : (pvn_lds_t*)NULL);
 }
@@ -37,6 +52,21 @@ pvn_lds_t *PVN_FABI(pvn_lds_push_ptr,PVN_LDS_PUSH_PTR)(const pvn_lds_t *const sp
 pvn_lds_t *PVN_FABI(pvn_lds_pop_ld,PVN_LDS_POP_LD)(pvn_lds_t *const sp, long double *const ld)
 {
   return pvn_lds_pop_ld(sp, ld);
+}
+
+pvn_lds_t *PVN_FABI(pvn_lds_pop_ull,PVN_LDS_POP_ULL)(pvn_lds_t *const sp, unsigned long long *const ull)
+{
+  return pvn_lds_pop_ull(sp, ull);
+}
+
+pvn_lds_t *PVN_FABI(pvn_lds_pop_ll,PVN_LDS_POP_LL)(pvn_lds_t *const sp, long long *const ll)
+{
+  return pvn_lds_pop_ll(sp, ll);
+}
+
+pvn_lds_t *PVN_FABI(pvn_lds_pop_d,PVN_LDS_POP_D)(pvn_lds_t *const sp, double *const d)
+{
+  return pvn_lds_pop_d(sp, d);
 }
 
 pvn_lds_t *PVN_FABI(pvn_lds_pop_ptr,PVN_LDS_POP_PTR)(pvn_lds_t *const sp, void **const ptr)
