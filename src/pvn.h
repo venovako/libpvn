@@ -309,6 +309,7 @@ EXTERN_C _Float128 strtoflt128 (const char *s, char **sp);
 #include "pvn_ev2.h"
 #include "pvn_fmt.h"
 #include "pvn_jv2.h"
+#include "pvn_lds.h"
 #include "pvn_mem.h"
 #include "pvn_mm2.h"
 #include "pvn_nrm.h"

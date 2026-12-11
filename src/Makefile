@@ -71,6 +71,7 @@ pvn_ev2.c \
 pvn_fmt.c \
 pvn_jv2.c \
 pvn_mem.c \
+pvn_lds.c \
 pvn_mm2.c \
 pvn_nrm.c \
 pvn_ran.c \
@@ -110,6 +111,7 @@ pvn_err.obj \
 pvn_ev2.obj \
 pvn_fmt.obj \
 pvn_jv2.obj \
+pvn_lds.obj \
 pvn_mem.obj \
 pvn_mm2.obj \
 pvn_nrm.obj \
@@ -150,6 +152,7 @@ pvn_err.exe \
 pvn_ev2.exe \
 pvn_fmt.exe \
 pvn_jv2.exe \
+pvn_lds.exe \
 pvn_mem.exe \
 pvn_mm2.exe \
 pvn_nrm.exe \
