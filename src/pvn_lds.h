@@ -147,10 +147,12 @@ PVN_EXTERN_C pvn_lds_t *PVN_FABI(pvn_lds_push_ull,PVN_LDS_PUSH_ULL)(const pvn_ld
 PVN_EXTERN_C pvn_lds_t *PVN_FABI(pvn_lds_push_ll,PVN_LDS_PUSH_LL)(const pvn_lds_t *const sp, const long long *const ll);
 PVN_EXTERN_C pvn_lds_t *PVN_FABI(pvn_lds_push_d,PVN_LDS_PUSH_D)(const pvn_lds_t *const sp, const double *const d);
 PVN_EXTERN_C pvn_lds_t *PVN_FABI(pvn_lds_push_ptr,PVN_LDS_PUSH_PTR)(const pvn_lds_t *const sp, void *const *const ptr);
+PVN_EXTERN_C pvn_lds_t *PVN_FABI(pvn_lds_push_str,PVN_LDS_PUSH_STR)(const pvn_lds_t *const sp, const char *const str, const PVN_STRLENF l_1);
 PVN_EXTERN_C pvn_lds_t *PVN_FABI(pvn_lds_pop_ld,PVN_LDS_POP_LD)(pvn_lds_t *const sp, long double *const ld);
 PVN_EXTERN_C pvn_lds_t *PVN_FABI(pvn_lds_pop_ull,PVN_LDS_POP_ULL)(pvn_lds_t *const sp, unsigned long long *const ull);
 PVN_EXTERN_C pvn_lds_t *PVN_FABI(pvn_lds_pop_ll,PVN_LDS_POP_LL)(pvn_lds_t *const sp, long long *const ll);
 PVN_EXTERN_C pvn_lds_t *PVN_FABI(pvn_lds_pop_d,PVN_LDS_POP_D)(pvn_lds_t *const sp, double *const d);
 PVN_EXTERN_C pvn_lds_t *PVN_FABI(pvn_lds_pop_ptr,PVN_LDS_POP_PTR)(pvn_lds_t *const sp, void **const ptr);
+PVN_EXTERN_C pvn_lds_t *PVN_FABI(pvn_lds_pop_str,PVN_LDS_POP_STR)(pvn_lds_t *const sp, char *const str, const PVN_STRLENF l_1);
 #endif /* __x86_64__ */
 #endif /* !PVN_LDS_H */

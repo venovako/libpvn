@@ -49,6 +49,19 @@ pvn_lds_t *PVN_FABI(pvn_lds_push_ptr,PVN_LDS_PUSH_PTR)(const pvn_lds_t *const sp
   return (ptr ? pvn_lds_push_ptr(sp, *ptr) : (pvn_lds_t*)NULL);
 }
 
+pvn_lds_t *PVN_FABI(pvn_lds_push_str,PVN_LDS_PUSH_STR)(const pvn_lds_t *const sp, const char *const str, const PVN_STRLENF l_1)
+{ // push a Fortran string of at most 64k-1 chars
+  pvn_lds_t *const top = (pvn_lds_t*)malloc(sizeof(pvn_lds_t));
+  if (top) {
+    (top->lh).lo.p = (void*)NULL;
+    const size_t l = (str ? (l_1 & (size_t)0x000000000000FFFFull) : (size_t)0u);
+    if (l && ((top->lh).lo.p = malloc(l)))
+      (void)strncpy((char*)((top->lh).lo.p), str, l);
+    (top->lh).hi = ((((intptr_t)sp >> 4) << 16) | (intptr_t)l);
+  }
+  return top;
+}
+
 pvn_lds_t *PVN_FABI(pvn_lds_pop_ld,PVN_LDS_POP_LD)(pvn_lds_t *const sp, long double *const ld)
 {
   return pvn_lds_pop_ld(sp, ld);
@@ -72,6 +85,24 @@ pvn_lds_t *PVN_FABI(pvn_lds_pop_d,PVN_LDS_POP_D)(pvn_lds_t *const sp, double *co
 pvn_lds_t *PVN_FABI(pvn_lds_pop_ptr,PVN_LDS_POP_PTR)(pvn_lds_t *const sp, void **const ptr)
 {
   return pvn_lds_pop_ptr(sp, ptr);
+}
+
+pvn_lds_t *PVN_FABI(pvn_lds_pop_str,PVN_LDS_POP_STR)(pvn_lds_t *const sp, char *const str, const PVN_STRLENF l_1)
+{ // pop a Fortran string of at most 64k-1 chars
+  pvn_lds_t *top = (pvn_lds_t*)NULL;
+  if (str)
+    (void)memset((void*)str, 0, l_1);
+  if (sp) {
+    if ((sp->lh).lo.p) {
+      const size_t l = pvn_zmin(l_1, (size_t)((sp->lh).hi & (intptr_t)0x000000000000FFFFll));
+      if (str && l)
+        (void)strncpy(str, (const char*)((sp->lh).lo.p), l);
+      free((sp->lh).lo.p);
+    }
+    top = (pvn_lds_t*)(((sp->lh).hi >> 16) << 4);
+    free(sp);
+  }
+  return top;
 }
 #endif /* __x86_64__ */
 #endif /* ?PVN_TEST */

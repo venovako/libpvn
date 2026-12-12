@@ -190,9 +190,9 @@ pvn.dll: $(OBJS) Makefile
 	$(CC) $(CLFLAGS) $< /link /RELEASE /LIBPATH:. pvn.lib
 
 clean:
-	-$(RM) *.exe
+	-$(RM) pvn*.exe
 	-$(RM) *.dll
-	-$(RM) *.lib
+	-$(RM) pvn.lib
 	-$(RM) *.obj
 	-$(RM) ..\inc\*.obj
 	-$(RM) *.optrpt

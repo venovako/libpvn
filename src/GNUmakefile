@@ -465,7 +465,7 @@ endif # ?STATIC
 	$(CC) $(CLFLAGS) $< -o $@ $(LDFLAGS) $(LNKX)
 
 clean:
-	-$(RM) *.exe
+	-$(RM) pvn*.exe
 	-$(RM) ../etc/*.exe
 	-$(RM) libpvn.so
 	-$(RM) libpvn.dylib

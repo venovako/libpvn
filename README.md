@@ -37,7 +37,7 @@ The library has been successfully built using:
 
 Recent versions of the compilers have been provided by or used on:
 1. [AOCC](https://www.amd.com/en/developer/aocc.html) 6.0,
-2. Homebrew (clang 23.1.4),
+2. Homebrew (clang 23.1.7_1),
 3. FreeBSD (clang 19.1.7),
 4. [GCC](https://gcc.gnu.org) 16.2.0,
 5. FreeBSD (GCC 14.2.0),
