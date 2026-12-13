@@ -14,6 +14,8 @@ int main(int argc, char *argv[])
     sp = pvn_lds_pop_ld(sp, &ld);
     (void)printf("%s\n", pvn_xtoa(s, ld));
   }
+  if (!PVN_FABI(pvn_lds_pop_str,PVN_LDS_POP_STR)(PVN_FABI(pvn_lds_push_str,PVN_LDS_PUSH_STR)(sp, strcpy(s, "foo bar"), 3u), s, 31u))
+    (void)printf("%s\n", s);
 #endif /* !_WIN32 || _DLL */
   (void)printf("%zu\n", sizeof(pvn_lds_t));
   return EXIT_SUCCESS;
