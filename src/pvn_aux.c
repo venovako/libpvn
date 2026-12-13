@@ -65,7 +65,7 @@ size_t pvn_gcd(const size_t a, const size_t b)
     bb = b;
   }
   while (bb) {
-    aa = aa - bb;
+    aa -= bb;
     if (aa < bb) {
       const size_t cc = aa;
       aa = bb;
@@ -83,7 +83,7 @@ size_t PVN_FABI(pvn_gcd,PVN_GCD)(const size_t *const a, const size_t *const b)
 size_t pvn_lcm(const size_t a, const size_t b)
 {
   const size_t g = pvn_gcd(a, b);
-  return (g ? ((a / g) * b) : (size_t)0u);
+  return (g ? ((a / g) * b) : g);
 }
 
 size_t PVN_FABI(pvn_lcm,PVN_LCM)(const size_t *const a, const size_t *const b)
@@ -214,47 +214,61 @@ void PVN_FABI(pvn_qsort,PVN_QSORT)(void *const b, const size_t *const n, const s
 
 void* PVN_FABI(pvn_pack80,PVN_PACK80)(long double *const a, const size_t *const n)
 {
-  PVN_ASSERT(!((uintptr_t)a & 1u));
   if (!n)
-    return NULL;
+    return (void*)NULL;
   if (!a || !*n)
     return a;
-  uint16_t *const x = (uint16_t*)a;
+  char *const x = (char*)a;
   for (size_t i = (size_t)1u; i < *n; ++i) {
-    const uint16_t *const s = x + i * 8u;
-    uint16_t *const d = x + i * 5u;
+    const char *const s = x + i * 16u;
+    char *const d = x + i * 10u;
     d[0] = s[0];
     d[1] = s[1];
     d[2] = s[2];
     d[3] = s[3];
     d[4] = s[4];
+    d[5] = s[5];
+    d[6] = s[6];
+    d[7] = s[7];
+    d[8] = s[8];
+    d[9] = s[9];
   }
   return a;
 }
 
 long double* PVN_FABI(pvn_unpack80,PVN_UNPACK80)(void *const a, const size_t *const n)
 {
-  PVN_ASSERT(!((uintptr_t)a & 1u));
   if (!n)
     return (long double*)NULL;
   if (!a || !*n)
     return (long double*)a;
-  uint16_t *const x = (uint16_t*)a;
+  char *const x = (char*)a;
   for (size_t i = *n - (size_t)1u; i >= (size_t)1u; --i) {
-    const uint16_t *const s = x + i * 5u;
-    uint16_t *const d = x + i * 8u;
-    d[0] = s[0];
-    d[1] = s[1];
-    d[2] = s[2];
-    d[3] = s[3];
+    const char *const s = x + i * 10u;
+    char *const d = x + i * 16u;
+    d[15] = '\0';
+    d[14] = '\0';
+    d[13] = '\0';
+    d[12] = '\0';
+    d[11] = '\0';
+    d[10] = '\0';
+    d[9] = s[9];
+    d[8] = s[8];
+    d[7] = s[7];
+    d[6] = s[6];
+    d[5] = s[5];
     d[4] = s[4];
-    d[5] = UINT16_C(0);
-    d[6] = UINT16_C(0);
-    d[7] = UINT16_C(0);
+    d[3] = s[3];
+    d[2] = s[2];
+    d[1] = s[1];
+    d[0] = s[0];
   }
-  x[5] = UINT16_C(0);
-  x[6] = UINT16_C(0);
-  x[7] = UINT16_C(0);
+  x[15] = '\0';
+  x[14] = '\0';
+  x[13] = '\0';
+  x[12] = '\0';
+  x[11] = '\0';
+  x[10] = '\0';
   return (long double*)a;
 }
 
