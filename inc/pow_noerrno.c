@@ -1562,9 +1562,9 @@ double cr_pow (double x, double y) {
          the destination format. This standard does not specify which of the
          input NaNs will provide the payload."
 
-         Returning x+x has the double effect to quiet the signaling bit
-         and to raise the invalid exception if x=sNaN. */
-      return x + x;
+         Returning x + y has the double effect to quiet the signaling bit
+         and to raise the invalid exception if x=sNaN or y=sNaN. */
+      return x + y;
     }
 
     if (__builtin_isnan(y)) {

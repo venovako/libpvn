@@ -19,7 +19,7 @@ int main(int argc, char *argv[])
     (void)printf("%s\n", s);
   return EXIT_SUCCESS;
 #else /* !__x86_64__ */
-  (void)fprintf(stderr, "%s can only be run on x86_64\n", *argv);
+  (void)fprintf(stderr, "%s /%d can only be run on x86_64\n", *argv, (argc - 1));
   return EXIT_FAILURE;
 #endif /* ?__x86_64__ */
 }
