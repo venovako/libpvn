@@ -14,7 +14,7 @@ CXXFLAGS=-Og -g
 FCFLAGS=-cpp -O0 -g -finit-local-zero
 endif # ?NDEBUG
 ifeq ($(OS),Linux)
-PFLAGS += -D_GNU_SOURCE -D_LARGEFILE64_SOURCE
+PFLAGS += -D_GNU_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64
 endif # Linux
 CFLAGS += -std=gnu2y -pthread
 CXXFLAGS += -std=gnu++2c -pthread

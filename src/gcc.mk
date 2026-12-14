@@ -18,7 +18,7 @@ CXXFLAGS=-Og -ggdb3
 FCFLAGS += -Og -ggdb3 -finit-local-zero -finit-derived -fcheck=all
 endif # ?NDEBUG
 ifeq ($(OS),Linux)
-PFLAGS += -D_GNU_SOURCE -D_LARGEFILE64_SOURCE
+PFLAGS += -D_GNU_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64
 endif # Linux
 CFLAGS += -std=gnu$(shell if [ `$(CC) -dumpversion | cut -f1 -d.` -ge 15 ]; then echo 2y; else echo 2x; fi) -fPIC -pthread -fvect-cost-model=unlimited
 CXXFLAGS += -std=gnu++2c -fPIC -pthread -fvect-cost-model=unlimited

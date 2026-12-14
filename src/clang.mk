@@ -17,7 +17,7 @@ CXXFLAGS=-Og -g
 FCFLAGS=-cpp -O0 -g
 endif # ?NDEBUG
 ifeq ($(OS),Linux)
-PFLAGS += -D_GNU_SOURCE -D_LARGEFILE64_SOURCE
+PFLAGS += -D_GNU_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64
 endif # Linux
 CFLAGS += -std=gnu$(shell if [ `$(CC) -dumpversion | cut -f1 -d.` -ge 19 ]; then echo 2y; else echo 18; fi) -fPIC -pthread
 CXXFLAGS += -std=gnu++$(shell if [ `$(CC) -dumpversion | cut -f1 -d.` -ge 19 ]; then echo 2c; else echo 2b; fi) -fPIC -pthread
