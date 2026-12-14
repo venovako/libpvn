@@ -4,20 +4,19 @@
 int main(int argc, char *argv[])
 {
 #ifdef __x86_64__
-#if (!defined(_WIN32) || defined(_DLL))
   pvn_lds_t *sp = (pvn_lds_t*)NULL;
+  char s[31] = { '\0' };
+#if (!defined(_WIN32) || defined(_DLL))
   for (int i = 1; i < argc; ++i)
     sp = pvn_lds_push_ld(sp, pvn_atox(argv[i]));
   long double ld = __builtin_nanl("");
-  char s[31] = { '\0' };
   while (sp) {
     sp = pvn_lds_pop_ld(sp, &ld);
     (void)printf("%s\n", pvn_xtoa(s, ld));
   }
-  if (!PVN_FABI(pvn_lds_pop_str,PVN_LDS_POP_STR)(PVN_FABI(pvn_lds_push_str,PVN_LDS_PUSH_STR)(sp, strcpy(s, "foo bar"), 3u), s, 31u))
-    (void)printf("%s\n", s);
 #endif /* !_WIN32 || _DLL */
-  (void)printf("%zu\n", sizeof(pvn_lds_t));
+  if (!PVN_FABI(pvn_lds_pop_str,PVN_LDS_POP_STR)(PVN_FABI(pvn_lds_push_str,PVN_LDS_PUSH_STR)(sp, strcpy(s, "foobar"), 3u), s, 31u))
+    (void)printf("%s\n", s);
   return EXIT_SUCCESS;
 #else /* !__x86_64__ */
   (void)fprintf(stderr, "%s can only be run on x86_64\n", *argv);
@@ -26,6 +25,8 @@ int main(int argc, char *argv[])
 }
 #else /* !PVN_TEST */
 #ifdef __x86_64__
+static_assert(sizeof(pvn_lds_t) == sizeof(long double), "sizeof(pvn_lds_t) != sizeof(long double)");
+
 pvn_lds_t *PVN_FABI(pvn_lds_push_ld,PVN_LDS_PUSH_LD)(const pvn_lds_t *const sp, const long double *const ld)
 {
   return (ld ? pvn_lds_push_ld(sp, *ld) : (pvn_lds_t*)NULL);
