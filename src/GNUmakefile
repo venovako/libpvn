@@ -269,6 +269,12 @@ PFLAGS += -DPVN_QUADMATH=2
 endif # ?gcc
 endif # QUADMATH
 
+ifneq ($(OS),Linux)
+ifdef SORT
+PFLAGS += -DPVN_SORT=$(SORT)
+endif # SORT
+endif # !Linux
+
 HDRS=$(SRCS:.c=.h)
 OBJS=$(SRCS:.c=.o) $(CR_OBJS)
 EXES=$(SRCS:.c=.exe) ../etc/gen_cbar.exe ../etc/test_vis.exe
@@ -430,7 +436,11 @@ all: $(LIBS) $(EXES)
 	@echo "BUILT: $(LIBS) $(EXES)"
 
 help:
-	@echo $(MAKE) "[COMPILER=clang|gcc|icx|nvc|aoc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|clean|help]"
+ifeq ($(OS),Linux)
+	@echo $(MAKE) "[COMPILER=gcc|clang|icx|nvc|aoc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|clean|help]"
+else # !Linux
+	@echo $(MAKE) "[COMPILER=clang|gcc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [SORT=qsort|psort|heapsort|mergesort] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|clean|help]"
+endif # ?Linux
 
 libpvn.a: $(OBJS) $(MKFS)
 	$(AR) $(ARFLAGS) $@ $(OBJS)

@@ -144,6 +144,10 @@ PVN_EXTERN_C unsigned PVN_FABI(pvn_cilk_nworkers,PVN_CILK_NWORKERS)();
 #error PVN_LF64 already defined
 #endif /* ?PVN_LF64 */
 
+#ifndef PVN_SORT
+#define PVN_SORT qsort
+#endif /* !PVN_SORT */
+
 /* the constants have been taken from the GCC's quadmath.h and modified */
 #ifdef PVN_QUADMATH
 #ifdef __MATHIMF_H_INCLUDED

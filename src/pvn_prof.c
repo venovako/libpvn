@@ -54,7 +54,7 @@ static ssize_t PVN_NO_PROF proct(FILE *const pt, FILE *const bt, FILE *const st,
   addrs[addrc].sym = (char*)NULL;
   addrs[addrc].tot = 0l;
 #endif /* !NDEBUG */
-  qsort(addrs, addrc, sizeof(pvn_addr_rec_x), addr_cmp);
+  PVN_SORT(addrs, addrc, sizeof(pvn_addr_rec_x), addr_cmp);
   pvn_prof_rec_x *profs = (pvn_prof_rec_x*)NULL;
   PVN_SYSP_CALL(profs = (pvn_prof_rec_x*)calloc((size_t)1u, sizeof(pvn_prof_rec_x)));
   size_t profc = (size_t)0u;
