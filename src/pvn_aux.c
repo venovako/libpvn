@@ -268,6 +268,41 @@ long double* PVN_FABI(pvn_unpack80,PVN_UNPACK80)(void *const a, const size_t *co
   return (long double*)a;
 }
 
+char** PVN_FABI(pvn_char_buf_new,PVN_CHAR_BUF_NEW)(const unsigned *const r, const unsigned *const c)
+{
+  if (!r || !*r)
+    return (char**)NULL;
+  if (!c || !*c)
+    return (char**)NULL;
+  size_t s = ((*r + 1u) * sizeof(char*));
+  char **const buf = (char**)malloc(s);
+  if (buf) {
+    s = (*c + 2u);
+    for (unsigned i = 0u; i < *r; ++i) {
+      if (!(buf[i] = (char*)malloc(s))) {
+        for (unsigned j = i; j; )
+          free(buf[--j]);
+        free(buf);
+        return (char**)NULL;
+      }
+      (void)memset(buf[i], ' ', (size_t)*c);
+      buf[i][*c] = '\n';
+      buf[i][*c + 1u] = '\0';
+    }
+    buf[*r] = (char*)NULL;
+  }
+  return buf;
+}
+
+void PVN_FABI(pvn_char_buf_del,PVN_CHAR_BUF_DEL)(char **const buf)
+{
+  if (buf) {
+    for (char **p = buf; *p; ++p)
+      free(buf);
+    free(buf);
+  }
+}
+
 #ifndef _WIN32
 int PVN_FABI(pvn_whoami,PVN_WHOAMI)(const char **const w)
 {
