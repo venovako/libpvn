@@ -75,7 +75,7 @@ CXXFLAGS += -march=$(MARCH)
 FCFLAGS += -march=$(MARCH)
 NATIVE_MARCH=-march=$(NATIVE)
 endif # ?ppc64le
-CFLAGS += -Wall -Wextra -Wno-deprecated -Wno-stringop-truncation
+CFLAGS += -Wall -Wextra -Wno-deprecated -Wno-frame-address -Wno-stringop-truncation
 CXXFLAGS += -Wall -Wextra -Wno-deprecated -Wno-stringop-truncation
 FCFLAGS += -Wno-deprecated
 ifdef SLEEF

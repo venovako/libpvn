@@ -49,6 +49,7 @@ int main(int argc, char *argv[])
 #else /* !_WIN32 */
   const char *w = (const char*)NULL;
   (void)printf("pvn_whoami = %s\n", ((PVN_FABI(pvn_whoami,PVN_WHOAMI)(&w) > 0) ? w : "?"));
+  (void)printf("pvn_call_stack_depth = %u\n", PVN_FABI(pvn_call_stack_depth,PVN_CALL_STACK_DEPTH)());
 #endif /* ?_WIN32 */
   return EXIT_SUCCESS;
 }
@@ -274,6 +275,12 @@ int PVN_FABI(pvn_whoami,PVN_WHOAMI)(const char **const w)
   Dl_info info;
   *w = (dladdr(__builtin_extract_return_addr(__builtin_return_address(0u)), &info) ? info.dli_sname : (const char*)NULL);
   return (*w ? (int)strlen(*w) : -1);
+}
+
+unsigned PVN_FABI(pvn_call_stack_depth,PVN_CALL_STACK_DEPTH)()
+{
+#include "../inc/pvn_aux_csd.c"
+  return UINT_MAX;
 }
 #endif /* !_WIN32 */
 #endif /* ?PVN_TEST */

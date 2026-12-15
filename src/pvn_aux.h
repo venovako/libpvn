@@ -167,5 +167,6 @@ PVN_EXTERN_C long double* PVN_FABI(pvn_unpack80,PVN_UNPACK80)(void *const a, con
 
 #ifndef _WIN32
 PVN_EXTERN_C int PVN_FABI(pvn_whoami,PVN_WHOAMI)(const char **const w);
+PVN_EXTERN_C unsigned PVN_FABI(pvn_call_stack_depth,PVN_CALL_STACK_DEPTH)();
 #endif /* !_WIN32 */
 #endif /* !PVN_AUX_H */
