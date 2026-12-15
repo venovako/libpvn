@@ -2,7 +2,8 @@ OS=$(shell uname)
 
 ifdef STATIC
 ifeq ($(OS),Darwin)
-$(error static linking is not supported on Darwin)
+$(warning static linking is not supported on Darwin)
+override undefine STATIC
 endif # Darwin
 else # !STATIC
 ifeq ($(findstring MINGW64,$(OS)),MINGW64)
@@ -53,7 +54,7 @@ endif # !gcc
 ifeq ($(OS),Darwin)
 ifneq ($(COMPILER),clang)
 ifndef CLANG
-CLANG=clang$(LLVM)
+CLANG=$(LLVM)clang
 endif # !CLANG
 endif # !clang
 endif # Darwin
@@ -439,7 +440,11 @@ help:
 ifeq ($(OS),Linux)
 	@echo $(MAKE) "[COMPILER=gcc|clang|icx|nvc|aoc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|clean|help]"
 else # !Linux
-	@echo $(MAKE) "[COMPILER=clang|gcc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [SORT=qsort|psort|heapsort|mergesort] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|clean|help]"
+ifeq ($(OS),Darwin)
+	@echo $(MAKE) "[COMPILER=clang|gcc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [SORT=qsort|psort|heapsort|mergesort] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [all|clean|help]"
+else # !Darwin
+	@echo $(MAKE) "[COMPILER=clang|gcc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [SORT=qsort|heapsort|mergesort] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|clean|help]"
+endif # ?Darwin
 endif # ?Linux
 
 libpvn.a: $(OBJS) $(MKFS)
