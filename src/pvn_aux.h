@@ -165,8 +165,9 @@ PVN_EXTERN_C void PVN_FABI(pvn_qsort,PVN_QSORT)(void *const b, const size_t *con
 PVN_EXTERN_C void* PVN_FABI(pvn_pack80,PVN_PACK80)(long double *const a, const size_t *const n);
 PVN_EXTERN_C long double* PVN_FABI(pvn_unpack80,PVN_UNPACK80)(void *const a, const size_t *const n);
 
-PVN_EXTERN_C char** PVN_FABI(pvn_char_buf_new,PVN_CHAR_BUF_NEW)(const unsigned *const r, const unsigned *const c);
-PVN_EXTERN_C void PVN_FABI(pvn_char_buf_del,PVN_CHAR_BUF_DEL)(char **const buf);
+PVN_EXTERN_C char** pvn_char_buf_new(const size_t r, const size_t c);
+PVN_EXTERN_C void pvn_char_buf_print(FILE *const f, char **const buf);
+PVN_EXTERN_C void pvn_char_buf_del(char **const buf);
 
 #ifndef _WIN32
 PVN_EXTERN_C int PVN_FABI(pvn_whoami,PVN_WHOAMI)(const char **const w);

@@ -50,7 +50,7 @@ int main(int argc, char *argv[])
   const char *w = (const char*)NULL;
   (void)printf("pvn_whoami = %s\n", ((PVN_FABI(pvn_whoami,PVN_WHOAMI)(&w) > 0) ? w : "?"));
   (void)printf("pvn_call_stack_depth = %u\n", PVN_FABI(pvn_call_stack_depth,PVN_CALL_STACK_DEPTH)());
-  PVN_FABI(pvn_char_buf_del,PVN_CHAR_BUF_DEL)(PVN_FABI(pvn_char_buf_new,PVN_CHAR_BUF_NEW)((const unsigned*)&a, (const unsigned*)&b));
+  pvn_char_buf_del(pvn_char_buf_new(a, b));
 #endif /* ?_WIN32 */
   return EXIT_SUCCESS;
 }
@@ -269,33 +269,38 @@ long double* PVN_FABI(pvn_unpack80,PVN_UNPACK80)(void *const a, const size_t *co
   return (long double*)a;
 }
 
-char** PVN_FABI(pvn_char_buf_new,PVN_CHAR_BUF_NEW)(const unsigned *const r, const unsigned *const c)
+char** pvn_char_buf_new(const size_t r, const size_t c)
 {
-  if (!r || !*r)
+  if (!r || !c)
     return (char**)NULL;
-  if (!c || !*c)
-    return (char**)NULL;
-  size_t s = ((*r + 1u) * sizeof(char*));
+  size_t s = ((r + 1u) * sizeof(char*));
   char **const buf = (char**)malloc(s);
   if (buf) {
-    s = (*c + 2u);
-    for (unsigned i = 0u; i < *r; ++i) {
+    s = (c + 1u);
+    for (size_t i = (size_t)0u; i < r; ++i) {
       if (!(buf[i] = (char*)malloc(s))) {
-        for (unsigned j = i; j; )
+        for (size_t j = i; j; )
           free(buf[--j]);
         free(buf);
         return (char**)NULL;
       }
-      (void)memset(buf[i], ' ', (size_t)*c);
-      buf[i][*c] = '\n';
-      buf[i][*c + 1u] = '\0';
+      ((char*)memset(buf[i], ' ', c))[c] = '\0';
     }
-    buf[*r] = (char*)NULL;
+    buf[r] = (char*)NULL;
   }
   return buf;
 }
 
-void PVN_FABI(pvn_char_buf_del,PVN_CHAR_BUF_DEL)(char **const buf)
+void pvn_char_buf_print(FILE *const f, char **const buf)
+{
+  if (f && buf) {
+    for (char **p = buf; *p; ++p)
+      (void)fprintf(f, "%s\n", *p);
+    (void)fflush(f);
+  }
+}
+
+void pvn_char_buf_del(char **const buf)
 {
   if (buf) {
     char **p = buf;
