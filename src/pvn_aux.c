@@ -298,7 +298,7 @@ void PVN_FABI(pvn_char_buf_del,PVN_CHAR_BUF_DEL)(char **const buf)
 {
   if (buf) {
     for (char **p = buf; *p; ++p)
-      free(buf);
+      free(*p);
     free(buf);
   }
 }
