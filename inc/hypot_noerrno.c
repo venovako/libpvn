@@ -223,6 +223,9 @@ static double __attribute__((noinline)) as_hypot_overflow (void){
 }
 
 double cr_hypot(double x, double y){
+#if defined(CORE_MATH_CHECK_INEXACT)
+  volatile fexcept_t flag = get_flags();
+#endif
   b64u64_u xi = {.f = x}, yi = {.f = y};
   u64 emsk = 0x7ffll<<52, ex = xi.u&emsk, ey = yi.u&emsk;
   /* emsk corresponds to the upper bits of NaN and Inf (apart the sign bit) */
@@ -247,7 +250,9 @@ double cr_hypot(double x, double y){
     ex = xd.u;
     if(__builtin_expect(!(ex>>52),0)) // x is subnormal too
     {
+#if !defined(CORE_MATH_CHECK_INEXACT)
       volatile fexcept_t flag = get_flags();
+#endif
       /* we can't have x=0 here since then y=0 because 0<=y<=x,
          and the case y=0 was tested above */
       return as_hypot_denorm(ex,ey,flag);
@@ -288,7 +293,9 @@ double cr_hypot(double x, double y){
   u64 midm = (aidr - 0x3c80000000000000 + 16)>>5;
   if(__builtin_expect( mid==0 || midm==0 || aidr<0x39b0000000000000ull || aidr>0x3c9fffffffffff80ull, 0))
   {
+#if !defined(CORE_MATH_CHECK_INEXACT)
     volatile fexcept_t flag = get_flags();
+#endif
     thd.f = as_hypot_hard(x,y,flag);
   }
   thd.u -= off;

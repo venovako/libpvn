@@ -101,6 +101,7 @@ pvn_lds.c \
 pvn_mem.c \
 pvn_mm2.c \
 pvn_nrm.c \
+pvn_plt.c \
 pvn_ran.c \
 pvn_sv2.c \
 pvn_tar.c \
