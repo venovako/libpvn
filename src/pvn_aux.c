@@ -50,6 +50,7 @@ int main(int argc, char *argv[])
   const char *w = (const char*)NULL;
   (void)printf("pvn_whoami = %s\n", ((PVN_FABI(pvn_whoami,PVN_WHOAMI)(&w) > 0) ? w : "?"));
   (void)printf("pvn_call_stack_depth = %u\n", PVN_FABI(pvn_call_stack_depth,PVN_CALL_STACK_DEPTH)());
+  PVN_FABI(pvn_char_buf_del,PVN_CHAR_BUF_DEL)(PVN_FABI(pvn_char_buf_new,PVN_CHAR_BUF_NEW)((const unsigned*)&a, (const unsigned*)&b));
 #endif /* ?_WIN32 */
   return EXIT_SUCCESS;
 }
@@ -297,7 +298,10 @@ char** PVN_FABI(pvn_char_buf_new,PVN_CHAR_BUF_NEW)(const unsigned *const r, cons
 void PVN_FABI(pvn_char_buf_del,PVN_CHAR_BUF_DEL)(char **const buf)
 {
   if (buf) {
-    for (char **p = buf; *p; ++p)
+    char **p = buf;
+    while (*p)
+      ++p;
+    for (--p; p >= buf; --p)
       free(*p);
     free(buf);
   }
