@@ -1,6 +1,7 @@
 #include "pvn.h"
 
 #ifdef PVN_TEST
+/* the superdiagonals of an 8x8 matrix
 static void superdiags()
 {
   char **cb = pvn_char_buf_new(17, 17);
@@ -15,8 +16,6 @@ static void superdiags()
   for (size_t c = 0u; c < 17u; c += 2u)
     for (size_t r = 1u; r < 16u; r += 2u)
       cb[r][c] = '|';
-  cb[16][16] = cb[0][0] = '/';
-  cb[16][0] = cb[0][16] = '\\';
   for (size_t r = 1u; r < 16u; r += 2u)
     cb[r][r] = '0';
   for (size_t r = 1u; r < 14u; r += 2u)
@@ -35,6 +34,7 @@ static void superdiags()
   pvn_char_buf_print(stdout, cb);
   pvn_char_buf_del(cb);
 }
+*/
 
 int main(int argc, char *argv[])
 {
@@ -85,7 +85,7 @@ int main(int argc, char *argv[])
   const char *w = (const char*)NULL;
   (void)printf("pvn_whoami = %s\n", ((PVN_FABI(pvn_whoami,PVN_WHOAMI)(&w) > 0) ? w : "?"));
   (void)printf("pvn_call_stack_depth = %u\n", PVN_FABI(pvn_call_stack_depth,PVN_CALL_STACK_DEPTH)());
-  superdiags();
+  // superdiags();
 #endif /* ?_WIN32 */
   return EXIT_SUCCESS;
 }
@@ -352,7 +352,7 @@ int PVN_FABI(pvn_whoami,PVN_WHOAMI)(const char **const w)
 {
   PVN_ASSERT(w);
   Dl_info info;
-  *w = (dladdr(__builtin_extract_return_addr(__builtin_return_address(0u)), &info) ? info.dli_sname : (const char*)NULL);
+  *w = (dladdr(__builtin_extract_return_addr(__builtin_return_address(0u)), (Dl_info*)memset(&info, 0, sizeof(info))) ? info.dli_sname : (const char*)NULL);
   return (*w ? (int)strlen(*w) : -1);
 }
 
