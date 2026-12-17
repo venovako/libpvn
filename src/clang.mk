@@ -48,8 +48,8 @@ CFLAGS += -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer
 CXXFLAGS += -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer
 FCFLAGS += -fno-omit-frame-pointer
 endif # !VECLEN
-CFLAGS += -Wno-overriding-option
-CXXFLAGS += -Wno-overriding-option
+CFLAGS += -Wno-overriding-option -Wno-deprecated-octal-literals
+CXXFLAGS += -Wno-overriding-option -Wno-deprecated-octal-literals
 ifdef OPENMP
 ifeq ($(OPENMP),cilk)
 PFLAGS += -DPVN_CILK=3
