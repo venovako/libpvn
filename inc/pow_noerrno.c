@@ -90,6 +90,12 @@ PVN_EXTERN_C double cr_pow(double x, double y);
 #define ENABLE_EXACT (POW_ITERATION & 0x4)
 #define ENABLE_ZIV3 (POW_ITERATION & 0x8)
 
+/* If we don't support inexact nor underflow, we can speed up the fast path */
+#if !defined(CORE_MATH_CHECK_INEXACT) && defined(CORE_MATH_NOCHECK_UNDERFLOW)
+#define FAST 1
+#endif
+
+#ifndef FAST
 static FLAG_T
 get_flag (void)
 {
@@ -135,6 +141,7 @@ set_flag (FLAG_T flag)
   fesetexceptflag (&flag, FE_INEXACT | FE_UNDERFLOW);
 #endif
 }
+#endif
 
 /***************** polynomial approximations of exp(z) ***********************/
 
@@ -1756,8 +1763,10 @@ double cr_pow (double x, double y) {
 
   double lh, ll;
 
+#ifndef FAST
   FLAG_T flag = get_flag ();
   int u0 = test_underflow (flag);
+#endif
 
   // approximate log(x)
   int cancel = log_1 (&lh, &ll, x);
@@ -1790,11 +1799,13 @@ double cr_pow (double x, double y) {
   exp_1 (&res_h, &res_l, rh, rl, s); /* 1 <= res_h < 2 */
   /* See Lemma 7 from reference [5] for the error analysis of exp_1(). */
 
+#ifndef FAST
   /* avoid a spurious underflow: if |rh| < 2^-511, then exp(rh+rl) will
      round to 1 */
   f64_u _rh = {.f = rh};
   if (__builtin_expect (((_rh.u >> 52) & 0x7ff) < 0x200, 0))
     set_flag (flag);
+#endif
 
   /* The error bounds 2^-63.797 and 2^-57.579 are those from Algorithm
      phase_1 from reference [5]. */
@@ -1807,6 +1818,7 @@ double cr_pow (double x, double y) {
   /* if res_h < 0, we have res_max < res_min, but since we only check
      equality between res_min and res_max, it does not matter */
 
+#ifndef FAST
   int exact = is_exact (x, y);
   if (exact)
     // restore inexact flag
@@ -1815,6 +1827,9 @@ double cr_pow (double x, double y) {
   // restore underflow flag
   if (!u0 && res_h == res_h && __builtin_fabs (res_h) >= 0x1p-1022)
     clear_underflow ();
+#else
+  int exact = 0;
+#endif
 
   if (__builtin_expect (res_min == res_max, 1)) {
     /* when res_min * ex is in the subnormal range, exp_1() returns NaN
@@ -1827,6 +1842,10 @@ double cr_pow (double x, double y) {
   }
   /* the idea of returning res_max instead of res_min is due to Laurent
      Théry: it is better in case of underflow since res_max = +0 always. */
+
+#ifdef FAST
+  exact = is_exact (x, y); // decide exactness only after the fast path
+#endif
 
   // Easy cases
   if (y == 1.0)
