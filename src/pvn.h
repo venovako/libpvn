@@ -288,6 +288,7 @@ EXTERN_C _Float128 strtoflt128 (const char *s, char **sp);
 #define __builtin_frexpl frexpl
 #include "../inc/getdelim.h"
 #include "../inc/getopt.h"
+#include "../inc/qsort_r.h"
 #endif /* _WIN32 */
 
 #ifdef __AVX__

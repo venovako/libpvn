@@ -97,7 +97,8 @@ pvn_timer.c \
 ..\inc\rsqrtq_noerrno.c \
 ..\inc\sqrtq_noerrno.c \
 ..\inc\getdelim.c \
-..\inc\getopt_long.c
+..\inc\getopt_long.c \
+..\inc\qsort_r.c
 OBJS= \
 pvn.obj \
 pvn_aux.obj \
@@ -139,7 +140,8 @@ pvn_timer.obj \
 ..\inc\rsqrtq_noerrno.obj \
 ..\inc\sqrtq_noerrno.obj \
 ..\inc\getdelim.obj \
-..\inc\getopt_long.obj
+..\inc\getopt_long.obj \
+..\inc\qsort_r.obj
 EXES= \
 pvn.exe \
 pvn_aux.exe \

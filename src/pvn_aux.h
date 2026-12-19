@@ -161,6 +161,7 @@ PVN_EXTERN_C int PVN_FABI(pvn_signbitq,PVN_SIGNBITQ)(const long double *const x)
 #endif /* ?PVN_QUADMATH */
 
 PVN_EXTERN_C void PVN_FABI(pvn_qsort,PVN_QSORT)(void *const b, const size_t *const n, const size_t *const w, int (*const c)(const void*, const void*));
+PVN_EXTERN_C void PVN_FABI(pvn_qsort_r,PVN_QSORT_R)(void *const b, const size_t *const n, const size_t *const w, void *const t, int (*const c)(void*, const void*, const void*));
 
 PVN_EXTERN_C void* PVN_FABI(pvn_pack80,PVN_PACK80)(long double *const a, const size_t *const n);
 PVN_EXTERN_C long double* PVN_FABI(pvn_unpack80,PVN_UNPACK80)(void *const a, const size_t *const n);
