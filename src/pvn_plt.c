@@ -10,173 +10,259 @@ int main(int argc, char *argv[])
   return EXIT_SUCCESS;
 }
 #else /* !PVN_TEST */
-typedef
-#ifdef __x86_64__
-union {
-  long double ld;
-  struct {
-    unsigned long long lo;
-    unsigned long long hi;
-  } lh;
-}
-#else /* !__x86_64__ */
-struct {
-  long double ld;
-  struct {
-#if (!defined(__APPLE__) && !defined(_WIN32))
-    unsigned long long lo;
-#endif /* !__APPLE__ && !_WIN32 */
-    unsigned long long hi;
-  } lh;
-}
-#endif /* ?__x86_64__ */
-xi;
+#ifdef xi_t
+#error xi_t already defined
+#else /* !xi_t */
+#define xi_t(T,t) \
+typedef struct {  \
+  size_t ix;      \
+  T x;            \
+} xi_##t
+#endif /* ?xi_t */
 
-static int cmp_xi_asc(const void *a, const void *b)
-{
-  PVN_ASSERT(a);
-  PVN_ASSERT(b);
-  if (a == b)
-    return 0;
-  if (*(const long double*)a < *(const long double*)b)
-    return -1;
-  if (*(const long double*)a > *(const long double*)b)
-    return 1;
-  if (*(const long double*)a == *(const long double*)b)
-    return 0;
-  /* move the NaNs to the tail */
-  int sa = isnan(*(const long double*)a);
-  int sb = isnan(*(const long double*)b);
-  if (!sa && sb)
-    return -1;
-  if (sa && !sb)
-    return 1;
-  /* -NaN < +NaN here */
-  sa = signbit(*(const long double*)a);
-  sb = signbit(*(const long double*)b);
-  if (sa && !sb)
-    return -1;
-  if (!sa && sb)
-    return 1;
-  if (a < b)
-    return -1;
-  if (a > b)
-    return 1;
-  return 0;
+xi_t(char,c);
+xi_t(short,h);
+xi_t(int,i);
+xi_t(long,l);
+xi_t(long long,ll);
+xi_t(unsigned short,uh);
+xi_t(unsigned,u);
+xi_t(unsigned long,ul);
+xi_t(unsigned long long,ull);
+xi_t(float,f);
+xi_t(double,d);
+xi_t(void*,p);
+#undef xi_t
+
+typedef struct {
+  long double x;
+  size_t ix;
+} xi_L;
+#ifdef PVN_QUADMATH
+typedef struct {
+  _Float128 x;
+  size_t ix;
+} xi_q;
+#endif /* PVN_QUADMATH */
+
+#ifdef pvn_cmp_asc
+#error pvn_cmp_asc already defined
+#else /* !pvn_cmp_asc */
+#define pvn_cmp_asc(T,t)                          \
+int pvn_cmp_asc_##t(const void *a, const void *b) \
+{                                                 \
+  PVN_ASSERT(a);                                  \
+  PVN_ASSERT(b);                                  \
+  if (a == b)                                     \
+    return 0;                                     \
+  if (*(const T*)a < *(const T*)b)                \
+    return -1;                                    \
+  if (*(const T*)a > *(const T*)b)                \
+    return 1;                                     \
+  if (*(const T*)a == *(const T*)b)               \
+    return 0;                                     \
+  const int na = !(*(const T*)a == *(const T*)a); \
+  const int nb = !(*(const T*)b == *(const T*)b); \
+  if (!na && nb)                                  \
+    return -1;                                    \
+  if (na && !nb)                                  \
+    return 1;                                     \
+  return 0;                                       \
 }
+#endif /* ?pvn_cmp_asc */
 
-static int cmp_xi_dsc(const void *a, const void *b)
-{
-  PVN_ASSERT(a);
-  PVN_ASSERT(b);
-  if (a == b)
-    return 0;
-  if (*(const long double*)a < *(const long double*)b)
-    return 1;
-  if (*(const long double*)a > *(const long double*)b)
-    return -1;
-  if (*(const long double*)a == *(const long double*)b)
-    return 0;
-  /* move the NaNs to the head */
-  int sa = isnan(*(const long double*)a);
-  int sb = isnan(*(const long double*)b);
-  if (!sa && sb)
-    return 1;
-  if (sa && !sb)
-    return -1;
-  /* -NaN > +NaN here */
-  sa = signbit(*(const long double*)a);
-  sb = signbit(*(const long double*)b);
-  if (sa && !sb)
-    return 1;
-  if (!sa && sb)
-    return -1;
-  if (a < b)
-    return 1;
-  if (a > b)
-    return -1;
-  return 0;
+pvn_cmp_asc(float,f)
+pvn_cmp_asc(double,d)
+pvn_cmp_asc(long double,L)
+#ifdef PVN_QUADMATH
+pvn_cmp_asc(_Float128,q)
+#endif /* PVN_QUADMATH */
+#undef pvn_cmp_asc
+
+#ifdef pvn_cmp_asc
+#error pvn_cmp_asc already defined
+#else /* !pvn_cmp_asc */
+#define pvn_cmp_asc(T,t)                          \
+int pvn_cmp_asc_##t(const void *a, const void *b) \
+{                                                 \
+  PVN_ASSERT(a);                                  \
+  PVN_ASSERT(b);                                  \
+  if (a == b)                                     \
+    return 0;                                     \
+  if (*(const T*)a < *(const T*)b)                \
+    return -1;                                    \
+  if (*(const T*)a > *(const T*)b)                \
+    return 1;                                     \
+  return 0;                                       \
 }
+#endif /* ?pvn_cmp_asc */
 
-#ifdef xi_set_hi
-#error xi_set_hi already defined
-#else /* !xi_set_hi */
-#ifdef __x86_64__
-#define xi_set_hi                              \
-  r[i].lh.hi &= 0x000000000000FFFFull;         \
-  r[i].lh.hi |= ((unsigned long long)i << 16u)
-#else /* !__x86_64__ */
-#if (!defined(__APPLE__) && !defined(_WIN32))
-#define xi_set_hi                              \
-  r[i].lh.lo = 0ull;                           \
-  r[i].lh.hi = (unsigned long long)i
-#else /* !__APPLE__ && !_WIN32 */
-#define xi_set_hi r[i].lh.hi = (unsigned long long)i
-#endif /* ?!(__APPLE__ || _WIN32) */
-#endif /* ?__x86_64__ */
-#endif /* ?_xi_set_hi */
+pvn_cmp_asc(char,c)
+pvn_cmp_asc(short,h)
+pvn_cmp_asc(int,i)
+pvn_cmp_asc(long,l)
+pvn_cmp_asc(long long,ll)
+pvn_cmp_asc(unsigned short,uh)
+pvn_cmp_asc(unsigned,u)
+pvn_cmp_asc(unsigned long,ul)
+pvn_cmp_asc(unsigned long long,ull)
+pvn_cmp_asc(void*,p)
+#undef pvn_cmp_asc
 
-#ifdef xi_get_hi
-#error xi_get_hi already defined
-#else /* !xi_get_hi */
-#ifdef __x86_64__
-#define xi_get_hi s[i] = (size_t)(r[i].lh.hi >> 16u)
-#else /* !__x86_64__ */
-#define xi_get_hi s[i] = (size_t)(r[i].lh.hi)
-#endif /* ?__x86_64__ */
-#endif /* ?_xi_set_hi */
+#ifdef pvn_cmp_dsc
+#error pvn_cmp_dsc already defined
+#else /* !pvn_cmp_dsc */
+#define pvn_cmp_dsc(T,t)                          \
+int pvn_cmp_dsc_##t(const void *a, const void *b) \
+{                                                 \
+  PVN_ASSERT(a);                                  \
+  PVN_ASSERT(b);                                  \
+  if (a == b)                                     \
+    return 0;                                     \
+  if (*(const T*)a < *(const T*)b)                \
+    return 1;                                     \
+  if (*(const T*)a > *(const T*)b)                \
+    return -1;                                    \
+  if (*(const T*)a == *(const T*)b)               \
+    return 0;                                     \
+  const int na = !(*(const T*)a == *(const T*)a); \
+  const int nb = !(*(const T*)b == *(const T*)b); \
+  if (!na && nb)                                  \
+    return 1;                                     \
+  if (na && !nb)                                  \
+    return -1;                                    \
+  return 0;                                       \
+}
+#endif /* ?pvn_cmp_dsc */
+
+pvn_cmp_dsc(float,f)
+pvn_cmp_dsc(double,d)
+pvn_cmp_dsc(long double,L)
+#ifdef PVN_QUADMATH
+pvn_cmp_dsc(_Float128,q)
+#endif /* PVN_QUADMATH */
+#undef pvn_cmp_dsc
+
+#ifdef pvn_cmp_dsc
+#error pvn_cmp_dsc already defined
+#else /* !pvn_cmp_dsc */
+#define pvn_cmp_dsc(T,t)                          \
+int pvn_cmp_dsc_##t(const void *a, const void *b) \
+{                                                 \
+  PVN_ASSERT(a);                                  \
+  PVN_ASSERT(b);                                  \
+  if (a == b)                                     \
+    return 0;                                     \
+  if (*(const T*)a < *(const T*)b)                \
+    return 1;                                     \
+  if (*(const T*)a > *(const T*)b)                \
+    return -1;                                    \
+  return 0;                                       \
+}
+#endif /* ?pvn_cmp_dsc */
+
+pvn_cmp_dsc(char,c)
+pvn_cmp_dsc(short,h)
+pvn_cmp_dsc(int,i)
+pvn_cmp_dsc(long,l)
+pvn_cmp_dsc(long long,ll)
+pvn_cmp_dsc(unsigned short,uh)
+pvn_cmp_dsc(unsigned,u)
+pvn_cmp_dsc(unsigned long,ul)
+pvn_cmp_dsc(unsigned long long,ull)
+pvn_cmp_dsc(void*,p)
+#undef pvn_cmp_dsc
 
 #ifdef PVN_SORT_PERM
 #error PVN_SORT_PERM already defined
 #else /* !PVN_SORT_PERM */
 #define PVN_SORT_PERM(T,t)                               \
-size_t* pvn_sort_perm_##t(const ssize_t n, T *const p)   \
+size_t* pvn_sort_perm_##t(const ssize_t n, T *const x)   \
 {                                                        \
-  if (!n || !p)                                          \
+  if (!n || !x)                                          \
     return (size_t*)NULL;                                \
-  const size_t m = (size_t)((n > (ssize_t)0) ? n : -n);  \
-  size_t *const s = (size_t*)malloc(m * sizeof(size_t)); \
-  if (!s)                                                \
-    return s;                                            \
-  xi *const r = (xi*)malloc(m * sizeof(xi));             \
+  const int a = (n > (ssize_t)0);                        \
+  const size_t m = (size_t)(a ? n : -n);                 \
+  size_t *const p = (size_t*)malloc(m * sizeof(size_t)); \
+  if (!p)                                                \
+    return p;                                            \
+  xi_##t *const r = (xi_##t*)malloc(m * sizeof(xi_##t)); \
   if (!r) {                                              \
-    free(s);                                             \
+    free(p);                                             \
     return (size_t*)NULL;                                \
   }                                                      \
   for (size_t i = (size_t)0u; i < m; ++i) {              \
-    r[i].ld = (long double)(p[i]);                       \
-    xi_set_hi;                                           \
+    r[i].ix = i;                                         \
+    r[i].x = x[i];                                       \
   }                                                      \
   int (*const c)(const void*, const void*) =             \
-    ((n > (ssize_t)0) ? cmp_xi_asc : cmp_xi_dsc);        \
-  PVN_SORT(r, m, sizeof(xi), c);                         \
+    (a ? pvn_cmp_asc_##t : pvn_cmp_dsc_##t);             \
+  PVN_SORT(r, m, sizeof(xi_##t), c);                     \
   for (size_t i = (size_t)0u; i < m; ++i)                \
-    xi_get_hi;                                           \
+    p[i] = r[i].ix;                                      \
   for (size_t i = (size_t)0u; i < m; ++i)                \
-    ((T*)r)[i] = p[s[i]];                                \
+    ((T*)r)[i] = x[p[i]];                                \
   for (size_t i = (size_t)0u; i < m; ++i)                \
-    p[i] = ((T*)r)[i];                                   \
+    x[i] = ((T*)r)[i];                                   \
   free(r);                                               \
-  return s;                                              \
+  return p;                                              \
 }
 #endif /* ?PVN_SORT_PERM */
 
+PVN_SORT_PERM(char,c)
+PVN_SORT_PERM(short,h)
 PVN_SORT_PERM(int,i)
 PVN_SORT_PERM(long,l)
 PVN_SORT_PERM(long long,ll)
+PVN_SORT_PERM(unsigned short,uh)
 PVN_SORT_PERM(unsigned,u)
 PVN_SORT_PERM(unsigned long,ul)
 PVN_SORT_PERM(unsigned long long,ull)
-PVN_SORT_PERM(size_t,z)
 PVN_SORT_PERM(float,f)
 PVN_SORT_PERM(double,d)
 PVN_SORT_PERM(long double,L)
 #ifdef PVN_QUADMATH
 PVN_SORT_PERM(_Float128,q)
 #endif /* PVN_QUADMATH */
-
+PVN_SORT_PERM(void*,p)
 #undef PVN_SORT_PERM
-#undef xi_get_hi
-#undef xi_set_hi
+
+#ifdef PVN_PERM
+#error PVN_PERM already defined
+#else /* !PVN_PERM */
+#define PVN_PERM(T,t)                                              \
+T* pvn_perm_##t(const size_t n, const size_t *const p, T *const x) \
+{                                                                  \
+  if (!n || !p || !x)                                              \
+    return (T*)NULL;                                               \
+  T *const r = (T*)malloc(n * sizeof(T));                          \
+  if (!r)                                                          \
+    return r;                                                      \
+  for (size_t i = (size_t)0u; i < n; ++i)                          \
+    r[i] = x[p[i]];                                                \
+  for (size_t i = (size_t)0u; i < n; ++i)                          \
+    x[i] = r[i];                                                   \
+  free(r);                                                         \
+  return x;                                                        \
+}
+#endif /* ?PVN_PERM */
+
+PVN_PERM(char,c)
+PVN_PERM(short,h)
+PVN_PERM(int,i)
+PVN_PERM(long,l)
+PVN_PERM(long long,ll)
+PVN_PERM(unsigned short,uh)
+PVN_PERM(unsigned,u)
+PVN_PERM(unsigned long,ul)
+PVN_PERM(unsigned long long,ull)
+PVN_PERM(float,f)
+PVN_PERM(double,d)
+PVN_PERM(long double,L)
+#ifdef PVN_QUADMATH
+PVN_PERM(_Float128,q)
+#endif /* PVN_QUADMATH */
+PVN_PERM(void*,p)
+#undef PVN_PERM
 
 #endif /* ?PVN_TEST */
