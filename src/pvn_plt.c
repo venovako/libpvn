@@ -60,7 +60,7 @@ xi_t(unsigned long long,ull);
 xi_t(float,f);
 xi_t(double,d);
 xi_t(long double,L);
-#ifdef PVN_QUADMATH
+#if (defined(PVN_QUADMATH) && !defined(_WIN32))
 xi_t(_Float128,q);
 #endif /* PVN_QUADMATH */
 xi_t(void*,p);
@@ -95,7 +95,7 @@ int pvn_cmp_asc_##t(const T *a, const T *b) \
 pvn_cmp_asc(float,f)
 pvn_cmp_asc(double,d)
 pvn_cmp_asc(long double,L)
-#ifdef PVN_QUADMATH
+#if (defined(PVN_QUADMATH) && !defined(_WIN32))
 pvn_cmp_asc(_Float128,q)
 #endif /* PVN_QUADMATH */
 #undef pvn_cmp_asc
@@ -159,7 +159,7 @@ int pvn_cmp_dsc_##t(const T *a, const T *b) \
 pvn_cmp_dsc(float,f)
 pvn_cmp_dsc(double,d)
 pvn_cmp_dsc(long double,L)
-#ifdef PVN_QUADMATH
+#if (defined(PVN_QUADMATH) && !defined(_WIN32))
 pvn_cmp_dsc(_Float128,q)
 #endif /* PVN_QUADMATH */
 #undef pvn_cmp_dsc
@@ -240,7 +240,7 @@ pvn_sort_perm(unsigned long long,ull)
 pvn_sort_perm(float,f)
 pvn_sort_perm(double,d)
 pvn_sort_perm(long double,L)
-#ifdef PVN_QUADMATH
+#if (defined(PVN_QUADMATH) && !defined(_WIN32))
 pvn_sort_perm(_Float128,q)
 #endif /* PVN_QUADMATH */
 pvn_sort_perm(void*,p)
@@ -279,7 +279,7 @@ pvn_perm(unsigned long long,ull)
 pvn_perm(float,f)
 pvn_perm(double,d)
 pvn_perm(long double,L)
-#ifdef PVN_QUADMATH
+#if (defined(PVN_QUADMATH) && !defined(_WIN32))
 pvn_perm(_Float128,q)
 #endif /* PVN_QUADMATH */
 pvn_perm(void*,p)
