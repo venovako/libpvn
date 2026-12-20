@@ -53,52 +53,52 @@ pvn_cmp_dsc(_Float128,q);
 pvn_cmp_dsc(void*,p);
 #undef pvn_cmp_dsc
 
-#ifdef PVN_SORT_PERM
-#error PVN_SORT_PERM already defined
-#else /* !PVN_SORT_PERM */
-#define PVN_SORT_PERM(T,t) PVN_EXTERN_C size_t* pvn_sort_perm_##t(const ssize_t n, T *const x)
-#endif /* ?PVN_SORT_PERM */
+#ifdef pvn_sort_perm
+#error pvn_sort_perm already defined
+#else /* !pvn_sort_perm */
+#define pvn_sort_perm(T,t) PVN_EXTERN_C size_t* pvn_sort_perm_##t(const ssize_t n, T *const x)
+#endif /* ?pvn_sort_perm */
 
-PVN_SORT_PERM(char,c);
-PVN_SORT_PERM(short,h);
-PVN_SORT_PERM(int,i);
-PVN_SORT_PERM(long,l);
-PVN_SORT_PERM(long long,ll);
-PVN_SORT_PERM(unsigned short,uh);
-PVN_SORT_PERM(unsigned,u);
-PVN_SORT_PERM(unsigned long,ul);
-PVN_SORT_PERM(unsigned long long,ull);
-PVN_SORT_PERM(float,f);
-PVN_SORT_PERM(double,d);
-PVN_SORT_PERM(long double,L);
+pvn_sort_perm(char,c);
+pvn_sort_perm(short,h);
+pvn_sort_perm(int,i);
+pvn_sort_perm(long,l);
+pvn_sort_perm(long long,ll);
+pvn_sort_perm(unsigned short,uh);
+pvn_sort_perm(unsigned,u);
+pvn_sort_perm(unsigned long,ul);
+pvn_sort_perm(unsigned long long,ull);
+pvn_sort_perm(float,f);
+pvn_sort_perm(double,d);
+pvn_sort_perm(long double,L);
 #ifdef PVN_QUADMATH
-PVN_SORT_PERM(_Float128,q);
+pvn_sort_perm(_Float128,q);
 #endif /* PVN_QUADMATH */
-PVN_SORT_PERM(void*,p);
-#undef PVN_SORT_PERM
+pvn_sort_perm(void*,p);
+#undef pvn_sort_perm
 
-#ifdef PVN_PERM
-#error PVN_PERM already defined
-#else /* !PVN_PERM */
-#define PVN_PERM(T,t) PVN_EXTERN_C T* pvn_perm_##t(const size_t n, const size_t *const p, T *const x)
-#endif /* ?PVN_PERM */
+#ifdef pvn_perm
+#error pvn_perm already defined
+#else /* !pvn_perm */
+#define pvn_perm(T,t) PVN_EXTERN_C T* pvn_perm_##t(const size_t n, const size_t *const p, T *const x)
+#endif /* ?pvn_perm */
 
-PVN_PERM(char,c);
-PVN_PERM(short,h);
-PVN_PERM(int,i);
-PVN_PERM(long,l);
-PVN_PERM(long long,ll);
-PVN_PERM(unsigned short,uh);
-PVN_PERM(unsigned,u);
-PVN_PERM(unsigned long,ul);
-PVN_PERM(unsigned long long,ull);
-PVN_PERM(float,f);
-PVN_PERM(double,d);
-PVN_PERM(long double,L);
+pvn_perm(char,c);
+pvn_perm(short,h);
+pvn_perm(int,i);
+pvn_perm(long,l);
+pvn_perm(long long,ll);
+pvn_perm(unsigned short,uh);
+pvn_perm(unsigned,u);
+pvn_perm(unsigned long,ul);
+pvn_perm(unsigned long long,ull);
+pvn_perm(float,f);
+pvn_perm(double,d);
+pvn_perm(long double,L);
 #ifdef PVN_QUADMATH
-PVN_PERM(_Float128,q);
+pvn_perm(_Float128,q);
 #endif /* PVN_QUADMATH */
-PVN_PERM(void*,p);
-#undef PVN_PERM
+pvn_perm(void*,p);
+#undef pvn_perm
 
 #endif /* !PVN_PLT_H */
