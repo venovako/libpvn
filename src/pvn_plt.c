@@ -3,10 +3,39 @@
 #ifdef PVN_TEST
 int main(int argc, char *argv[])
 {
-  if (1 != argc) {
-    (void)fprintf(stderr, "%s\n", *argv);
+  if ((argc < 2) || (argc > 3)) {
+    (void)fprintf(stderr, "%s n [seed]\n", *argv);
     return EXIT_FAILURE;
   }
+  const ssize_t n = (ssize_t)atoll(argv[1]);
+  if (!n)
+    return EXIT_SUCCESS;
+  if (argc == 3)
+    srand((unsigned)pvn_atoz(argv[2]));
+  const size_t m = (size_t)((n > (ssize_t)0) ? n : -n);
+  int *const x = (int*)malloc(m * sizeof(int));
+  if (!x)
+    return EXIT_FAILURE;
+  (void)printf("x =");
+  for (size_t i = (size_t)0u; i < m; ++i) {
+    x[i] = rand();
+    (void)printf(" %d", x[i]);
+  }
+  (void)printf("\n");
+  size_t *const p = pvn_sort_perm_i(n, x);
+  if (!p) {
+    free(x);
+    return EXIT_FAILURE;
+  }
+  (void)printf("X =");
+  for (size_t i = (size_t)0u; i < m; ++i)
+    (void)printf(" %d", x[i]);
+  free(x);
+  (void)printf("\np =");
+  for (size_t i = (size_t)0u; i < m; ++i)
+    (void)printf(" %zu", p[i]);
+  free(p);
+  (void)printf("\n");
   return EXIT_SUCCESS;
 }
 #else /* !PVN_TEST */
