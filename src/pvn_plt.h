@@ -5,10 +5,12 @@
 #error pvn_plt.h not intended for direct inclusion
 #endif /* !PVN_H */
 
+typedef int (*pvn_cmp_t)(const void*, const void*);
+
 #ifdef pvn_cmp_asc
 #error pvn_cmp_asc already defined
 #else /* !pvn_cmp_asc */
-#define pvn_cmp_asc(T,t) PVN_EXTERN_C int pvn_cmp_asc_##t(const void *a, const void *b)
+#define pvn_cmp_asc(T,t) PVN_EXTERN_C int pvn_cmp_asc_##t(const T *a, const T *b)
 #endif /* ?pvn_cmp_asc */
 
 pvn_cmp_asc(char,c);
@@ -32,7 +34,7 @@ pvn_cmp_asc(void*,p);
 #ifdef pvn_cmp_dsc
 #error pvn_cmp_dsc already defined
 #else /* !pvn_cmp_dsc */
-#define pvn_cmp_dsc(T,t) PVN_EXTERN_C int pvn_cmp_dsc_##t(const void *a, const void *b)
+#define pvn_cmp_dsc(T,t) PVN_EXTERN_C int pvn_cmp_dsc_##t(const T *a, const T *b)
 #endif /* ?pvn_cmp_dsc */
 
 pvn_cmp_dsc(char,c);
@@ -56,7 +58,7 @@ pvn_cmp_dsc(void*,p);
 #ifdef pvn_sort_perm
 #error pvn_sort_perm already defined
 #else /* !pvn_sort_perm */
-#define pvn_sort_perm(T,t) PVN_EXTERN_C size_t* pvn_sort_perm_##t(const ssize_t n, T *const x)
+#define pvn_sort_perm(T,t) PVN_EXTERN_C size_t* pvn_sort_perm_##t(const size_t n, T *const x, int (*const c)(const T*, const T*), void *const w)
 #endif /* ?pvn_sort_perm */
 
 pvn_sort_perm(char,c);
@@ -80,7 +82,7 @@ pvn_sort_perm(void*,p);
 #ifdef pvn_perm
 #error pvn_perm already defined
 #else /* !pvn_perm */
-#define pvn_perm(T,t) PVN_EXTERN_C T* pvn_perm_##t(const size_t n, const size_t *const p, T *const x)
+#define pvn_perm(T,t) PVN_EXTERN_C T* pvn_perm_##t(const size_t n, const size_t *const p, T *const x, void *const w)
 #endif /* ?pvn_perm */
 
 pvn_perm(char,c);

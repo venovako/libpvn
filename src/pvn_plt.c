@@ -7,32 +7,31 @@ int main(int argc, char *argv[])
     (void)fprintf(stderr, "%s n [seed]\n", *argv);
     return EXIT_FAILURE;
   }
-  const ssize_t n = (ssize_t)atoll(argv[1]);
+  const size_t n = pvn_atoz(argv[1]);
   if (!n)
     return EXIT_SUCCESS;
   if (argc == 3)
     srand((unsigned)pvn_atoz(argv[2]));
-  const size_t m = (size_t)((n > (ssize_t)0) ? n : -n);
-  int *const x = (int*)malloc(m * sizeof(int));
+  int *const x = (int*)malloc(n * sizeof(int));
   if (!x)
     return EXIT_FAILURE;
   (void)printf("x =");
-  for (size_t i = (size_t)0u; i < m; ++i) {
+  for (size_t i = (size_t)0u; i < n; ++i) {
     x[i] = rand();
     (void)printf(" %d", x[i]);
   }
   (void)printf("\n");
-  size_t *const p = pvn_sort_perm_i(n, x);
+  size_t *const p = pvn_sort_perm_i(n, x, pvn_cmp_asc_i, NULL);
   if (!p) {
     free(x);
     return EXIT_FAILURE;
   }
   (void)printf("X =");
-  for (size_t i = (size_t)0u; i < m; ++i)
+  for (size_t i = (size_t)0u; i < n; ++i)
     (void)printf(" %d", x[i]);
   free(x);
   (void)printf("\np =");
-  for (size_t i = (size_t)0u; i < m; ++i)
+  for (size_t i = (size_t)0u; i < n; ++i)
     (void)printf(" %zu", p[i]);
   free(p);
   (void)printf("\n");
@@ -70,26 +69,26 @@ xi_t(void*,p);
 #ifdef pvn_cmp_asc
 #error pvn_cmp_asc already defined
 #else /* !pvn_cmp_asc */
-#define pvn_cmp_asc(T,t)                          \
-int pvn_cmp_asc_##t(const void *a, const void *b) \
-{                                                 \
-  PVN_ASSERT(a);                                  \
-  PVN_ASSERT(b);                                  \
-  if (a == b)                                     \
-    return 0;                                     \
-  if (*(const T*)a < *(const T*)b)                \
-    return -1;                                    \
-  if (*(const T*)a > *(const T*)b)                \
-    return 1;                                     \
-  if (*(const T*)a == *(const T*)b)               \
-    return 0;                                     \
-  const int na = !(*(const T*)a == *(const T*)a); \
-  const int nb = !(*(const T*)b == *(const T*)b); \
-  if (!na && nb)                                  \
-    return -1;                                    \
-  if (na && !nb)                                  \
-    return 1;                                     \
-  return 0;                                       \
+#define pvn_cmp_asc(T,t)                    \
+int pvn_cmp_asc_##t(const T *a, const T *b) \
+{                                           \
+  PVN_ASSERT(a);                            \
+  PVN_ASSERT(b);                            \
+  if (a == b)                               \
+    return 0;                               \
+  if (*a < *b)                              \
+    return -1;                              \
+  if (*a > *b)                              \
+    return 1;                               \
+  if (*a == *b)                             \
+    return 0;                               \
+  const int na = !(*a == *a);               \
+  const int nb = !(*b == *b);               \
+  if (!na && nb)                            \
+    return -1;                              \
+  if (na && !nb)                            \
+    return 1;                               \
+  return 0;                                 \
 }
 #endif /* ?pvn_cmp_asc */
 
@@ -104,18 +103,18 @@ pvn_cmp_asc(_Float128,q)
 #ifdef pvn_cmp_asc
 #error pvn_cmp_asc already defined
 #else /* !pvn_cmp_asc */
-#define pvn_cmp_asc(T,t)                          \
-int pvn_cmp_asc_##t(const void *a, const void *b) \
-{                                                 \
-  PVN_ASSERT(a);                                  \
-  PVN_ASSERT(b);                                  \
-  if (a == b)                                     \
-    return 0;                                     \
-  if (*(const T*)a < *(const T*)b)                \
-    return -1;                                    \
-  if (*(const T*)a > *(const T*)b)                \
-    return 1;                                     \
-  return 0;                                       \
+#define pvn_cmp_asc(T,t)                    \
+int pvn_cmp_asc_##t(const T *a, const T *b) \
+{                                           \
+  PVN_ASSERT(a);                            \
+  PVN_ASSERT(b);                            \
+  if (a == b)                               \
+    return 0;                               \
+  if (*a < *b)                              \
+    return -1;                              \
+  if (*a > *b)                              \
+    return 1;                               \
+  return 0;                                 \
 }
 #endif /* ?pvn_cmp_asc */
 
@@ -134,26 +133,26 @@ pvn_cmp_asc(void*,p)
 #ifdef pvn_cmp_dsc
 #error pvn_cmp_dsc already defined
 #else /* !pvn_cmp_dsc */
-#define pvn_cmp_dsc(T,t)                          \
-int pvn_cmp_dsc_##t(const void *a, const void *b) \
-{                                                 \
-  PVN_ASSERT(a);                                  \
-  PVN_ASSERT(b);                                  \
-  if (a == b)                                     \
-    return 0;                                     \
-  if (*(const T*)a < *(const T*)b)                \
-    return 1;                                     \
-  if (*(const T*)a > *(const T*)b)                \
-    return -1;                                    \
-  if (*(const T*)a == *(const T*)b)               \
-    return 0;                                     \
-  const int na = !(*(const T*)a == *(const T*)a); \
-  const int nb = !(*(const T*)b == *(const T*)b); \
-  if (!na && nb)                                  \
-    return 1;                                     \
-  if (na && !nb)                                  \
-    return -1;                                    \
-  return 0;                                       \
+#define pvn_cmp_dsc(T,t)                    \
+int pvn_cmp_dsc_##t(const T *a, const T *b) \
+{                                           \
+  PVN_ASSERT(a);                            \
+  PVN_ASSERT(b);                            \
+  if (a == b)                               \
+    return 0;                               \
+  if (*a < *b)                              \
+    return 1;                               \
+  if (*a > *b)                              \
+    return -1;                              \
+  if (*a == *b)                             \
+    return 0;                               \
+  const int na = !(*a == *a);               \
+  const int nb = !(*b == *b);               \
+  if (!na && nb)                            \
+    return 1;                               \
+  if (na && !nb)                            \
+    return -1;                              \
+  return 0;                                 \
 }
 #endif /* ?pvn_cmp_dsc */
 
@@ -168,18 +167,18 @@ pvn_cmp_dsc(_Float128,q)
 #ifdef pvn_cmp_dsc
 #error pvn_cmp_dsc already defined
 #else /* !pvn_cmp_dsc */
-#define pvn_cmp_dsc(T,t)                          \
-int pvn_cmp_dsc_##t(const void *a, const void *b) \
-{                                                 \
-  PVN_ASSERT(a);                                  \
-  PVN_ASSERT(b);                                  \
-  if (a == b)                                     \
-    return 0;                                     \
-  if (*(const T*)a < *(const T*)b)                \
-    return 1;                                     \
-  if (*(const T*)a > *(const T*)b)                \
-    return -1;                                    \
-  return 0;                                       \
+#define pvn_cmp_dsc(T,t)                    \
+int pvn_cmp_dsc_##t(const T *a, const T *b) \
+{                                           \
+  PVN_ASSERT(a);                            \
+  PVN_ASSERT(b);                            \
+  if (a == b)                               \
+    return 0;                               \
+  if (*a < *b)                              \
+    return 1;                               \
+  if (*a > *b)                              \
+    return -1;                              \
+  return 0;                                 \
 }
 #endif /* ?pvn_cmp_dsc */
 
@@ -199,34 +198,32 @@ pvn_cmp_dsc(void*,p)
 #error pvn_sort_perm already defined
 #else /* !pvn_sort_perm */
 #define pvn_sort_perm(T,t)                               \
-size_t* pvn_sort_perm_##t(const ssize_t n, T *const x)   \
+size_t* pvn_sort_perm_##t(const size_t n, T *const x, int (*const c)(const T*, const T*), void *const w) \
 {                                                        \
-  if (!n || !x || ((long long)n == LLONG_MIN))           \
+  if (!n || !x)                                          \
     return (size_t*)NULL;                                \
-  const int a = (n > (ssize_t)0);                        \
-  const size_t m = (size_t)(a ? n : -n);                 \
-  size_t *const p = (size_t*)malloc(m * sizeof(size_t)); \
+  size_t *const p = (size_t*)malloc(n * sizeof(size_t)); \
   if (!p)                                                \
     return p;                                            \
-  xi_##t *const r = (xi_##t*)malloc(m * sizeof(xi_##t)); \
+  xi_##t *const r =                                      \
+    (xi_##t*)(w ? w : malloc(n * sizeof(xi_##t)));       \
   if (!r) {                                              \
     free(p);                                             \
     return (size_t*)NULL;                                \
   }                                                      \
-  for (size_t i = (size_t)0u; i < m; ++i) {              \
+  for (size_t i = (size_t)0u; i < n; ++i) {              \
     r[i].x = x[i];                                       \
     r[i].ix = i;                                         \
   }                                                      \
-  int (*const c)(const void*, const void*) =             \
-    (a ? pvn_cmp_asc_##t : pvn_cmp_dsc_##t);             \
-  PVN_SORT(r, m, sizeof(xi_##t), c);                     \
-  for (size_t i = (size_t)0u; i < m; ++i)                \
+  PVN_SORT(r, n, sizeof(xi_##t), (pvn_cmp_t)c);          \
+  for (size_t i = (size_t)0u; i < n; ++i)                \
     p[i] = r[i].ix;                                      \
-  for (size_t i = (size_t)0u; i < m; ++i)                \
+  for (size_t i = (size_t)0u; i < n; ++i)                \
     ((T*)r)[i] = x[p[i]];                                \
-  for (size_t i = (size_t)0u; i < m; ++i)                \
+  for (size_t i = (size_t)0u; i < n; ++i)                \
     x[i] = ((T*)r)[i];                                   \
-  free(r);                                               \
+  if (!w)                                                \
+    free(r);                                             \
   return p;                                              \
 }
 #endif /* ?pvn_sort_perm */
@@ -252,20 +249,21 @@ pvn_sort_perm(void*,p)
 #ifdef pvn_perm
 #error pvn_perm already defined
 #else /* !pvn_perm */
-#define pvn_perm(T,t)                                              \
-T* pvn_perm_##t(const size_t n, const size_t *const p, T *const x) \
-{                                                                  \
-  if (!n || !p || !x)                                              \
-    return (T*)NULL;                                               \
-  T *const r = (T*)malloc(n * sizeof(T));                          \
-  if (!r)                                                          \
-    return r;                                                      \
-  for (size_t i = (size_t)0u; i < n; ++i)                          \
-    r[i] = x[p[i]];                                                \
-  for (size_t i = (size_t)0u; i < n; ++i)                          \
-    x[i] = r[i];                                                   \
-  free(r);                                                         \
-  return x;                                                        \
+#define pvn_perm(T,t)                               \
+T* pvn_perm_##t(const size_t n, const size_t *const p, T *const x, void *const w) \
+{                                                   \
+  if (!n || !p || !x)                               \
+    return (T*)NULL;                                \
+  T *const r = (T*)(w ? w : malloc(n * sizeof(T))); \
+  if (!r)                                           \
+    return r;                                       \
+  for (size_t i = (size_t)0u; i < n; ++i)           \
+    r[i] = x[p[i]];                                 \
+  for (size_t i = (size_t)0u; i < n; ++i)           \
+    x[i] = r[i];                                    \
+  if (!w)                                           \
+    free(r);                                        \
+  return x;                                         \
 }
 #endif /* ?pvn_perm */
 
