@@ -158,6 +158,7 @@ static inline int isodd(float y0){
   return odd;
 }
 
+#if defined(CORE_MATH_CHECK_INEXACT)
 static FLAG_T
 get_flag (void)
 {
@@ -179,6 +180,7 @@ set_flag (FLAG_T flag)
   fesetexceptflag (&flag, FE_INEXACT);
 #endif
 }
+#endif
 
 // return non-zero if x^y is exact (and exactly representable as a float)
 static int
@@ -332,7 +334,9 @@ is_exact (float x, float y)
 }
 
 float cr_powf(float x0, float y0){
+#if defined(CORE_MATH_CHECK_INEXACT)
   volatile FLAG_T flag = get_flag ();
+#endif
   static const double ix[] = {
     0x1p+0, 0x1.f07c1f07cp-1, 0x1.e1e1e1e1ep-1, 0x1.d41d41d42p-1,
     0x1.c71c71c72p-1, 0x1.bacf914c2p-1, 0x1.af286bca2p-1, 0x1.a41a41a42p-1,
@@ -493,7 +497,13 @@ float cr_powf(float x0, float y0){
   // with off=467, fails for x,y=0x1.fd12b4p-1,-0x1.d0b058p+13 and RNDZ
   uint64_t off = 468;
   if(((rr.u+off)&0xfffffff) <= 2*off)
-    return as_powf_accurate2 (x0, y0, is_exact (x0, y0), flag);
+  {
+    int exact = is_exact (x0, y0);
+#if !defined(CORE_MATH_CHECK_INEXACT)
+    FLAG_T flag = FE_INVALID;
+#endif
+    return as_powf_accurate2 (x0, y0, exact, flag);
+  }
   if(__builtin_expect(xsgn && isodd(y0), 0)) rr.f = -rr.f;
   float res = rr.f;
 #ifdef CORE_MATH_SUPPORT_ERRNO
@@ -517,6 +527,9 @@ float cr_powf(float x0, float y0){
 
 // when is_exact is non-zero, flag is the original inexact flag
 static float as_powf_accurate2(float x0, float y0, int is_exact, FLAG_T flag){
+#if !defined(CORE_MATH_CHECK_INEXACT)
+  (void)flag;   // Silence the compiler warning about flag being unused
+#endif
   static const double o[] = {1, 2};
   static const double ch[][2] =
     {{0x1.71547652b82fep+1, 0x1.777d0ffda2b89p-55}, {0x1.ec709dc3a03fdp-1, 0x1.d27f04ff73b3ap-55},
@@ -569,8 +582,10 @@ static float as_powf_accurate2(float x0, float y0, int is_exact, FLAG_T flag){
   eh *= r.f;
   if(xsgn && isodd(y0)) eh = -eh;
   float res = eh;
+#if defined(CORE_MATH_CHECK_INEXACT)
   if (is_exact)
     set_flag (flag);
+#endif
 #ifdef CORE_MATH_SUPPORT_ERRNO
   if ((__builtin_fabsf (res) < 0x1p-126f && !is_exact) ||
       __builtin_fabs (eh) >= 0x1p128)
