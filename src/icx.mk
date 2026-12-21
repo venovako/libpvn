@@ -19,7 +19,7 @@ CFLAGS=-O0 -g3
 CXXFLAGS=-O0 -g3
 FCFLAGS=-fpp -O0 -g3 -init=arrays,zero -check all
 endif # ?NDEBUG
-# for KNLs, set NATIVE=COMMON-AVX512, and do NOT set MARCH
+# for KNLs (Xeon Phi), set NATIVE=COMMON-AVX512, and do NOT set MARCH
 ifndef NATIVE
 NATIVE=Host
 endif # !NATIVE

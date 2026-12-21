@@ -41,7 +41,7 @@ Recent versions of the compilers have been provided by or used on:
 3. FreeBSD (clang 21.1.8),
 4. [GCC](https://gcc.gnu.org) 16.2.0,
 5. FreeBSD (GCC 16.2.0),
-6. openSUSE Tumbleweed (GCC 16.2.1),
+6. Oracle Linux (GCC 16.2.1),
 7. Fedora rawhide (GCC 16.2.1),
 8. Intel oneAPI (2026.3.0),
 9. NVIDIA HPC SDK (26.11).
