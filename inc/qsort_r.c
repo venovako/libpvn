@@ -7,7 +7,7 @@
 #include "qsort_r.h"
 
 typedef struct {
-  pvn_cmp_r c;
+  int (*c)(const void*, const void*, void*);
   void *t;
 } orig_cmp_r;
 
