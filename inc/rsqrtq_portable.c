@@ -275,7 +275,7 @@ _Float128 cr_rsqrtq(_Float128 x){
   v.a >>= 15; // position mantissa
   v.a += rnd; // round
   // set inexact flag only if it is not already set
-  if(!fetestexcept(FE_INEXACT)) (void)feraiseexcept(FE_INEXACT);
+  (void)feraiseexcept(FE_INEXACT);
 
   v.b[1] += e2; // place exponent
   return reinterpret_u128_as_f128(v.a); // put into xmm register

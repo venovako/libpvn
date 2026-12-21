@@ -253,7 +253,7 @@ _Float128 cr_sqrtq(_Float128 x) {
   v.a += rnd; // round
 
   // set inexact flag only if square root is really inexact and not already set
-  if(frac && !fetestexcept(FE_INEXACT)) (void)feraiseexcept(FE_INEXACT);
+  if(frac) (void)feraiseexcept(FE_INEXACT);
 
   v.b[1] += e2; // place exponent
   return reinterpret_u128_as_f128(v.a); // put into xmm register

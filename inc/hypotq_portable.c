@@ -252,7 +252,7 @@ _Float128 cr_hypotq(_Float128 x, _Float128 y) {
     // 1 -- infinity, 2 -- snan, 3 -- qnan
     char xnan = getclass(a.a), ynan = getclass(b.a);
     if(xnan==2||ynan==2){ // signaling NAN
-      if (!fetestexcept(FE_INVALID)) (void)feraiseexcept(FE_INVALID);
+      (void)feraiseexcept(FE_INVALID);
       out = 0.0q/0.0q;
     } else if(xnan+ynan==4) {//quiet NAN
       out = 1.0q/0.0q; // hypot(+-inf,qnan) = inf and hypot(qnan, +-inf) = inf
@@ -319,7 +319,7 @@ _Float128 cr_hypotq(_Float128 x, _Float128 y) {
     sx <<= 1;
     v.a = sx - ds;
     short dd = v.b[0]<<2;
-    if(dd>-37 && dd<13){ // rounding test
+    if(dd>-45 && dd<13){ // rounding test
       v.a += 1<<13;
       v.b[0] &= ~0ull<<14;
       overflow = v.a==0;
@@ -350,48 +350,34 @@ _Float128 cr_hypotq(_Float128 x, _Float128 y) {
   }
 
   if(__builtin_expect(--xn>0,1)){
-    if(__builtin_expect(xn>=32766,0)){
-      u64 rnd, over = v.b[1]>>63;
-      if(__builtin_expect(rm==FE_TONEAREST, 1)){
-	rnd = 1;  // round to nearest tie to even
-      } else if(rm==FE_UPWARD){
-	rnd = 1; // round up
-      } else if(rm==FE_DOWNWARD){
-	rnd = 0; // round down
-      } else {
-	rnd = 0; // round to zero
-      }
-      v.a = ((u128)0x7fff<<112) - 1;
-      v.a += rnd;
-      if (!fetestexcept(FE_INEXACT)) (void)feraiseexcept(FE_INEXACT);
-      // set overflow exception for result which is indeed overflow as well as rounded to infinity
-      if(v.b[1] == 0x7fffull<<48 || over){
-        if (!fetestexcept(FE_OVERFLOW)) (void)feraiseexcept(FE_OVERFLOW);
-#ifdef CORE_MATH_SUPPORT_ERRNO
-	errno = ERANGE;
-#endif
-      }
+   unsigned frac = v.b[0]&0x7fffull; // fractional part
+    u64 rnd;
+    if(__builtin_expect(rm==FE_TONEAREST, 1)){
+      if(__builtin_expect(frac==0x4000, 0)){  // round to nearest tie to even
+	rnd = (v.b[0]>>15)&1;
+      } else
+	rnd = frac>>14;
+    } else if(rm==FE_UPWARD){
+      rnd = !!frac; // round up
+    } else if(rm==FE_DOWNWARD){
+      rnd = 0; // round down
     } else {
-      unsigned frac = v.b[0]&0x7fffull; // fractional part
-      u64 rnd;
-      if(__builtin_expect(rm==FE_TONEAREST, 1)){
-	if(__builtin_expect(frac==0x4000, 0)){  // round to nearest tie to even
-	  rnd = (v.b[0]>>15)&1;
-	} else
-	  rnd = frac>>14;
-      } else if(rm==FE_UPWARD){
-	rnd = !!frac; // round up
-      } else if(rm==FE_DOWNWARD){
-	rnd = 0; // round down
-      } else {
-	rnd = 0; // round to zero
-      }
-      v.a >>= 15; // position mantissa
-      dv.b[0] = rnd;
-      dv.b[1] = (u128)xn<<48;
-      v.a += dv.a;
-      // set inexact flag only if hypot is really inexact
-      if(frac && !fetestexcept(FE_INEXACT)) (void)feraiseexcept(FE_INEXACT);
+      rnd = 0; // round to zero
+    }
+    v.a >>= 15; // position mantissa
+    dv.b[0] = rnd;
+    dv.b[1] = (u128)xn<<48;
+    v.a += dv.a;
+    // set inexact flag only if hypot is really inexact
+    if(__builtin_expect(frac, 1)) (void)feraiseexcept(FE_INEXACT);
+    // set overflow exception for result which is indeed overflow as well as rounded to infinity
+    if(v.b[1] >= 0x7fffull<<48){
+      v.a = (u128)0x7fff<<112;
+      if(rm==FE_DOWNWARD || rm==FE_TOWARDZERO) --v.a;
+      (void)feraiseexcept(FE_OVERFLOW|FE_INEXACT);
+#ifdef CORE_MATH_SUPPORT_ERRNO
+      errno = ERANGE;
+#endif
     }
   } else {
     u128 frac = v.a&(((u128)1<<(15-xn))-1); // fractional part
@@ -412,8 +398,8 @@ _Float128 cr_hypotq(_Float128 x, _Float128 y) {
     v.a += rnd;
     // set inexact and underflow flags only if hypot is really inexact
     if(__builtin_expect(frac, 1)){
-      if(!fetestexcept(FE_INEXACT)) (void)feraiseexcept(FE_INEXACT);
-      if((v.b[1]<(1ull<<48)) && !fetestexcept(FE_UNDERFLOW)) (void)feraiseexcept(FE_UNDERFLOW);
+      (void)feraiseexcept(FE_INEXACT);
+      if(v.b[1]<(1ull<<48)) (void)feraiseexcept(FE_UNDERFLOW);
     }
   }
   return reinterpret_u128_as_f128(v.a); // put into xmm register

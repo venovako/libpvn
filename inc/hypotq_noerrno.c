@@ -157,7 +157,7 @@ static inline _Float128 reinterpret_u128_as_f128(u128 t){
   // put u128 into xmm register
 #if defined(__SSE4_1__)
   u64 h = t>>64, l = t;
-  __float128 r;
+  _Float128 r;
 # if !defined(__clang__)
   __m128i m = {0, 0};
   m = _mm_insert_epi64 (m, l, 0);
@@ -361,7 +361,7 @@ _Float128 cr_hypotq(_Float128 x, _Float128 y) {
     sx <<= 1;
     v.a = sx - ds;
     short dd = v.b[0]<<2;
-    if(dd>-37 && dd<13){ // rounding test
+    if(dd>-45 && dd<13){ // rounding test
       v.a += 1<<13;
       v.b[0] &= ~0ull<<14;
       overflow = v.a==0;
@@ -392,48 +392,34 @@ _Float128 cr_hypotq(_Float128 x, _Float128 y) {
   }
 
   if(__builtin_expect(--xn>0,1)){
-    if(__builtin_expect(xn>=32766,0)){
-      u64 rnd, over = v.b[1]>>63;
-      if(__builtin_expect(rm==_MM_ROUND_NEAREST, 1)){
-	rnd = 1;  // round to nearest tie to even
-      } else if(rm==_MM_ROUND_UP){
-	rnd = 1; // round up
-      } else if(rm==_MM_ROUND_DOWN){
-	rnd = 0; // round down
-      } else {
-	rnd = 0; // round to zero
-      }
-      v.a = ((u128)0x7fff<<112) - 1;
-      v.a += rnd;
-      flagp |= FE_INEXACT;
-      // set overflow exception for result which is indeed overflow as well as rounded to infinity
-      if(v.b[1] == 0x7fffull<<48 || over){
-	flagp |= FE_OVERFLOW;
-#ifdef CORE_MATH_SUPPORT_ERRNO
-	errno = ERANGE;
-#endif
-      }
+    unsigned frac = v.b[0]&0x7fffull; // fractional part
+    u64 rnd;
+    if(__builtin_expect(rm==_MM_ROUND_NEAREST, 1)){
+      if(__builtin_expect(frac==0x4000, 0)){  // round to nearest tie to even
+	rnd = (v.b[0]>>15)&1;
+      } else
+	rnd = frac>>14;
+    } else if(rm==_MM_ROUND_UP){
+      rnd = !!frac; // round up
+    } else if(rm==_MM_ROUND_DOWN){
+      rnd = 0; // round down
     } else {
-      unsigned frac = v.b[0]&0x7fffull; // fractional part
-      u64 rnd;
-      if(__builtin_expect(rm==_MM_ROUND_NEAREST, 1)){
-	if(__builtin_expect(frac==0x4000, 0)){  // round to nearest tie to even
-	  rnd = (v.b[0]>>15)&1;
-	} else
-	  rnd = frac>>14;
-      } else if(rm==_MM_ROUND_UP){
-	rnd = !!frac; // round up
-      } else if(rm==_MM_ROUND_DOWN){
-	rnd = 0; // round down
-      } else {
-	rnd = 0; // round to zero
-      }
-      v.a >>= 15; // position mantissa
-      dv.b[0] = rnd;
-      dv.b[1] = (u128)xn<<48;
-      v.a += dv.a;
-      // set inexact flag only if hypot is really inexact
-      if(__builtin_expect(frac, 1)) flagp |= FE_INEXACT;
+      rnd = 0; // round to zero
+    }
+    v.a >>= 15; // position mantissa
+    dv.b[0] = rnd;
+    dv.b[1] = (u128)xn<<48;
+    v.a += dv.a;
+    // set inexact flag only if hypot is really inexact
+    if(__builtin_expect(frac, 1)) flagp |= FE_INEXACT;
+    // set overflow exception for result which is indeed overflow as well as rounded to infinity
+    if(v.b[1] >= 0x7fffull<<48){
+      v.a = (u128)0x7fff<<112;
+      if(rm==_MM_ROUND_DOWN || rm==_MM_ROUND_TOWARD_ZERO) --v.a;
+      flagp |= FE_OVERFLOW|FE_INEXACT;
+#ifdef CORE_MATH_SUPPORT_ERRNO
+      errno = ERANGE;
+#endif
     }
   } else {
     u128 frac = v.a&(((u128)1<<(15-xn))-1); // fractional part
