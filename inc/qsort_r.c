@@ -6,7 +6,21 @@
 #include "pvn_ext.h"
 #include "qsort_r.h"
 
+typedef struct {
+  pvn_cmp_r c;
+  void *t;
+} orig_cmp_r;
+
+static int win_cmp_r(void *t, const void *a, const void *b)
+{
+  const orig_cmp_r *const o = (const orig_cmp_r*)t;
+  return (o ? (o->c)(a, b, o->t) : 0);
+}
+
 void qsort_r(void *base, size_t nel, size_t width, int (*compar)(const void*, const void*, void*), void *thunk)
 {
-  (void)qsort_s(base, nel, width, compar, thunk);
+  orig_cmp_r o;
+  o.c = compar;
+  o.t = thunk;
+  (void)qsort_s(base, nel, width, win_cmp_r, thunk);
 }
