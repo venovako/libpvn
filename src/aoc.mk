@@ -16,6 +16,7 @@ endif # ?NDEBUG
 ifeq ($(OS),Linux)
 PFLAGS += -D_GNU_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64
 endif # Linux
+#PFLAGS += -DPIC
 CFLAGS += -std=gnu2y -pthread
 CXXFLAGS += -std=gnu++2c -pthread
 FCFLAGS += -pthread -fimplicit-none -fstack-arrays

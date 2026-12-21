@@ -199,7 +199,7 @@ int PVN_FABI(pvn_signbitq,PVN_SIGNBITQ)(const long double *const x)
 }
 #endif /* ?PVN_QUADMATH */
 
-void PVN_FABI(pvn_qsort,PVN_QSORT)(void *const b, const size_t *const n, const size_t *const w, int (*const c)(const void*, const void*))
+void PVN_FABI(pvn_qsort,PVN_QSORT)(void *const b, const size_t *const n, const size_t *const w, const pvn_cmp_t c)
 {
   PVN_ASSERT(b);
   PVN_ASSERT(n);
@@ -208,7 +208,7 @@ void PVN_FABI(pvn_qsort,PVN_QSORT)(void *const b, const size_t *const n, const s
   PVN_SORT(b, *n, *w, c);
 }
 
-void PVN_FABI(pvn_qsort_r,PVN_QSORT_R)(void *const b, const size_t *const n, const size_t *const w, void *const t, int (*const c)(void*, const void*, const void*))
+void PVN_FABI(pvn_qsort_r,PVN_QSORT_R)(void *const b, const size_t *const n, const size_t *const w, void *const t, const pvn_cmp_r c)
 {
   PVN_ASSERT(b);
   PVN_ASSERT(n);

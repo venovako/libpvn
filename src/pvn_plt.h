@@ -5,8 +5,6 @@
 #error pvn_plt.h not intended for direct inclusion
 #endif /* !PVN_H */
 
-typedef int (*pvn_cmp_t)(const void*, const void*);
-
 #ifdef pvn_cmp_asc
 #error pvn_cmp_asc already defined
 #else /* !pvn_cmp_asc */
@@ -25,9 +23,9 @@ pvn_cmp_asc(unsigned long long,ull);
 pvn_cmp_asc(float,f);
 pvn_cmp_asc(double,d);
 pvn_cmp_asc(long double,L);
-#if (defined(PVN_QUADMATH) && !defined(_WIN32))
+#if (defined(PVN_QUADMATH) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
 pvn_cmp_asc(_Float128,q);
-#endif /* PVN_QUADMATH */
+#endif /* PVN_QUADMATH && !Intel */
 pvn_cmp_asc(void*,p);
 #undef pvn_cmp_asc
 
@@ -49,9 +47,9 @@ pvn_cmp_dsc(unsigned long long,ull);
 pvn_cmp_dsc(float,f);
 pvn_cmp_dsc(double,d);
 pvn_cmp_dsc(long double,L);
-#if (defined(PVN_QUADMATH) && !defined(_WIN32))
+#if (defined(PVN_QUADMATH) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
 pvn_cmp_dsc(_Float128,q);
-#endif /* PVN_QUADMATH */
+#endif /* PVN_QUADMATH && !Intel */
 pvn_cmp_dsc(void*,p);
 #undef pvn_cmp_dsc
 
@@ -73,9 +71,9 @@ pvn_sort_perm(unsigned long long,ull);
 pvn_sort_perm(float,f);
 pvn_sort_perm(double,d);
 pvn_sort_perm(long double,L);
-#if (defined(PVN_QUADMATH) && !defined(_WIN32))
+#if (defined(PVN_QUADMATH) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
 pvn_sort_perm(_Float128,q);
-#endif /* PVN_QUADMATH */
+#endif /* PVN_QUADMATH && !Intel */
 pvn_sort_perm(void*,p);
 #undef pvn_sort_perm
 
@@ -97,9 +95,9 @@ pvn_perm(unsigned long long,ull);
 pvn_perm(float,f);
 pvn_perm(double,d);
 pvn_perm(long double,L);
-#if (defined(PVN_QUADMATH) && !defined(_WIN32))
+#if (defined(PVN_QUADMATH) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
 pvn_perm(_Float128,q);
-#endif /* PVN_QUADMATH */
+#endif /* PVN_QUADMATH && !Intel */
 pvn_perm(void*,p);
 #undef pvn_perm
 

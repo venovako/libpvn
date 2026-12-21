@@ -25,7 +25,7 @@ endif # !NATIVE
 ifndef MARCH
 MARCH=$(NATIVE)
 endif # !MARCH
-PFLAGS += -D_GNU_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64
+PFLAGS += -D_GNU_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 #-DPIC
 CFLAGS += -std=gnu2x -fPIC -pthread -mprefer-vector-width=512 -vec-threshold0 -x$(MARCH)
 CXXFLAGS += -std=gnu++2b -fPIC -pthread -mprefer-vector-width=512 -vec-threshold0 -x$(MARCH)
 FCFLAGS += -fPIC -threads -recursive -standard-semantics -mprefer-vector-width=512 -vec-threshold0 -x$(MARCH)

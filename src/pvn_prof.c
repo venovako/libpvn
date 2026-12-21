@@ -15,17 +15,15 @@ typedef struct {
   size_t level;
 } pvn_prof_rec_x;
 
-static int PVN_NO_PROF addr_cmp(const void *a, const void *b)
+static int PVN_NO_PROF addr_cmp(const pvn_addr_rec_x *a, const pvn_addr_rec_x *b)
 {
   PVN_ASSERT(a);
   PVN_ASSERT(b);
   if (a == b)
     return 0;
-  const pvn_addr_rec_x *const A = (const pvn_addr_rec_x*)a;
-  const pvn_addr_rec_x *const B = (const pvn_addr_rec_x*)b;
-  if (A->addr < B->addr)
+  if (a->addr < b->addr)
     return -1;
-  if (B->addr < A->addr)
+  if (b->addr < a->addr)
     return 1;
   return 0;
 }
@@ -54,14 +52,14 @@ static ssize_t PVN_NO_PROF proct(FILE *const pt, FILE *const bt, FILE *const st,
   addrs[addrc].sym = (char*)NULL;
   addrs[addrc].tot = 0l;
 #endif /* !NDEBUG */
-  PVN_SORT(addrs, addrc, sizeof(pvn_addr_rec_x), addr_cmp);
+  PVN_SORT(addrs, addrc, sizeof(pvn_addr_rec_x), (pvn_cmp_t)addr_cmp);
   pvn_prof_rec_x *profs = (pvn_prof_rec_x*)NULL;
   PVN_SYSP_CALL(profs = (pvn_prof_rec_x*)calloc((size_t)1u, sizeof(pvn_prof_rec_x)));
   size_t profc = (size_t)0u;
   ssize_t max_level = (ssize_t)0;
   for (size_t level = (size_t)0u; fread((profs + profc), sizeof(pvn_prof_rec_t), (size_t)1u, pt) == (size_t)1u; ) {
     pvn_addr_rec_x *addr = (addrs + addrc);
-    PVN_SYSP_CALL(addr = bsearch((profs + profc), addrs, addrc, sizeof(pvn_addr_rec_x), addr_cmp));
+    PVN_SYSP_CALL(addr = bsearch((profs + profc), addrs, addrc, sizeof(pvn_addr_rec_x), (pvn_cmp_t)addr_cmp));
     if (profs[profc].call_site) {
       profs[profc].call_site = (void*)(addr->sym);
       profs[profc].level = level++;

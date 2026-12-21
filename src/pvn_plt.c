@@ -60,9 +60,9 @@ xi_t(unsigned long long,ull);
 xi_t(float,f);
 xi_t(double,d);
 xi_t(long double,L);
-#if (defined(PVN_QUADMATH) && !defined(_WIN32))
+#if (defined(PVN_QUADMATH) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
 xi_t(_Float128,q);
-#endif /* PVN_QUADMATH */
+#endif /* PVN_QUADMATH && !Intel */
 xi_t(void*,p);
 #undef xi_t
 
@@ -78,7 +78,7 @@ int pvn_cmp_asc_##t(const T *a, const T *b) \
     return 0;                               \
   if (*a < *b)                              \
     return -1;                              \
-  if (*a > *b)                              \
+  if (*b < *a)                              \
     return 1;                               \
   if (*a == *b)                             \
     return 0;                               \
@@ -95,9 +95,9 @@ int pvn_cmp_asc_##t(const T *a, const T *b) \
 pvn_cmp_asc(float,f)
 pvn_cmp_asc(double,d)
 pvn_cmp_asc(long double,L)
-#if (defined(PVN_QUADMATH) && !defined(_WIN32))
+#if (defined(PVN_QUADMATH) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
 pvn_cmp_asc(_Float128,q)
-#endif /* PVN_QUADMATH */
+#endif /* PVN_QUADMATH && !Intel */
 #undef pvn_cmp_asc
 
 #ifdef pvn_cmp_asc
@@ -112,7 +112,7 @@ int pvn_cmp_asc_##t(const T *a, const T *b) \
     return 0;                               \
   if (*a < *b)                              \
     return -1;                              \
-  if (*a > *b)                              \
+  if (*b < *a)                              \
     return 1;                               \
   return 0;                                 \
 }
@@ -142,7 +142,7 @@ int pvn_cmp_dsc_##t(const T *a, const T *b) \
     return 0;                               \
   if (*a < *b)                              \
     return 1;                               \
-  if (*a > *b)                              \
+  if (*b < *a)                              \
     return -1;                              \
   if (*a == *b)                             \
     return 0;                               \
@@ -159,9 +159,9 @@ int pvn_cmp_dsc_##t(const T *a, const T *b) \
 pvn_cmp_dsc(float,f)
 pvn_cmp_dsc(double,d)
 pvn_cmp_dsc(long double,L)
-#if (defined(PVN_QUADMATH) && !defined(_WIN32))
+#if (defined(PVN_QUADMATH) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
 pvn_cmp_dsc(_Float128,q)
-#endif /* PVN_QUADMATH */
+#endif /* PVN_QUADMATH && !Intel */
 #undef pvn_cmp_dsc
 
 #ifdef pvn_cmp_dsc
@@ -176,7 +176,7 @@ int pvn_cmp_dsc_##t(const T *a, const T *b) \
     return 0;                               \
   if (*a < *b)                              \
     return 1;                               \
-  if (*a > *b)                              \
+  if (*b < *a)                              \
     return -1;                              \
   return 0;                                 \
 }
@@ -200,7 +200,7 @@ pvn_cmp_dsc(void*,p)
 #define pvn_sort_perm(T,t)                               \
 size_t* pvn_sort_perm_##t(const size_t n, T *const x, int (*const c)(const T*, const T*), void *const w) \
 {                                                        \
-  if (!n || !x)                                          \
+  if (!n || !x || !c)                                    \
     return (size_t*)NULL;                                \
   size_t *const p = (size_t*)malloc(n * sizeof(size_t)); \
   if (!p)                                                \
@@ -240,9 +240,9 @@ pvn_sort_perm(unsigned long long,ull)
 pvn_sort_perm(float,f)
 pvn_sort_perm(double,d)
 pvn_sort_perm(long double,L)
-#if (defined(PVN_QUADMATH) && !defined(_WIN32))
+#if (defined(PVN_QUADMATH) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
 pvn_sort_perm(_Float128,q)
-#endif /* PVN_QUADMATH */
+#endif /* PVN_QUADMATH && !Intel */
 pvn_sort_perm(void*,p)
 #undef pvn_sort_perm
 
@@ -279,9 +279,9 @@ pvn_perm(unsigned long long,ull)
 pvn_perm(float,f)
 pvn_perm(double,d)
 pvn_perm(long double,L)
-#if (defined(PVN_QUADMATH) && !defined(_WIN32))
+#if (defined(PVN_QUADMATH) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
 pvn_perm(_Float128,q)
-#endif /* PVN_QUADMATH */
+#endif /* PVN_QUADMATH && !Intel */
 pvn_perm(void*,p)
 #undef pvn_perm
 
