@@ -208,13 +208,33 @@ void PVN_FABI(pvn_qsort,PVN_QSORT)(void *const b, const size_t *const n, const s
   PVN_SORT(b, *n, *w, c);
 }
 
-void PVN_FABI(pvn_qsort_r,PVN_QSORT_R)(void *const b, const size_t *const n, const size_t *const w, void *const t, const pvn_cmp_r c)
+#ifdef __APPLE__
+typedef struct {
+  pvn_cmp_r c;
+  void *t;
+} orig_cmp_r;
+
+static int apple_cmp_r(void *t, const void *a, const void *b)
+{
+  const orig_cmp_r *const o = (const orig_cmp_r*)t;
+  return (o ? (o->c)(a, b, o->t) : 0);
+}
+#endif /* __APPLE__ */
+
+void PVN_FABI(pvn_qsort_r,PVN_QSORT_R)(void *const b, const size_t *const n, const size_t *const w, const pvn_cmp_r c, void *const t)
 {
   PVN_ASSERT(b);
   PVN_ASSERT(n);
   PVN_ASSERT(w);
   PVN_ASSERT(c);
-  qsort_r(b, *n, *w, t, c);
+#ifdef __APPLE__
+  orig_cmp_r o;
+  o.c = c;
+  o.t = t;
+  qsort_r(b, *n, *w, &o, apple_cmp_r);
+#else /* !__APPLE__ */
+  qsort_r(b, *n, *w, c, t);
+#endif /* ?__APPLE__ */
 }
 
 void* PVN_FABI(pvn_pack80,PVN_PACK80)(long double *const a, const size_t *const n)

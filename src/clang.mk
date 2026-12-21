@@ -73,17 +73,17 @@ ifndef MARCH
 MARCH=$(NATIVE)
 endif # !MARCH
 ifeq ($(findstring BSD,$(OS)),BSD)
-ifeq ($(ARCH),arm64)
-CFLAGS += -mcpu=$(MARCH)
-CXXFLAGS += -mcpu=$(MARCH)
-FCFLAGS += -mcpu=$(MARCH)
-NATIVE_MARCH=-mcpu=$(NATIVE)
-else # !arm64
+ifeq ($(ARCH),x86_64)
 CFLAGS += -march=$(MARCH)
 CXXFLAGS += -march=$(MARCH)
 FCFLAGS += -march=$(MARCH)
 NATIVE_MARCH=-march=$(NATIVE)
-endif # ?arm64
+else # !x86_64
+CFLAGS += -mcpu=$(MARCH)
+CXXFLAGS += -mcpu=$(MARCH)
+FCFLAGS += -mcpu=$(MARCH)
+NATIVE_MARCH=-mcpu=$(NATIVE)
+endif # ?x86_64
 else # !BSD
 CFLAGS += -march=$(MARCH)
 CXXFLAGS += -march=$(MARCH)
