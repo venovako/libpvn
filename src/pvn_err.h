@@ -23,9 +23,9 @@
 #endif /* ?PVN_BTRACE_BUFSIZ */
 
 #ifndef PVN_BTRACE
-#define PVN_BTRACE {                                        \
-    void* buffer[PVN_BTRACE_BUFSIZ];                        \
-    const int bsz = backtrace(buffer, (PVN_BTRACE_BUFSIZ)); \
+#define PVN_BTRACE(maxbsz) {                                \
+    void* buffer[(maxbsz)];                                 \
+    const int bsz = backtrace(buffer, (maxbsz));            \
     if (bsz > 0)                                            \
       backtrace_symbols_fd(buffer, bsz, STDERR_FILENO);     \
   }
@@ -43,7 +43,7 @@
       (void)dprintf(STDERR_FILENO, "\n%s(%d) in thread %p\n",     \
                     __FILE__, __LINE__,                           \
                     (const void*)pthread_self());                 \
-    PVN_BTRACE                                                    \
+    PVN_BTRACE(PVN_BTRACE_BUFSIZ)                                 \
     exit(EXIT_FAILURE);                                           \
   }
 #else /* PVN_STOP */

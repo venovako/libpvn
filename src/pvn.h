@@ -43,6 +43,7 @@
 #include <inttypes.h>
 #include <limits.h>
 #include <signal.h>
+#include <stdalign.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -52,7 +53,6 @@
 #include <time.h>
 #endif /* ?__cplusplus */
 
-#include <stdalign.h>
 #include <fcntl.h>
 #include <sys/types.h>
 #include <sys/stat.h>
