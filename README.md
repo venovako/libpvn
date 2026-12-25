@@ -44,7 +44,7 @@ Recent versions of the compilers have been provided by or used on:
 6. Oracle Linux (GCC 16.2.1),
 7. Fedora rawhide (GCC 16.2.1),
 8. Intel oneAPI (2026.3.0),
-9. NVIDIA HPC SDK (26.11).
+9. NVIDIA HPC SDK (26.11ng-beta-0).
 
 GCC version is assumed to be at least _14_.
 
