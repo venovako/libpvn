@@ -315,7 +315,7 @@ void PVN_FABI(pvn_zdivz,PVN_ZDIVZ)(double *const cr, double *const ci, const dou
 }
 #endif /* __AVX512F__ */
 
-#if (defined(__GNUC__) && !defined(__clang__) && !defined(__NVCOMPILER))
+#if (defined(__GNUC__) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
 float complex PVN_FABI(pvn_mulc,PVN_MULC)(const float complex *const a, const float complex *const b)
 {
   PVN_ASSERT(a);
@@ -492,7 +492,7 @@ long double complex PVN_FABI(pvn_fmmay,PVN_FMMAY)(const long double complex *con
   return PVN_FABI(pvn_fmmaw,PVN_FMMAW)(a, b, c, d);
 }
 #endif /* ?PVN_QUADMATH */
-#else /* !gfortran */
+#else /* ifx */
 void PVN_FABI(pvn_mulc,PVN_MULC)(float complex *const c, const float complex *const a, const float complex *const b)
 {
   PVN_ASSERT(a);
@@ -653,5 +653,5 @@ void PVN_FABI(pvn_fmmay,PVN_FMMAY)(long double complex *const e, const long doub
   PVN_FABI(pvn_fmmaw,PVN_FMMAW)(e, a, b, c, d);
 }
 #endif /* ?PVN_QUADMATH */
-#endif /* ?gfortran */
+#endif /* ?ifx */
 #endif /* ?PVN_TEST */

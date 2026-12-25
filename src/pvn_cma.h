@@ -349,7 +349,7 @@ PVN_EXTERN_C void PVN_FABI(pvn_zmulz,PVN_ZMULZ)(double *const cr, double *const 
 PVN_EXTERN_C void PVN_FABI(pvn_zdivz,PVN_ZDIVZ)(double *const cr, double *const ci, const double *const ar, const double *const ai, const double *const br, const double *const bi);
 #endif /* __AVX512F__ */
 
-#if (defined(__GNUC__) && !defined(__clang__) && !defined(__NVCOMPILER))
+#if (defined(__GNUC__) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
 PVN_EXTERN_C float complex PVN_FABI(pvn_mulc,PVN_MULC)(const float complex *const a, const float complex *const b);
 PVN_EXTERN_C float complex PVN_FABI(pvn_divc,PVN_DIVC)(const float complex *const a, const float complex *const b);
 PVN_EXTERN_C float complex PVN_FABI(pvn_fmac,PVN_FMAC)(const float complex *const a, const float complex *const b, const float complex *const c);
@@ -375,7 +375,7 @@ PVN_EXTERN_C long double complex PVN_FABI(pvn_divy,PVN_DIVY)(const long double c
 PVN_EXTERN_C long double complex PVN_FABI(pvn_fmay,PVN_FMAY)(const long double complex *const a, const long double complex *const b, const long double complex *const c);
 PVN_EXTERN_C long double complex PVN_FABI(pvn_fmmay,PVN_FMMAY)(const long double complex *const a, const long double complex *const b, const long double complex *const c, const long double complex *const d);
 #endif /* ?PVN_QUADMATH */
-#else /* !gfortran */
+#else /* ifx */
 PVN_EXTERN_C void PVN_FABI(pvn_mulc,PVN_MULC)(float complex *const c, const float complex *const a, const float complex *const b);
 PVN_EXTERN_C void PVN_FABI(pvn_divc,PVN_DIVC)(float complex *const c, const float complex *const a, const float complex *const b);
 PVN_EXTERN_C void PVN_FABI(pvn_fmac,PVN_FMAC)(float complex *const d, const float complex *const a, const float complex *const b, const float complex *const c);
@@ -401,5 +401,5 @@ PVN_EXTERN_C void PVN_FABI(pvn_divy,PVN_DIVY)(long double complex *const c, cons
 PVN_EXTERN_C void PVN_FABI(pvn_fmay,PVN_FMAY)(long double complex *const d, const long double complex *const a, const long double complex *const b, const long double complex *const c);
 PVN_EXTERN_C void PVN_FABI(pvn_fmmay,PVN_FMMAY)(long double complex *const e, const long double complex *const a, const long double complex *const b, const long double complex *const c, const long double complex *const d);
 #endif /* ?PVN_QUADMATH */
-#endif /* ?gfortran */
+#endif /* ?ifx */
 #endif /* !PVN_CMA_H */

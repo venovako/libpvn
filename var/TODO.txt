@@ -1,0 +1,4 @@
+In accordance to:
+https://docs.nvidia.com/hpc-sdk/ngbeta/compilers/hpc-fortran-ref-guide/index.html#linux-fortran-supplement
+the complex Fortran ABI has been adjusted accordingly
+(i.e., for nvfortran is now the same as for gfortran).
