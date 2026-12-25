@@ -11,13 +11,13 @@
 #endif /* ?Intel */
 
 #if (defined(__GNUC__) && !defined(__clang__) && !defined(__NVCOMPILER))
-float complex
+_Float128 complex
 #ifdef _WIN32
 CHK_CMPLX
 #else /* !_WIN32 */
 chk_cmplx_
 #endif /* ?_WIN32 */
-(const float complex *const a, const float complex *const b)
+(const _Float128 complex *const a, const _Float128 complex *const b)
 {
   return *a + *b;
 }
@@ -28,7 +28,7 @@ CHK_CMPLX
 #else /* !_WIN32 */
 chk_cmplx_
 #endif /* ?_WIN32 */
-(float complex *const c, const float complex *const a, const float complex *const b)
+(double complex *const c, const double complex *const a, const double complex *const b)
 {
   *c = *a + *b;
 }
