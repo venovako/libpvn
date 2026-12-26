@@ -37,6 +37,5 @@ CFLAGS += -mp
 CXXFLAGS += -mp
 FCFLAGS += -mp
 endif # OPENMP
-CFLAGS += --diag_suppress integer_sign_change
-CXXFLAGS += --diag_suppress integer_sign_change
+CFLAGS += --diag_suppress bad_float_operation_result --diag_suppress branch_past_initialization --diag_suppress integer_sign_change --diag_suppress stdc_pragma_unsupported
 NATIVE_MARCH=-tp=$(NATIVE)
