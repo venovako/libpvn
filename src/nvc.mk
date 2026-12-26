@@ -23,13 +23,13 @@ endif # !NATIVE
 ifndef MARCH
 MARCH=$(NATIVE)
 endif # !MARCH
-CFLAGS += -c23 -fpic -Kieee -Mcache_align -Mfma -Minfo -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=$(MARCH)
-CXXFLAGS += -std=c++20 -fpic -Kieee -Mcache_align -Mfma -Minfo -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=$(MARCH)
-FCFLAGS += -fpic -Kieee -Mcache_align -Mdclchk -Mfma -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -Mlarge_arrays -Mrecursive -Mstack_arrays -nvmalloc -pthread -tp=$(MARCH)
+CFLAGS += -c23 -fpic -Kieee -Mcache_align -Mfma -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=$(MARCH) # -Minfo
+CXXFLAGS += -std=c++20 -fpic -Kieee -Mcache_align -Mfma -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=$(MARCH) # -Minfo
+FCFLAGS += -fpic -Kieee -Mdclchk -Mfma -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -Mlarge_arrays -Mrecursive -Mstack_arrays -nvmalloc -pthread -tp=$(MARCH)
 ifndef VECLEN
-CFLAGS += -Meh_frame -Mframe -traceback
-CXXFLAGS += -Meh_frame -Mframe -traceback
-FCFLAGS += -Meh_frame -Mframe -traceback
+CFLAGS += -Mframe -traceback
+CXXFLAGS += -Mframe -traceback
+FCFLAGS += -Mframe -traceback
 endif # !VECLEN
 ifdef OPENMP
 PFLAGS += -DPVN_OPENMP=$(OPENMP)
