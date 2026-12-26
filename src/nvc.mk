@@ -23,12 +23,12 @@ endif # !NATIVE
 ifndef MARCH
 MARCH=$(NATIVE)
 endif # !MARCH
-CFLAGS += -c23 -fpic -Kieee -Mcache_align -Mfma -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=$(MARCH) # -Minfo
-CXXFLAGS += -std=c++20 -fpic -Kieee -Mcache_align -Mfma -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=$(MARCH) # -Minfo
+CFLAGS += -std=gnu23 -fpic -Kieee -Mcache_align -Mfma -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=$(MARCH) # -Minfo
+CXXFLAGS += -std=gnu++26 -fpic -Kieee -Mcache_align -Mfma -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=$(MARCH) # -Minfo
 FCFLAGS += -fpic -Kieee -Mdclchk -Mfma -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -Mlarge_arrays -Mrecursive -Mstack_arrays -nvmalloc -pthread -tp=$(MARCH)
 ifndef VECLEN
-CFLAGS += -Mframe -traceback
-CXXFLAGS += -Mframe -traceback
+CFLAGS += -Mframe -traceback # -Meh_frame
+CXXFLAGS += -Mframe -traceback # -Meh_frame
 FCFLAGS += -Mframe -traceback
 endif # !VECLEN
 ifdef OPENMP
@@ -37,5 +37,5 @@ CFLAGS += -mp
 CXXFLAGS += -mp
 FCFLAGS += -mp
 endif # OPENMP
-CFLAGS += --diag_suppress bad_float_operation_result --diag_suppress branch_past_initialization --diag_suppress integer_sign_change --diag_suppress stdc_pragma_unsupported
+CFLAGS += --diag_remark bad_float_operation_result --diag_remark branch_past_initialization --diag_remark integer_sign_change --diag_remark stdc_pragma_unsupported
 NATIVE_MARCH=-tp=$(NATIVE)
