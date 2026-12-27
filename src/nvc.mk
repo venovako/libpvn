@@ -25,7 +25,7 @@ MARCH=$(NATIVE)
 endif # !MARCH
 CFLAGS += -std=gnu23 -fpic -Kieee -Mcache_align -Mfma -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=$(MARCH) # -Minfo
 CXXFLAGS += -std=gnu++26 -fpic -Kieee -Mcache_align -Mfma -Mint128 -Mm128 -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -nvmalloc -pthread -tp=$(MARCH) # -Minfo
-FCFLAGS += -fpic -Kieee -Mdclchk -Mfma -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -Mlarge_arrays -Mrecursive -Mstack_arrays -nvmalloc -pthread -tp=$(MARCH)
+FCFLAGS += -fpic -Kieee -Mdclchk -Mfma -Mnodaz -Mnoflushz -Mnofpapprox -Mnofprelaxed -Mno-recip-div -Mrecursive -Mlarge_arrays -Mstack_arrays -nvmalloc -pthread -tp=$(MARCH)
 ifndef VECLEN
 CFLAGS += -Mframe -traceback # -Meh_frame
 CXXFLAGS += -Mframe -traceback # -Meh_frame

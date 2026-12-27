@@ -209,7 +209,9 @@ void PVN_FABI(pvn_qsort,PVN_QSORT)(void *const b, const size_t *const n, const s
 }
 
 /* TODO: check if the old qsort_r interface, assumed below,
-   is still present on the newer macOS versions (12+) */
+   is still present on the newer macOS versions (12+); see
+   https://man.freebsd.org/cgi/man.cgi?query=qsort_r&apropos=0&sektion=0&manpath=macOS+27.3.1&format=html
+*/
 #ifdef __APPLE__
 typedef struct {
   pvn_cmp_r c;
