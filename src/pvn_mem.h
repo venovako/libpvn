@@ -6,11 +6,11 @@
 #endif /* !PVN_H */
 
 #ifndef PVN_ASSUME_ALIGNED
-#if (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))
+#ifdef PVN_INTEL_COMPILER
 #define PVN_ASSUME_ALIGNED(p,a) __assume_aligned((p),(a))
-#else /* !Intel */
+#else /* !PVN_INTEL_COMPILER */
 #define PVN_ASSUME_ALIGNED(p,a) (void)__builtin_assume_aligned((p),(a))
-#endif /* ?Intel */
+#endif /* ?PVN_INTEL_COMPILER */
 #else /* PVN_ASSUME_ALIGNED */
 #error PVN_ASSUME_ALIGNED already defined
 #endif /* ?PVN_ASSUME_ALIGNED */

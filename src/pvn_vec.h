@@ -181,7 +181,7 @@ static inline float pvn_v1s_max_abs(const float x, const float y)
 
 static inline float pvn_v1s_rsqrt(const float x)
 {
-#if (defined(PVN_INTEL) && (PVN_INTEL != 2) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL != 2) && defined(PVN_INTEL_COMPILER))
   return invsqrtf(x);
 #else /* !Intel */
   return (1.0f / __builtin_sqrtf(x));
@@ -265,7 +265,7 @@ static inline double pvn_v1d_max_abs(const double x, const double y)
 
 static inline double pvn_v1d_rsqrt(const double x)
 {
-#if (defined(PVN_INTEL) && (PVN_INTEL != 2) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL != 2) && defined(PVN_INTEL_COMPILER))
   return invsqrt(x);
 #else /* !Intel */
   return (1.0 / __builtin_sqrt(x));
@@ -349,7 +349,7 @@ static inline long double pvn_v1x_max_abs(const long double x, const long double
 
 static inline long double pvn_v1x_rsqrt(const long double x)
 {
-#if (defined(PVN_INTEL) && (PVN_INTEL != 2) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL != 2) && defined(PVN_INTEL_COMPILER))
   return invsqrtl(x);
 #else /* !Intel */
   return (1.0L / __builtin_sqrtl(x));
@@ -434,7 +434,7 @@ static inline _Float128 pvn_v1q_max_abs(const _Float128 x, const _Float128 y)
 
 static inline _Float128 pvn_v1q_rsqrt(const _Float128 x)
 {
-#if (defined(PVN_INTEL) && (PVN_INTEL != 2) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL != 2) && defined(PVN_INTEL_COMPILER))
   return __invsqrtq(x);
 #else /* !Intel */
   return (1.0q / sqrtq(x));
@@ -482,7 +482,7 @@ static inline float pvn_v4s_add_red(register const __m128 x)
   return (pvn_v1s_add_abs(v[0], v[2]) + pvn_v1s_add_abs(v[1], v[3]));
 }
 
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
 #define pvn_v4s_hypot_pos pvn_v4s_hypot
 #define pvn_v4s_hypot _mm_hypot_ps
 #else /* !Intel */
@@ -527,7 +527,7 @@ static inline float pvn_v4s_hypot_red(register const __m128 x)
   return pvn_v1s_hypot(pvn_v1s_hypot(v[0], v[2]), pvn_v1s_hypot(v[1], v[3]));
 }
 
-#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))))
+#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER)))
 static inline __m128 pvn_v4s_lp_pos(const float _p, register const __m128 X, register const __m128 Y)
 {
   register const __m128 z = _mm_set1_ps(-0.0f);
@@ -597,7 +597,7 @@ static inline float pvn_v4s_max_red(register const __m128 x)
 
 static inline __m128 pvn_v4s_rsqrt(register const __m128 x)
 {
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
   return _mm_invsqrt_ps(x);
 #else /* !Intel */
   return _mm_div_ps(_mm_set1_ps(1.0f), _mm_sqrt_ps(x));
@@ -624,7 +624,7 @@ static inline double pvn_v2d_add_red(register const __m128d x)
   return pvn_v1d_add_abs(v[0], v[1]);
 }
 
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
 #define pvn_v2d_hypot_pos pvn_v2d_hypot
 #define pvn_v2d_hypot _mm_hypot_pd
 #else /* !Intel */
@@ -669,7 +669,7 @@ static inline double pvn_v2d_hypot_red(register const __m128d x)
   return pvn_v1d_hypot(v[0], v[1]);
 }
 
-#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))))
+#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER)))
 static inline __m128d pvn_v2d_lp_pos(const double _p, register const __m128d X, register const __m128d Y)
 {
   register const __m128d z = _mm_set1_pd(-0.0);
@@ -739,7 +739,7 @@ static inline double pvn_v2d_max_red(register const __m128d x)
 
 static inline __m128d pvn_v2d_rsqrt(register const __m128d x)
 {
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
   return _mm_invsqrt_pd(x);
 #else /* !Intel */
   return _mm_div_pd(_mm_set1_pd(1.0), _mm_sqrt_pd(x));
@@ -764,7 +764,7 @@ static inline float pvn_v8s_add_red(register const __m256 x)
   return pvn_v4s_add_red(pvn_v4s_add_abs(_mm256_extractf128_ps(x, 0), _mm256_extractf128_ps(x, 1)));
 }
 
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
 #define pvn_v8s_hypot_pos pvn_v8s_hypot
 #define pvn_v8s_hypot _mm256_hypot_ps
 #else /* !Intel */
@@ -807,7 +807,7 @@ static inline float pvn_v8s_hypot_red(register const __m256 x)
   return pvn_v4s_hypot_red(pvn_v4s_hypot(_mm256_extractf128_ps(x, 0), _mm256_extractf128_ps(x, 1)));
 }
 
-#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))))
+#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER)))
 static inline __m256 pvn_v8s_lp_pos(const float _p, register const __m256 X, register const __m256 Y)
 {
   register const __m256 z = _mm256_set1_ps(-0.0f);
@@ -873,7 +873,7 @@ static inline float pvn_v8s_max_red(register const __m256 x)
 
 static inline __m256 pvn_v8s_rsqrt(register const __m256 x)
 {
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
   return _mm256_invsqrt_ps(x);
 #else /* !Intel */
   return _mm256_div_ps(_mm256_set1_ps(1.0f), _mm256_sqrt_ps(x));
@@ -898,7 +898,7 @@ static inline double pvn_v4d_add_red(register const __m256d x)
   return pvn_v2d_add_red(pvn_v2d_add_abs(_mm256_extractf128_pd(x, 0), _mm256_extractf128_pd(x, 1)));
 }
 
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
 #define pvn_v4d_hypot_pos pvn_v4d_hypot
 #define pvn_v4d_hypot _mm256_hypot_pd
 #else /* !Intel */
@@ -941,7 +941,7 @@ static inline double pvn_v4d_hypot_red(register const __m256d x)
   return pvn_v2d_hypot_red(pvn_v2d_hypot(_mm256_extractf128_pd(x, 0), _mm256_extractf128_pd(x, 1)));
 }
 
-#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))))
+#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER)))
 static inline __m256d pvn_v4d_lp_pos(const double _p, register const __m256d X, register const __m256d Y)
 {
   register const __m256d z = _mm256_set1_pd(-0.0);
@@ -1007,7 +1007,7 @@ static inline double pvn_v4d_max_red(register const __m256d x)
 
 static inline __m256d pvn_v4d_rsqrt(register const __m256d x)
 {
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
   return _mm256_invsqrt_pd(x);
 #else /* !Intel */
   return _mm256_div_pd(_mm256_set1_pd(1.0), _mm256_sqrt_pd(x));
@@ -1033,7 +1033,7 @@ static inline float pvn_v16s_add_red(register const __m512 x)
   return pvn_v8s_add_red(pvn_v8s_add_abs(_mm256_castpd_ps(_mm512_extractf64x4_pd(_mm512_castps_pd(x), 0)), _mm256_castpd_ps(_mm512_extractf64x4_pd(_mm512_castps_pd(x), 1))));
 }
 
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
 #define pvn_v16s_hypot_pos pvn_v16s_hypot
 #define pvn_v16s_hypot _mm512_hypot_ps
 #else /* !Intel */
@@ -1076,7 +1076,7 @@ static inline float pvn_v16s_hypot_red(register const __m512 x)
   return pvn_v8s_hypot_red(pvn_v8s_hypot(_mm256_castpd_ps(_mm512_extractf64x4_pd(_mm512_castps_pd(x), 0)), _mm256_castpd_ps(_mm512_extractf64x4_pd(_mm512_castps_pd(x), 1))));
 }
 
-#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))))
+#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER)))
 static inline __m512 pvn_v16s_lp_pos(const float _p, register const __m512 X, register const __m512 Y)
 {
   register const __m512 z = _mm512_set1_ps(-0.0f);
@@ -1142,7 +1142,7 @@ static inline float pvn_v16s_max_red(register const __m512 x)
 
 static inline __m512 pvn_v16s_rsqrt(register const __m512 x)
 {
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
   return _mm512_invsqrt_ps(x);
 #else /* !Intel */
   return _mm512_div_ps(_mm512_set1_ps(1.0f), _mm512_sqrt_ps(x));
@@ -1167,7 +1167,7 @@ static inline double pvn_v8d_add_red(register const __m512d x)
   return pvn_v4d_add_red(pvn_v4d_add_abs(_mm512_extractf64x4_pd(x, 0), _mm512_extractf64x4_pd(x, 1)));
 }
 
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
 #define pvn_v8d_hypot_pos pvn_v8d_hypot
 #define pvn_v8d_hypot _mm512_hypot_pd
 #else /* !Intel */
@@ -1210,7 +1210,7 @@ static inline double pvn_v8d_hypot_red(register const __m512d x)
   return pvn_v4d_hypot_red(pvn_v4d_hypot(_mm512_extractf64x4_pd(x, 0), _mm512_extractf64x4_pd(x, 1)));
 }
 
-#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))))
+#if ((defined(PVN_SLEEF) && (PVN_SLEEF > 0)) || (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER)))
 static inline __m512d pvn_v8d_lp_pos(const double _p, register const __m512d X, register const __m512d Y)
 {
   register const __m512d z = _mm512_set1_pd(-0.0);
@@ -1276,7 +1276,7 @@ static inline double pvn_v8d_max_red(register const __m512d x)
 
 static inline __m512d pvn_v8d_rsqrt(register const __m512d x)
 {
-#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(PVN_INTEL) && (PVN_INTEL > 1) && defined(PVN_INTEL_COMPILER))
   return _mm512_invsqrt_pd(x);
 #else /* !Intel */
   return _mm512_div_pd(_mm512_set1_pd(1.0), _mm512_sqrt_pd(x));

@@ -349,7 +349,7 @@ PVN_EXTERN_C void PVN_FABI(pvn_zmulz,PVN_ZMULZ)(double *const cr, double *const 
 PVN_EXTERN_C void PVN_FABI(pvn_zdivz,PVN_ZDIVZ)(double *const cr, double *const ci, const double *const ar, const double *const ai, const double *const br, const double *const bi);
 #endif /* __AVX512F__ */
 
-#if (defined(__GNUC__) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(__GNUC__) && !defined(PVN_INTEL_COMPILER))
 PVN_EXTERN_C float complex PVN_FABI(pvn_mulc,PVN_MULC)(const float complex *const a, const float complex *const b);
 PVN_EXTERN_C float complex PVN_FABI(pvn_divc,PVN_DIVC)(const float complex *const a, const float complex *const b);
 PVN_EXTERN_C float complex PVN_FABI(pvn_fmac,PVN_FMAC)(const float complex *const a, const float complex *const b, const float complex *const c);

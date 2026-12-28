@@ -7,9 +7,37 @@
 #endif /* !_USE_MATH_DEFINES */
 #endif /* _WIN32 */
 
-#if (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))
+#ifdef PVN_INTEL_COMPILER
+#error PVN_INTEL_COMPILER already defined
+#else /* !PVN_INTEL_COMPILER */
+#ifdef __INTEL_COMPILER
+#ifndef __INTEL_COMPILER_UPDATE
+#error __INTEL_COMPILER is defined but __INTEL_COMPILER_UPDATE is not
+#else /* __INTEL_COMPILER_UPDATE */
+#define PVN_INTEL_COMPILER (__INTEL_COMPILER * 100 + __INTEL_COMPILER_UPDATE) * 100
+#endif /* ?__INTEL_COMPILER_UPDATE */
+#else /* !__INTEL_COMPILER */
+#ifdef __INTEL_CLANG_COMPILER
+#ifndef __INTEL_LLVM_COMPILER
+#error __INTEL_CLANG_COMPILER is defined but __INTEL_LLVM_COMPILER is not
+#else /* __INTEL_LLVM_COMPILER */
+#if (__INTEL_CLANG_COMPILER != __INTEL_LLVM_COMPILER)
+#error __INTEL_CLANG_COMPILER and __INTEL_LLVM_COMPILER differ
+#else /* __INTEL_CLANG_COMPILER == __INTEL_LLVM_COMPILER */
+#define PVN_INTEL_COMPILER __INTEL_CLANG_COMPILER
+#endif /* __INTEL_CLANG_COMPILER ?= __INTEL_LLVM_COMPILER */
+#endif /* ?__INTEL_LLVM_COMPILER */
+#else /* !__INTEL_CLANG_COMPILER */
+#ifdef __INTEL_LLVM_COMPILER
+#error __INTEL_LLVM_COMPILER is defined but __INTEL_CLANG_COMPILER is not
+#endif /* __INTEL_LLVM_COMPILER */
+#endif /* ?__INTEL_CLANG_COMPILER */
+#endif /* ?__INTEL_COMPILER */
+#endif /* ?PVN_INTEL_COMPILER */
+
+#ifdef PVN_INTEL_COMPILER
 #include <mathimf.h>
-#else /* !Intel */
+#else /* !PVN_INTEL_COMPILER */
 #ifdef __cplusplus
 #include <complex>
 #include <cmath>
@@ -17,7 +45,7 @@
 #include <complex.h>
 #include <math.h>
 #endif /* ?__cplusplus */
-#endif /* ?Intel */
+#endif /* ?PVN_INTEL_COMPILER */
 
 #ifdef __cplusplus
 #include <cassert>
@@ -118,7 +146,7 @@ PVN_EXTERN_C unsigned PVN_FABI(pvn_cilk_nworkers,PVN_CILK_NWORKERS)();
 
 #ifndef PVN_ASSERT
 #ifdef NDEBUG
-#if (defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))
+#ifdef PVN_INTEL_COMPILER
 #define PVN_ASSERT(cond) __assume(cond)
 #elif (defined(__GNUC__) && !defined(__clang__) && !defined(__NVCOMPILER))
 #define PVN_ASSERT(cond) __attribute__((assume(cond)))
@@ -294,7 +322,7 @@ EXTERN_C _Float128 strtoflt128 (const char *s, char **sp);
 #ifdef __AVX__
 #include <immintrin.h>
 #include <cpuid.h>
-#if defined(__clang__) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))
+#if (defined(__clang__) && !defined(PVN_INTEL_COMPILER))
 #include <x86intrin.h>
 #endif /* Clang */
 #endif /* __AVX__ */

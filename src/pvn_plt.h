@@ -23,7 +23,7 @@ pvn_cmp_asc(unsigned long long,ull);
 pvn_cmp_asc(float,f);
 pvn_cmp_asc(double,d);
 pvn_cmp_asc(long double,L);
-#if (defined(PVN_QUADMATH) && (!defined(_WIN32) || !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))))
+#if (defined(PVN_QUADMATH) && (!defined(_WIN32) || !defined(PVN_INTEL_COMPILER)))
 pvn_cmp_asc(_Float128,q);
 #endif /* PVN_QUADMATH && !icx.exe */
 pvn_cmp_asc(void*,p);
@@ -47,7 +47,7 @@ pvn_cmp_dsc(unsigned long long,ull);
 pvn_cmp_dsc(float,f);
 pvn_cmp_dsc(double,d);
 pvn_cmp_dsc(long double,L);
-#if (defined(PVN_QUADMATH) && (!defined(_WIN32) || !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))))
+#if (defined(PVN_QUADMATH) && (!defined(_WIN32) || !defined(PVN_INTEL_COMPILER)))
 pvn_cmp_dsc(_Float128,q);
 #endif /* PVN_QUADMATH && !icx.exe */
 pvn_cmp_dsc(void*,p);
@@ -71,7 +71,7 @@ pvn_sort_perm(unsigned long long,ull);
 pvn_sort_perm(float,f);
 pvn_sort_perm(double,d);
 pvn_sort_perm(long double,L);
-#if (defined(PVN_QUADMATH) && (!defined(_WIN32) || !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))))
+#if (defined(PVN_QUADMATH) && (!defined(_WIN32) || !defined(PVN_INTEL_COMPILER)))
 pvn_sort_perm(_Float128,q);
 #endif /* PVN_QUADMATH && !icx.exe */
 pvn_sort_perm(void*,p);
@@ -95,7 +95,7 @@ pvn_perm(unsigned long long,ull);
 pvn_perm(float,f);
 pvn_perm(double,d);
 pvn_perm(long double,L);
-#if (defined(PVN_QUADMATH) && (!defined(_WIN32) || !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER))))
+#if (defined(PVN_QUADMATH) && (!defined(_WIN32) || !defined(PVN_INTEL_COMPILER)))
 pvn_perm(_Float128,q);
 #endif /* PVN_QUADMATH && !icx.exe */
 pvn_perm(void*,p);

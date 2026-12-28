@@ -315,7 +315,7 @@ void PVN_FABI(pvn_zdivz,PVN_ZDIVZ)(double *const cr, double *const ci, const dou
 }
 #endif /* __AVX512F__ */
 
-#if (defined(__GNUC__) && !(defined(__INTEL_CLANG_COMPILER) || defined(__INTEL_LLVM_COMPILER) || defined(__INTEL_COMPILER)))
+#if (defined(__GNUC__) && !defined(PVN_INTEL_COMPILER))
 float complex PVN_FABI(pvn_mulc,PVN_MULC)(const float complex *const a, const float complex *const b)
 {
   PVN_ASSERT(a);
