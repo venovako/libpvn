@@ -33,13 +33,14 @@ The library has been successfully built using:
 | gcc(7)   | Linux   | ppc64le  |
 | icx(8)   | Linux   | x86_64   |
 | icx(8)   | Windows | x64      |
+| nvc(9)   | Linux   | aarch64  |
 | nvc(9)   | Linux   | x86_64   |
 
 Recent versions of the compilers have been provided by or used on:
 1. [AOCC](https://www.amd.com/en/developer/aocc.html) 6.0,
 2. Homebrew (clang 23.1.8),
 3. FreeBSD (clang 21.1.8),
-4. [GCC](https://gcc.gnu.org) 16.2.0,
+4. [GCC](https://gcc.gnu.org) 17.0.0 20261220 (experimental),
 5. FreeBSD (GCC 16.2.0),
 6. Oracle Linux (GCC 16.2.1),
 7. Fedora rawhide (GCC 16.2.1),

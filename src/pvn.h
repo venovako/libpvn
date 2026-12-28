@@ -15,6 +15,7 @@
 #error __INTEL_COMPILER is defined but __INTEL_COMPILER_UPDATE is not
 #else /* __INTEL_COMPILER_UPDATE */
 #define PVN_INTEL_COMPILER (__INTEL_COMPILER * 100 + __INTEL_COMPILER_UPDATE) * 100
+#warning icc is deprecated
 #endif /* ?__INTEL_COMPILER_UPDATE */
 #else /* !__INTEL_COMPILER */
 #ifdef __INTEL_CLANG_COMPILER
