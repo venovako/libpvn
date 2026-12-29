@@ -299,7 +299,7 @@ ifneq ($(NDEBUG),g)
 DLDFLAGS += -Wl,-O$(NDEBUG)
 endif # !g
 endif # NDEBUG
-DLDFLAGS += -z global -z now
+DLDFLAGS += -Wl,-z,global -Wl,-z,now
 ifeq ($(COMPILER),nvc)
 LDFLAGS=-Wl,-E
 else # !nvc
