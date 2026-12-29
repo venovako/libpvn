@@ -5,7 +5,7 @@
 #error pvn_djs.h not intended for direct inclusion
 #endif /* !PVN_H */
 
-#if (defined(PVN_QUADMATH) || (defined(__GNUC__) && !defined(__clang__) && !defined(__NVCOMPILER) && !defined(__APPLE__)))
+#if (defined(PVN_QUADMATH) || (defined(PVN_GNU_COMPILER) && !defined(__APPLE__)))
 PVN_EXTERN_C _Float128 PVN_FABI(pvn_djs_x2q,PVN_DJS_X2Q)(const void *const x);
 #endif /* PVN_QUADMATH || gcc */
 

@@ -1,12 +1,6 @@
 #ifndef PVN_H
 #define PVN_H
 
-#ifdef _WIN32
-#ifndef _USE_MATH_DEFINES
-#define _USE_MATH_DEFINES
-#endif /* !_USE_MATH_DEFINES */
-#endif /* _WIN32 */
-
 #ifdef PVN_INTEL_COMPILER
 #error PVN_INTEL_COMPILER already defined
 #else /* !PVN_INTEL_COMPILER */
@@ -14,8 +8,8 @@
 #ifndef __INTEL_COMPILER_UPDATE
 #error __INTEL_COMPILER is defined but __INTEL_COMPILER_UPDATE is not
 #else /* __INTEL_COMPILER_UPDATE */
-#define PVN_INTEL_COMPILER (__INTEL_COMPILER * 100 + __INTEL_COMPILER_UPDATE) * 100
-#warning icc is deprecated
+#define PVN_INTEL_COMPILER ((__INTEL_COMPILER * 100 + __INTEL_COMPILER_UPDATE) * 100)
+#warning icc is DEPRECATED and known NOT to work
 #endif /* ?__INTEL_COMPILER_UPDATE */
 #else /* !__INTEL_COMPILER */
 #ifdef __INTEL_CLANG_COMPILER
@@ -35,6 +29,68 @@
 #endif /* ?__INTEL_CLANG_COMPILER */
 #endif /* ?__INTEL_COMPILER */
 #endif /* ?PVN_INTEL_COMPILER */
+
+#ifdef PVN_NVIDIA_COMPILER
+#error PVN_NVIDIA_COMPILER already defined
+#else /* !PVN_NVIDIA_COMPILER */
+#ifdef __NVCOMPILER
+#ifdef __NVCOMPILER_LLVM__
+#ifdef __NVCOMPILER_MAJOR__
+#ifdef __NVCOMPILER_MINOR__
+#ifdef __NVCOMPILER_PATCHLEVEL__
+#define PVN_NVIDIA_COMPILER ((__NVCOMPILER_MAJOR__ * 100 + __NVCOMPILER_MINOR__) * 100 + __NVCOMPILER_PATCHLEVEL__)
+#endif /* __NVCOMPILER_PATCHLEVEL__ */
+#endif /* __NVCOMPILER_MINOR__ */
+#endif /* __NVCOMPILER_MAJOR__ */
+#endif /* __NVCOMPILER_LLVM__ */
+#endif /* __NVCOMPILER */
+#endif /* ?PVN_NVIDIA_COMPILER */
+
+#ifdef PVN_CLANG_COMPILER
+#error PVN_CLANG_COMPILER already defined
+#else /* !PVN_CLANG_COMPILER */
+#ifndef PVN_INTEL_COMPILER
+#ifndef PVN_NVIDIA_COMPILER
+#ifdef __clang__
+#ifdef __clang_major__
+#ifdef __clang_minor__
+#ifdef __clang_patchlevel__
+#define PVN_CLANG_COMPILER ((__clang_major__ * 100 + __clang_minor__) * 100 + __clang_patchlevel__)
+#endif /* __clang_patchlevel__ */
+#endif /* __clang_minor__ */
+#endif /* __clang_major__ */
+#endif /* __clang__ */
+#endif /* !PVN_NVIDIA_COMPILER */
+#endif /* !PVN_INTEL_COMPILER */
+#endif /* ?PVN_CLANG_COMPILER */
+
+#ifdef PVN_GNU_COMPILER
+#error PVN_GNU_COMPILER already defined
+#else /* !PVN_GNU_COMPILER */
+#ifndef PVN_INTEL_COMPILER
+#ifndef PVN_NVIDIA_COMPILER
+#ifndef PVN_CLANG_COMPILER
+#ifdef __GNUC__
+#ifdef __GNUC_MINOR__
+#ifdef __GNUC_PATCHLEVEL__
+#define PVN_GNU_COMPILER ((__GNUC__ * 100 + __GNUC_MINOR__) * 100 + __GNUC_PATCHLEVEL__)
+#endif /* __GNUC_PATCHLEVEL__ */
+#endif /* __GNUC_MINOR__ */
+#endif /* __GNUC__ */
+#endif /* !PVN_CLANG_COMPILER */
+#endif /* !PVN_NVIDIA_COMPILER */
+#endif /* !PVN_INTEL_COMPILER */
+#endif /* ?PVN_GNU_COMPILER */
+
+#if (!defined(PVN_INTEL_COMPILER) && !defined(PVN_NVIDIA_COMPILER) && !defined(PVN_CLANG_COMPILER) && !defined(PVN_GNU_COMPILER))
+#warning UNKNOWN COMPILER (all bets are off)
+#endif /* ?COMPILER */
+
+#ifdef _WIN32
+#ifndef _USE_MATH_DEFINES
+#define _USE_MATH_DEFINES
+#endif /* !_USE_MATH_DEFINES */
+#endif /* _WIN32 */
 
 #ifdef PVN_INTEL_COMPILER
 #include <mathimf.h>
@@ -135,9 +191,13 @@ PVN_EXTERN_C unsigned PVN_FABI(pvn_cilk_nworkers,PVN_CILK_NWORKERS)();
 #define cilk_spawn
 #endif /* ?PVN_CILK */
 
+/* See, e.g,
+   https://gcc.gnu.org/onlinedocs/gcc/Attributes.html
+   https://clang.llvm.org/docs/AttributeReference.html
+*/
 #ifndef PVN_NO_PROF
 #ifdef PVN_PROFILE
-#define PVN_NO_PROF __attribute__((no_instrument_function))
+#define PVN_NO_PROF [[gnu::no_instrument_function]]
 #else /* !PVN_PROFILE */
 #define PVN_NO_PROF
 #endif /* ?PVN_PROFILE */
@@ -147,11 +207,11 @@ PVN_EXTERN_C unsigned PVN_FABI(pvn_cilk_nworkers,PVN_CILK_NWORKERS)();
 
 #ifndef PVN_ASSERT
 #ifdef NDEBUG
-#ifdef PVN_INTEL_COMPILER
+#if defined(PVN_INTEL_COMPILER)
 #define PVN_ASSERT(cond) __assume(cond)
-#elif (defined(__GNUC__) && !defined(__clang__) && !defined(__NVCOMPILER))
-#define PVN_ASSERT(cond) __attribute__((assume(cond)))
-#elif (defined(__clang__) || defined(__NVCOMPILER))
+#elif defined(PVN_GNU_COMPILER)
+#define PVN_ASSERT(cond) [[gnu::assume(cond)]]
+#elif (defined(PVN_NVIDIA_COMPILER) || defined(PVN_CLANG_COMPILER))
 #define PVN_ASSERT(cond) __builtin_assume(cond)
 #else /* unsupported compiler */
 #define PVN_ASSERT(cond) assert(cond)
@@ -323,9 +383,9 @@ EXTERN_C _Float128 strtoflt128 (const char *s, char **sp);
 #ifdef __AVX__
 #include <immintrin.h>
 #include <cpuid.h>
-#if (defined(__clang__) && !defined(PVN_INTEL_COMPILER))
+#ifdef PVN_CLANG_COMPILER
 #include <x86intrin.h>
-#endif /* Clang */
+#endif /* clang */
 #endif /* __AVX__ */
 #ifdef __PPC__
 #include <sys/platform/ppc.h>

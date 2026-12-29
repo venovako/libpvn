@@ -84,7 +84,7 @@ static inline long long pvn_time_mono_res()
   return (clock_getres(PVN_CLOCK_MONOTONIC, &t) ? -1ll : pvn_t2ns(&t));
 }
 
-#if !defined(__NVCOMPILER) && defined(__x86_64__)
+#if (defined(__x86_64__) && !defined(PVN_NVIDIA_COMPILER))
 static inline unsigned long long pvn_rdtsc_beg(unsigned aux[static restrict 1])
 {
   _mm_mfence();

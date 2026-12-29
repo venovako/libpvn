@@ -15,7 +15,7 @@ typedef struct {
   size_t level;
 } pvn_prof_rec_x;
 
-static int PVN_NO_PROF addr_cmp(const pvn_addr_rec_x *a, const pvn_addr_rec_x *b)
+PVN_NO_PROF static int addr_cmp(const pvn_addr_rec_x *a, const pvn_addr_rec_x *b)
 {
   PVN_ASSERT(a);
   PVN_ASSERT(b);
@@ -28,7 +28,7 @@ static int PVN_NO_PROF addr_cmp(const pvn_addr_rec_x *a, const pvn_addr_rec_x *b
   return 0;
 }
 
-static ssize_t PVN_NO_PROF proct(FILE *const pt, FILE *const bt, FILE *const st, FILE *const tt)
+PVN_NO_PROF static ssize_t proct(FILE *const pt, FILE *const bt, FILE *const st, FILE *const tt)
 {
   PVN_ASSERT(pt);
   PVN_ASSERT(bt);
@@ -118,7 +118,7 @@ static ssize_t PVN_NO_PROF proct(FILE *const pt, FILE *const bt, FILE *const st,
   return max_level;
 }
 
-int PVN_NO_PROF main(int argc, char *argv[])
+PVN_NO_PROF int main(int argc, char *argv[])
 {
 #ifdef PVN_PROFILE
   (void)printf("PVN_PROFILE=%u\n", PVN_PROFILE);
@@ -174,13 +174,13 @@ static FILE *st_file = (FILE*)NULL;
 static PVN_THREAD char file_name[20];
 static PVN_THREAD FILE *pt_file = (FILE*)NULL;
 
-static void PVN_NO_PROF pflerror(const char *const f, const int l)
+PVN_NO_PROF static void pflerror(const char *const f, const int l)
 {
   (void)fprintf(stderr, "\n%s(%d): %s\n", f, l, strerror(errno));
   (void)fflush(stderr);
 }
 
-static int PVN_NO_PROF bt_comp(const void *a, const void *b)
+PVN_NO_PROF static int bt_comp(const void *a, const void *b)
 {
   PVN_ASSERT(a);
   PVN_ASSERT(b);
@@ -195,7 +195,7 @@ static int PVN_NO_PROF bt_comp(const void *a, const void *b)
   return 0;
 }
 
-static void PVN_NO_PROF bt_action(const void *node, VISIT order, int level)
+PVN_NO_PROF static void bt_action(const void *node, VISIT order, int level)
 {
   if ((order == postorder) || (order == leaf)) {
     if (node) {
@@ -218,7 +218,7 @@ static void PVN_NO_PROF bt_action(const void *node, VISIT order, int level)
   }
 }
 
-static void PVN_NO_PROF bt_destroy()
+PVN_NO_PROF static void bt_destroy()
 {
   while (bt_root) {
     pvn_addr_rec_t *const p = *(pvn_addr_rec_t**)bt_root;
@@ -235,7 +235,7 @@ static void PVN_NO_PROF bt_destroy()
 }
 
 /* TODO: it is assumed that atexit() handlers are called when exactly one thread of the process has remained running. */
-static void PVN_NO_PROF on_prog_exit()
+PVN_NO_PROF static void on_prog_exit()
 {
 #if (PVN_PROFILE > 0u)
   if (pthread_mutex_lock(&prof_lock)) {
@@ -270,7 +270,7 @@ static void PVN_NO_PROF on_prog_exit()
 #endif /* PVN_PROFILE */
 }
 
-static int PVN_NO_PROF bt_insert(void *addr)
+PVN_NO_PROF static int bt_insert(void *addr)
 {
   if (!addr) {
     pflerror(__FILE__, __LINE__);
@@ -336,7 +336,7 @@ static int PVN_NO_PROF bt_insert(void *addr)
   return r;
 }
 
-PVN_EXTERN_C void PVN_NO_PROF __cyg_profile_func_enter(void *const this_fn, void *const call_site)
+PVN_NO_PROF PVN_EXTERN_C void __cyg_profile_func_enter(void *const this_fn, void *const call_site)
 {
   bool once = false;
   if (!pt_file) {
@@ -399,7 +399,7 @@ PVN_EXTERN_C void PVN_NO_PROF __cyg_profile_func_enter(void *const this_fn, void
   }
 }
 
-PVN_EXTERN_C void PVN_NO_PROF __cyg_profile_func_exit(void *const this_fn, void *const call_site)
+PVN_NO_PROF PVN_EXTERN_C void __cyg_profile_func_exit(void *const this_fn, void *const call_site)
 {
   if (pt_file) {
     pvn_prof_rec_t pr = { this_fn, NULL /* a marker for func_exit */, (long)call_site /* just to use the argument */};

@@ -22,7 +22,7 @@ int main(int argc, char *argv[])
 #else /* !PVN_TEST */
 int PVN_FABI(pvn_ran_open,PVN_RAN_OPEN)()
 {
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
   return __RDRND__;
 #else /* !__RDRND__ */
   return open("/dev/random", (O_RDONLY | PVN_LF64));
@@ -31,7 +31,7 @@ int PVN_FABI(pvn_ran_open,PVN_RAN_OPEN)()
 
 int PVN_FABI(pvn_ran_close,PVN_RAN_CLOSE)(const int *const u)
 {
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
   return (u ? ((*u < 0) ? -1 : 0) : -1);
 #else /* !__RDRND__ */
   return (u ? close(*u) : -1);
@@ -42,7 +42,7 @@ int PVN_FABI(pvn_ran_16,PVN_RAN_16)(const int *const u, uint16_t *const r)
 {
   PVN_ASSERT(u);
   PVN_ASSERT(r);
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
   return _rdrand16_step(r);
 #else /* !__RDRND__ */
   return (read(*u, r, sizeof(*r)) == (ssize_t)(sizeof(*r)));
@@ -53,7 +53,7 @@ int PVN_FABI(pvn_ran_32,PVN_RAN_32)(const int *const u, uint32_t *const r)
 {
   PVN_ASSERT(u);
   PVN_ASSERT(r);
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
   return _rdrand32_step(r);
 #else /* !__RDRND__ */
   return (read(*u, r, sizeof(*r)) == (ssize_t)(sizeof(*r)));
@@ -64,7 +64,7 @@ int PVN_FABI(pvn_ran_64,PVN_RAN_64)(const int *const u, uint64_t *const r)
 {
   PVN_ASSERT(u);
   PVN_ASSERT(r);
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
   return _rdrand64_step((unsigned long long*)r);
 #else /* !__RDRND__ */
   return (read(*u, r, sizeof(*r)) == (ssize_t)(sizeof(*r)));
@@ -80,7 +80,7 @@ float PVN_FABI(pvn_ran_safe_f,PVN_RAN_SAFE_F)(const int *const u, const int *con
   if (*u < 0)
     return r;
   while (!(a >= rmin) || !(a <= rmax)) {
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
     while (!_rdrand32_step((unsigned*)&r)) /**/;
     a = __builtin_fabsf(r);
 #else /* !__RDRND__ */
@@ -106,7 +106,7 @@ float PVN_FABI(pvn_ran_f,PVN_RAN_F)(const int *const u)
 {
   PVN_ASSERT(u);
   float r = ((*u < 0) ? __builtin_nanf("") : 0.0f);
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
   while (!_rdrand32_step((unsigned*)&r)) /**/;
 #else /* !__RDRND__ */
   ssize_t s = 0;
@@ -131,7 +131,7 @@ double PVN_FABI(pvn_ran_safe,PVN_RAN_SAFE)(const int *const u, const int *const 
   if (*u < 0)
     return r;
   while (!(a >= rmin) || !(a <= rmax)) {
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
     while (!_rdrand64_step((unsigned long long*)&r)) /**/;
     a = __builtin_fabs(r);
 #else /* !__RDRND__ */
@@ -157,7 +157,7 @@ double PVN_FABI(pvn_ran,PVN_RAN)(const int *const u)
 {
   PVN_ASSERT(u);
   double r = ((*u < 0) ? __builtin_nan("") : 0.0);
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
   while (!_rdrand64_step((unsigned long long*)&r)) /**/;
 #else /* !__RDRND__ */
   ssize_t s = 0;
@@ -197,7 +197,7 @@ long double PVN_FABI(pvn_ran_safe_l,PVN_RAN_SAFE_L)(const int *const u, const in
   if (*u < 0)
     return r;
   while (!(a >= rmin) || !(a <= rmax)) {
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
     while (!_rdrand64_step((unsigned long long*)&r)) /**/;
     while (!_rdrand16_step((unsigned short*)((unsigned long long*)&r + 1))) /**/;
     a = __builtin_fabsl(r);
@@ -232,7 +232,7 @@ long double PVN_FABI(pvn_ran_l,PVN_RAN_L)(const int *const u)
 {
   PVN_ASSERT(u);
   long double r = ((*u < 0) ? __builtin_nanl("") : 0.0L);
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
   while (!_rdrand64_step((unsigned long long*)&r)) /**/;
   while (!_rdrand16_step((unsigned short*)((unsigned long long*)&r + 1))) /**/;
 #else /* !__RDRND__ */
@@ -267,7 +267,7 @@ _Float128 PVN_FABI(pvn_ran_safe_q,PVN_RAN_SAFE_Q)(const int *const u, const int 
   if (*u < 0)
     return r;
   while (!(a >= rmin) || !(a <= rmax)) {
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
     while (!_rdrand64_step((unsigned long long*)&r)) /**/;
     while (!_rdrand64_step((unsigned long long*)&r + 1)) /**/;
     a = fabsq(r);
@@ -294,7 +294,7 @@ _Float128 PVN_FABI(pvn_ran_q,PVN_RAN_Q)(const int *const u)
 {
   PVN_ASSERT(u);
   _Float128 r = ((*u < 0) ? (0.0q / 0.0q) : 0.0q);
-#if (defined(__RDRND__) && !defined(__NVCOMPILER))
+#if (defined(__RDRND__) && !defined(PVN_NVIDIA_COMPILER))
   while (!_rdrand64_step((unsigned long long*)&r)) /**/;
   while (!_rdrand64_step((unsigned long long*)&r + 1)) /**/;
 #else /* !__RDRND__ */

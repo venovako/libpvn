@@ -34,7 +34,7 @@ int main(int argc, char *argv[])
   return EXIT_SUCCESS;
 }
 #else /* !PVN_TEST */
-#if (defined(PVN_QUADMATH) || (defined(__GNUC__) && !defined(__clang__) && !defined(__NVCOMPILER) && !defined(__APPLE__)))
+#if (defined(PVN_QUADMATH) || (defined(PVN_GNU_COMPILER) && !defined(__APPLE__)))
 /* it is assumed that no pseudo-NaN, pseudo-Inf, pseudo-subnormal and unnormal extended precision values are supplied */
 _Float128 PVN_FABI(pvn_djs_x2q,PVN_DJS_X2Q)(const void *const x)
 {
