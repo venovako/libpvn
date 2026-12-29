@@ -415,6 +415,7 @@ LNK += -lpthread -lm
 ifneq ($(findstring MINGW64,$(OS)),MINGW64)
 LNK += -ldl
 endif # !MINGW64
+LNK += -lc
 LNKX=-L$(CURDIR)
 ifeq ($(OS),Darwin)
 LNKX += -Wl,-rpath,$(CURDIR)
