@@ -2,9 +2,6 @@ ARFLAGS=rsv
 CC=$(COMPILER_PREFIX)clang$(COMPILER_SUFFIX)
 CXX=$(COMPILER_PREFIX)clang++$(COMPILER_SUFFIX)
 FC=$(COMPILER_PREFIX)flang$(COMPILER_SUFFIX)
-ifndef CLANG
-CLANG=$(CC)
-endif # !CLANG
 ifdef NDEBUG
 PFLAGS=-DNDEBUG=$(NDEBUG)
 CFLAGS=-O$(NDEBUG) -fno-math-errno -fvectorize -fslp-vectorize

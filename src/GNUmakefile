@@ -40,24 +40,13 @@ endif # !COMPILER
 ifneq ($(COMPILER),gcc)
 ifndef GCC
 ifeq ($(OS),Darwin)
-ifdef GNU
+ifndef GNU
+GNU=-16
+endif # !GNU
+endif # Darwin
 GCC=gcc$(GNU)
-else # !GNU
-GCC=gcc-16
-endif # ?GNU
-else # !Darwin
-GCC=gcc$(GNU)
-endif # ?Darwin
 endif # !GCC
 endif # !gcc
-
-ifeq ($(OS),Darwin)
-ifneq ($(COMPILER),clang)
-ifndef CLANG
-CLANG=$(LLVM)clang
-endif # !CLANG
-endif # !clang
-endif # Darwin
 
 include $(COMPILER).mk
 MKFS=GNUmakefile $(COMPILER).mk
@@ -453,8 +442,13 @@ libpvn.a: $(OBJS) $(MKFS)
 	$(AR) $(ARFLAGS) $@ $(OBJS)
 
 libpvn.dylib: libpvn.a $(MKFS)
-	$(CLANG) $(DLDFLAGS) -o $@ $(OBJS) $(LNK)
+	$(CC) $(DLDFLAGS) -o $@ $(OBJS) $(LNK)
 
+# Everything works fine when creating libpvn.so with ld on Linux+glibc,
+# until the PROFILE macro is set, and so atexit(3) becomes required in
+# pvn_prof.c.  This thread explains the "undefined reference to atexit"
+# error and why a shared library should NOT be created with ld:
+# https://sourceware.org/pipermail/libc-alpha/2001-May/006538.html
 libpvn.so: libpvn.a $(MKFS)
 	$(CC) -shared $(DLDFLAGS) -o $@ $(OBJS)
 
