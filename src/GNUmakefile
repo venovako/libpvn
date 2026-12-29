@@ -236,12 +236,18 @@ endif # PROFILE
 endif # OPENMP
 
 ifdef PROFILE
-PFLAGS += -DPVN_PROFILE=$(PROFILE)u
 ifeq ($(COMPILER),nvc)
-CFLAGS += -Minstrument
-CXXFLAGS += -Minstrument
-FCFLAGS += -Minstrument
+# the following output is produced with nvc 26.11ng-beta-0:
+# inlinable function call in a function with debug info must have a !dbg location
+#   call void @__cyg_profile_func_enter(ptr %prof.thisfn, ptr %prof.callsite)
+# see also https://github.com/llvm/llvm-project/issues/58770
+$(warning profiling is not supported with nvc)
+override undefine PROFILE
+#CFLAGS += -Minstrument
+#CXXFLAGS += -Minstrument
+#FCFLAGS += -Minstrument
 else # !nvc
+PFLAGS += -DPVN_PROFILE=$(PROFILE)u
 CFLAGS += -fno-inline -finstrument-functions
 CXXFLAGS += -fno-inline -finstrument-functions
 FCFLAGS += -fno-inline -finstrument-functions
