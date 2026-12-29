@@ -293,13 +293,13 @@ else # !Darwin
 ifndef STATIC
 PFLAGS += -DPVN_DYNAMIC=1
 endif # !STATIC
-DLDFLAGS=--sort-common --warn-common
+DLDFLAGS=-Wl,--sort-common -Wl,--warn-common
 ifdef NDEBUG
 ifneq ($(NDEBUG),g)
-DLDFLAGS += -O$(NDEBUG)
+DLDFLAGS += -Wl,-O$(NDEBUG)
 endif # !g
 endif # NDEBUG
-DLDFLAGS += -z global -z now -lc
+DLDFLAGS += -z global -z now
 ifeq ($(COMPILER),nvc)
 LDFLAGS=-Wl,-E
 else # !nvc
@@ -456,7 +456,7 @@ libpvn.dylib: libpvn.a $(MKFS)
 	$(CLANG) $(DLDFLAGS) -o $@ $(OBJS) $(LNK)
 
 libpvn.so: libpvn.a $(MKFS)
-	ld -shared $(DLDFLAGS) -o $@ $(OBJS)
+	$(CC) -shared $(DLDFLAGS) -o $@ $(OBJS)
 
 %.o : %.c $(HDRS) $(MKFS)
 	$(CC) $(CCFLAGS) -c $< -o $@
