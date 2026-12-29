@@ -38,16 +38,20 @@ CFLAGS += -ffp-model=precise -ffp-contract=fast -fno-math-errno
 CXXFLAGS += -ffp-model=precise -ffp-contract=fast -fno-math-errno
 FCFLAGS += -ffp-contract=fast
 endif # ?STRICT
+ifneq ($(findstring ibm,$(CC)),ibm)
 CFLAGS += -fprotect-parens
 CXXFLAGS += -fprotect-parens
+endif # !ibm
 FCFLAGS += -fhonor-infinities -fhonor-nans
 ifndef VECLEN
 CFLAGS += -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer
 CXXFLAGS += -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer
 FCFLAGS += -fno-omit-frame-pointer
 endif # !VECLEN
+ifneq ($(findstring ibm,$(CC)),ibm)
 CFLAGS += -Wno-overriding-option -Wno-deprecated-octal-literals
 CXXFLAGS += -Wno-overriding-option -Wno-deprecated-octal-literals
+endif # !ibm
 ifdef OPENMP
 ifeq ($(OPENMP),cilk)
 PFLAGS += -DPVN_CILK=3
