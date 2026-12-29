@@ -230,7 +230,7 @@ CR_OBJS=$(CR_SRCS:.c=.o)
 ifdef OPENMP
 ifdef PROFILE
 ifeq ($(PROFILE),0)
-PROFILE=1
+override PROFILE=1
 endif # ?PROFILE
 endif # PROFILE
 endif # OPENMP
