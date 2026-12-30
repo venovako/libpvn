@@ -154,6 +154,9 @@ PVN_NO_PROF int main(int argc, char *argv[])
 #if (PVN_PROFILE > 0u)
 static pthread_mutex_t prof_lock = PTHREAD_MUTEX_INITIALIZER;
 #ifndef PVN_THREAD
+/* TODO: replace __thread with thread_local once C23 is widespread;
+   until then, see https://gcc.gnu.org/onlinedocs/gcc/Thread-Local.html
+*/
 #define PVN_THREAD __thread
 #else /* PVN_THREAD */
 #error PVN_THREAD already defined

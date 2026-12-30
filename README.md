@@ -79,7 +79,8 @@ Fortran (column-major) array order is assumed for the functions that operate on 
 All functions declared with `PVN_FABI` should be callable from Fortran without an explicit interface, just by declaring them `EXTERNAL`.
 If a Fortran-callable function takes a string as an argument, the string should be nul-terminated (e.g., by appending `c_null_char` to it).
 
-The `MARCH` option can be used to indicate a CPU architecture other than `native` (or `Host`, for `icx`).
+The `NATIVE` and `MARCH` options can be used to indicate a CPU architecture other than `native` (or `Host`, for `icx`).
+See, e.g., `src/gcc.mk` and `src/icx.mk` for details.
 
 The `OPENMP` option enables OpenMP:
 - `OPENMP=0` only enables the compiler's OpenMP support,
