@@ -2,8 +2,7 @@ OS=$(shell uname)
 
 ifdef STATIC
 ifeq ($(OS),Darwin)
-$(warning static linking is not supported on Darwin)
-override undefine STATIC
+$(error static linking is not supported on Darwin) #override undefine STATIC
 endif # Darwin
 else # !STATIC
 ifeq ($(findstring MINGW64,$(OS)),MINGW64)
@@ -241,8 +240,7 @@ ifeq ($(COMPILER),nvc)
 # inlinable function call in a function with debug info must have a !dbg location
 #   call void @__cyg_profile_func_enter(ptr %prof.thisfn, ptr %prof.callsite)
 # see also https://github.com/llvm/llvm-project/issues/58770
-$(warning profiling is not supported with nvc)
-override undefine PROFILE
+$(error profiling is not supported with nvc) #override undefine PROFILE
 #CFLAGS += -Minstrument
 #CXXFLAGS += -Minstrument
 #FCFLAGS += -Minstrument
@@ -288,7 +286,7 @@ else # !Darwin
 ifndef STATIC
 PFLAGS += -DPVN_DYNAMIC=1
 endif # !STATIC
-DLDFLAGS=-Wl,--sort-common -Wl,--warn-common
+DLDFLAGS=-shared -Wl,--sort-common -Wl,--warn-common
 ifdef NDEBUG
 ifneq ($(NDEBUG),g)
 DLDFLAGS += -Wl,-O$(NDEBUG)
@@ -447,16 +445,18 @@ endif # ?Linux
 libpvn.a: $(OBJS) $(MKFS)
 	$(AR) $(ARFLAGS) $@ $(OBJS)
 
+ifeq ($(OS),Darwin)
 libpvn.dylib: libpvn.a $(MKFS)
 	$(CC) $(DLDFLAGS) -o $@ $(OBJS) $(LNK)
-
+else # !Darwin
 # Everything works fine when creating libpvn.so with ld on Linux+glibc,
 # until the PROFILE macro is set, and so atexit(3) becomes required in
 # pvn_prof.c.  This thread explains the "undefined reference to atexit"
 # error and why a shared library should NOT be created with ld:
 # https://sourceware.org/pipermail/libc-alpha/2001-May/006538.html
 libpvn.so: libpvn.a $(MKFS)
-	$(CC) -shared $(DLDFLAGS) -o $@ $(OBJS)
+	$(CC) $(DLDFLAGS) -o $@ $(OBJS)
+endif # ?Darwin
 
 %.o : %.c $(HDRS) $(MKFS)
 	$(CC) $(CCFLAGS) -c $< -o $@

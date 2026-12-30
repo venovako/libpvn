@@ -81,5 +81,6 @@ pvn.mk
 *.bt
 *.pt
 *.st
+*.tt
 doc/html
 tmp
