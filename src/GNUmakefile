@@ -439,12 +439,12 @@ ex: all ../var/ex_cpp.exe ../var/ex_ftn.exe
 
 help:
 ifeq ($(OS),Linux)
-	@echo $(MAKE) "[COMPILER=gcc|clang|icx|nvc|aoc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|clean|help]"
+	@echo $(MAKE) "[COMPILER=gcc|clang|icx|nvc|aoc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|ex|clean|help]"
 else # !Linux
 ifeq ($(OS),Darwin)
-	@echo $(MAKE) "[COMPILER=clang|gcc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [SORT=qsort|psort|heapsort|mergesort] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [all|clean|help]"
+	@echo $(MAKE) "[COMPILER=clang|gcc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [SORT=qsort|psort|heapsort|mergesort] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [all|ex|clean|help]"
 else # !Darwin
-	@echo $(MAKE) "[COMPILER=clang|gcc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [SORT=qsort|heapsort|mergesort] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|clean|help]"
+	@echo $(MAKE) "[COMPILER=clang|gcc] [COMPILER_PREFIX=...] [COMPILER_SUFFIX=...] [NATIVE=...] [MARCH=...] [NDEBUG=0|1|2|3|...] [STRICT=0|1] [PRINTOUT=OUT|ERR] [VECLEN=...] [OPENMP=...] [PROFILE=...] [SAFE=...] [SORT=qsort|heapsort|mergesort] [QUADMATH=...] [GMP=...] [MPFR=...] [MPC=...] [SLEEF=... [sleef=1|0|2]] [STATIC=-S|-s] [all|ex|clean|help]"
 endif # ?Darwin
 endif # ?Linux
 

@@ -206,6 +206,7 @@ typedef void (*sig_t)(int);
    https://gcc.gnu.org/onlinedocs/gcc/Attributes.html
    https://clang.llvm.org/docs/AttributeReference.html
    https://en.cppreference.com/cpp/language/attributes
+   https://gcc.gnu.org/onlinedocs/cpp/Standard-Predefined-Macros.html
 */
 #ifndef PVN_NO_PROF
 #ifdef PVN_PROFILE
