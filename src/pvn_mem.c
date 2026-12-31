@@ -10,6 +10,12 @@ int main(int argc, char *argv[])
   (void)printf("page size = %zu\n", PVN_FABI(pvn_pagesize,PVN_PAGESIZE)());
   const size_t a = (size_t)10u;
   (void)printf("pvn_alignment(10) = %zu\n", PVN_FABI(pvn_alignment,PVN_ALIGNMENT)(&a));
+  (void)printf("alignof(float complex) = %zu\n", alignof(float complex));
+  (void)printf("alignof(double complex) = %zu\n", alignof(double complex));
+  (void)printf("alignof(long double complex) = %zu\n", alignof(long double complex));
+#ifdef PVN_QUADMATH
+  (void)printf("alignof(_Float128 complex) = %zu\n", alignof(_Float128 complex));
+#endif /* PVN_QUADMATH */
   return EXIT_SUCCESS;
 }
 #else /* !PVN_TEST */

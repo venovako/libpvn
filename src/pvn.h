@@ -107,6 +107,12 @@
 #endif /* ?__cplusplus */
 #endif /* ?PVN_INTEL_COMPILER */
 
+/* This HACK makes the pvn*.h headers C++-friendly again.
+   If a C++ code includes pvn.h, it will `see' std::complex<T> types in the
+   headers, but libpvn itself remains C-only, with the corresponding native
+   T complex types in the implementation.  This depends on the identical
+   memory representation and alignment of the C and the C++ complex types.
+*/
 #ifndef PVN_COMPLEX_T
 #ifdef __cplusplus
 #define PVN_COMPLEX_T(T) std::complex<T>
@@ -401,7 +407,7 @@ EXTERN_C _Float128 strtoflt128 (const char *s, char **sp);
 #ifndef off_t
 #define off_t ssize_t
 #endif /* !off_t */
-/* TODO: work-around some internal compiler errors, remove when not needed */
+/* TODO: work-around for some internal compiler errors, remove when not needed */
 #define __builtin_frexpl frexpl
 #include "../inc/getdelim.h"
 #include "../inc/getopt.h"
@@ -429,7 +435,7 @@ PVN_EXTERN_C unsigned PVN_FABI(pvn_cilk_nworkers,PVN_CILK_NWORKERS)();
 
 #if (defined(__cplusplus) && (__cplusplus >= 201703L))
 #define register
-#endif /* no register keyword in C++17+ */
+#endif /* no register keyword in the `modern' C++ */
 
 #include "pvn_aux.h"
 #include "pvn_bio.h"
