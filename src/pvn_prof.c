@@ -15,7 +15,7 @@ typedef struct {
   size_t level;
 } pvn_prof_rec_x;
 
-PVN_NO_PROF static int addr_cmp(const pvn_addr_rec_x *a, const pvn_addr_rec_x *b)
+PVN_NO_PROF(static int) addr_cmp(const pvn_addr_rec_x *a, const pvn_addr_rec_x *b)
 {
   PVN_ASSERT(a);
   PVN_ASSERT(b);
@@ -28,7 +28,7 @@ PVN_NO_PROF static int addr_cmp(const pvn_addr_rec_x *a, const pvn_addr_rec_x *b
   return 0;
 }
 
-PVN_NO_PROF static ssize_t proct(FILE *const pt, FILE *const bt, FILE *const st, FILE *const tt)
+PVN_NO_PROF(static ssize_t) proct(FILE *const pt, FILE *const bt, FILE *const st, FILE *const tt)
 {
   PVN_ASSERT(pt);
   PVN_ASSERT(bt);
@@ -118,7 +118,7 @@ PVN_NO_PROF static ssize_t proct(FILE *const pt, FILE *const bt, FILE *const st,
   return max_level;
 }
 
-PVN_NO_PROF int main(int argc, char *argv[])
+PVN_NO_PROF(int) main(int argc, char *argv[])
 {
 #ifdef PVN_PROFILE
   (void)printf("PVN_PROFILE=%u\n", PVN_PROFILE);
@@ -153,20 +153,11 @@ PVN_NO_PROF int main(int argc, char *argv[])
 #ifdef PVN_PROFILE
 #if (PVN_PROFILE > 0u)
 static pthread_mutex_t prof_lock = PTHREAD_MUTEX_INITIALIZER;
-#ifndef PVN_THREAD
-/* TODO: replace __thread with thread_local once C23 is widespread;
-   until then, see https://gcc.gnu.org/onlinedocs/gcc/Thread-Local.html
-*/
-#define PVN_THREAD __thread
-#else /* PVN_THREAD */
-#error PVN_THREAD already defined
-#endif /* ?PVN_THREAD */
 #else /* PVN_PROFILE == 0u */
-#ifndef PVN_THREAD
-#define PVN_THREAD
-#else /* PVN_THREAD */
-#error PVN_THREAD already defined
-#endif /* ?PVN_THREAD */
+#ifdef PVN_THREAD_LOCAL
+#undef PVN_THREAD_LOCAL
+#endif /* PVN_THREAD_LOCAL */
+#define PVN_THREAD_LOCAL
 #endif /* ?PVN_PROFILE */
 static void (*on_exit_ptr)(void) = (void (*)(void))NULL;
 static long tbase = 0l;
@@ -174,16 +165,16 @@ static unsigned long thr_id = 0ul;
 static void *bt_root = NULL;
 static FILE *bt_file = (FILE*)NULL;
 static FILE *st_file = (FILE*)NULL;
-static PVN_THREAD char file_name[20];
-static PVN_THREAD FILE *pt_file = (FILE*)NULL;
+static PVN_THREAD_LOCAL char file_name[20];
+static PVN_THREAD_LOCAL FILE *pt_file = (FILE*)NULL;
 
-PVN_NO_PROF static void pflerror(const char *const f, const int l)
+PVN_NO_PROF(static void) pflerror(const char *const f, const int l)
 {
   (void)fprintf(stderr, "\n%s(%d): %s\n", f, l, strerror(errno));
   (void)fflush(stderr);
 }
 
-PVN_NO_PROF static int bt_comp(const void *a, const void *b)
+PVN_NO_PROF(static int) bt_comp(const void *a, const void *b)
 {
   PVN_ASSERT(a);
   PVN_ASSERT(b);
@@ -198,7 +189,7 @@ PVN_NO_PROF static int bt_comp(const void *a, const void *b)
   return 0;
 }
 
-PVN_NO_PROF static void bt_action(const void *node, VISIT order, int level)
+PVN_NO_PROF(static void) bt_action(const void *node, VISIT order, int level)
 {
   if ((order == postorder) || (order == leaf)) {
     if (node) {
@@ -221,7 +212,7 @@ PVN_NO_PROF static void bt_action(const void *node, VISIT order, int level)
   }
 }
 
-PVN_NO_PROF static void bt_destroy()
+PVN_NO_PROF(static void) bt_destroy()
 {
   while (bt_root) {
     pvn_addr_rec_t *const p = *(pvn_addr_rec_t**)bt_root;
@@ -238,7 +229,7 @@ PVN_NO_PROF static void bt_destroy()
 }
 
 /* TODO: it is assumed that atexit() handlers are called when exactly one thread of the process has remained running. */
-PVN_NO_PROF static void on_prog_exit()
+PVN_NO_PROF(static void) on_prog_exit()
 {
 #if (PVN_PROFILE > 0u)
   if (pthread_mutex_lock(&prof_lock)) {
@@ -273,7 +264,7 @@ PVN_NO_PROF static void on_prog_exit()
 #endif /* PVN_PROFILE */
 }
 
-PVN_NO_PROF static int bt_insert(void *addr)
+PVN_NO_PROF(static int) bt_insert(void *addr)
 {
   if (!addr) {
     pflerror(__FILE__, __LINE__);
@@ -339,7 +330,7 @@ PVN_NO_PROF static int bt_insert(void *addr)
   return r;
 }
 
-PVN_NO_PROF PVN_EXTERN_C void __cyg_profile_func_enter(void *const this_fn, void *const call_site)
+PVN_NO_PROF(PVN_EXTERN_C void) __cyg_profile_func_enter(void *const this_fn, void *const call_site)
 {
   bool once = false;
   if (!pt_file) {
@@ -402,7 +393,7 @@ PVN_NO_PROF PVN_EXTERN_C void __cyg_profile_func_enter(void *const this_fn, void
   }
 }
 
-PVN_NO_PROF PVN_EXTERN_C void __cyg_profile_func_exit(void *const this_fn, void *const call_site)
+PVN_NO_PROF(PVN_EXTERN_C void) __cyg_profile_func_exit(void *const this_fn, void *const call_site)
 {
   if (pt_file) {
     pvn_prof_rec_t pr = { this_fn, NULL /* a marker for func_exit */, (long)call_site /* just to use the argument */};

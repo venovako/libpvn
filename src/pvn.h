@@ -197,20 +197,38 @@ PVN_EXTERN_C unsigned PVN_FABI(pvn_cilk_nworkers,PVN_CILK_NWORKERS)();
 */
 #ifndef PVN_NO_PROF
 #ifdef PVN_PROFILE
-#define PVN_NO_PROF [[gnu::no_instrument_function]]
+#if (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L))
+#define PVN_NO_PROF(Q) [[gnu::no_instrument_function]] Q
+#else /* __STDC_VERSION__ < 202311L */
+#define PVN_NO_PROF(Q) Q __attribute__((no_instrument_function))
+#endif /* ?__STDC_VERSION__ */
 #else /* !PVN_PROFILE */
-#define PVN_NO_PROF
+#define PVN_NO_PROF(Q) Q
 #endif /* ?PVN_PROFILE */
 #else /* PVN_NO_PROF */
 #error PVN_NO_PROF already defined
 #endif /* ?PVN_NO_PROF */
+
+#ifndef PVN_THREAD_LOCAL
+#if (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L))
+#define PVN_THREAD_LOCAL thread_local
+#else /* __STDC_VERSION__ < 202311L */
+#define PVN_THREAD_LOCAL __thread
+#endif /* ?__STDC_VERSION__ */
+#else /* PVN_THREAD_LOCAL */
+#error PVN_THREAD_LOCAL already defined
+#endif /* ?PVN_THREAD_LOCAL */
 
 #ifndef PVN_ASSERT
 #ifdef NDEBUG
 #if defined(PVN_INTEL_COMPILER)
 #define PVN_ASSERT(cond) __assume(cond)
 #elif defined(PVN_GNU_COMPILER)
+#if (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L))
 #define PVN_ASSERT(cond) [[gnu::assume(cond)]]
+#else /* __STDC_VERSION__ < 202311L */
+#define PVN_ASSERT(cond) __attribute__((assume(cond)))
+#endif /* ?__STDC_VERSION__ */
 #elif (defined(PVN_NVIDIA_COMPILER) || defined(PVN_CLANG_COMPILER))
 #define PVN_ASSERT(cond) __builtin_assume(cond)
 #else /* unsupported compiler */
