@@ -350,56 +350,56 @@ PVN_EXTERN_C void PVN_FABI(pvn_zdivz,PVN_ZDIVZ)(double *const cr, double *const 
 #endif /* __AVX512F__ */
 
 #if (defined(__GNUC__) && !defined(PVN_INTEL_COMPILER))
-PVN_EXTERN_C float complex PVN_FABI(pvn_mulc,PVN_MULC)(const float complex *const a, const float complex *const b);
-PVN_EXTERN_C float complex PVN_FABI(pvn_divc,PVN_DIVC)(const float complex *const a, const float complex *const b);
-PVN_EXTERN_C float complex PVN_FABI(pvn_fmac,PVN_FMAC)(const float complex *const a, const float complex *const b, const float complex *const c);
-PVN_EXTERN_C float complex PVN_FABI(pvn_fmmac,PVN_FMMAC)(const float complex *const a, const float complex *const b, const float complex *const c, const float complex *const d);
+PVN_EXTERN_C PVN_COMPLEX_T(float) PVN_FABI(pvn_mulc,PVN_MULC)(const PVN_COMPLEX_T(float) *const a, const PVN_COMPLEX_T(float) *const b);
+PVN_EXTERN_C PVN_COMPLEX_T(float) PVN_FABI(pvn_divc,PVN_DIVC)(const PVN_COMPLEX_T(float) *const a, const PVN_COMPLEX_T(float) *const b);
+PVN_EXTERN_C PVN_COMPLEX_T(float) PVN_FABI(pvn_fmac,PVN_FMAC)(const PVN_COMPLEX_T(float) *const a, const PVN_COMPLEX_T(float) *const b, const PVN_COMPLEX_T(float) *const c);
+PVN_EXTERN_C PVN_COMPLEX_T(float) PVN_FABI(pvn_fmmac,PVN_FMMAC)(const PVN_COMPLEX_T(float) *const a, const PVN_COMPLEX_T(float) *const b, const PVN_COMPLEX_T(float) *const c, const PVN_COMPLEX_T(float) *const d);
 
-PVN_EXTERN_C double complex PVN_FABI(pvn_mulz,PVN_MULZ)(const double complex *const a, const double complex *const b);
-PVN_EXTERN_C double complex PVN_FABI(pvn_divz,PVN_DIVZ)(const double complex *const a, const double complex *const b);
-PVN_EXTERN_C double complex PVN_FABI(pvn_fmaz,PVN_FMAZ)(const double complex *const a, const double complex *const b, const double complex *const c);
-PVN_EXTERN_C double complex PVN_FABI(pvn_fmmaz,PVN_FMMAZ)(const double complex *const a, const double complex *const b, const double complex *const c, const double complex *const d);
+PVN_EXTERN_C PVN_COMPLEX_T(double) PVN_FABI(pvn_mulz,PVN_MULZ)(const PVN_COMPLEX_T(double) *const a, const PVN_COMPLEX_T(double) *const b);
+PVN_EXTERN_C PVN_COMPLEX_T(double) PVN_FABI(pvn_divz,PVN_DIVZ)(const PVN_COMPLEX_T(double) *const a, const PVN_COMPLEX_T(double) *const b);
+PVN_EXTERN_C PVN_COMPLEX_T(double) PVN_FABI(pvn_fmaz,PVN_FMAZ)(const PVN_COMPLEX_T(double) *const a, const PVN_COMPLEX_T(double) *const b, const PVN_COMPLEX_T(double) *const c);
+PVN_EXTERN_C PVN_COMPLEX_T(double) PVN_FABI(pvn_fmmaz,PVN_FMMAZ)(const PVN_COMPLEX_T(double) *const a, const PVN_COMPLEX_T(double) *const b, const PVN_COMPLEX_T(double) *const c, const PVN_COMPLEX_T(double) *const d);
 
-PVN_EXTERN_C long double complex PVN_FABI(pvn_mulw,PVN_MULW)(const long double complex *const a, const long double complex *const b);
-PVN_EXTERN_C long double complex PVN_FABI(pvn_divw,PVN_DIVW)(const long double complex *const a, const long double complex *const b);
-PVN_EXTERN_C long double complex PVN_FABI(pvn_fmaw,PVN_FMAW)(const long double complex *const a, const long double complex *const b, const long double complex *const c);
-PVN_EXTERN_C long double complex PVN_FABI(pvn_fmmaw,PVN_FMMAW)(const long double complex *const a, const long double complex *const b, const long double complex *const c, const long double complex *const d);
+PVN_EXTERN_C PVN_COMPLEX_T(long double) PVN_FABI(pvn_mulw,PVN_MULW)(const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b);
+PVN_EXTERN_C PVN_COMPLEX_T(long double) PVN_FABI(pvn_divw,PVN_DIVW)(const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b);
+PVN_EXTERN_C PVN_COMPLEX_T(long double) PVN_FABI(pvn_fmaw,PVN_FMAW)(const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b, const PVN_COMPLEX_T(long double) *const c);
+PVN_EXTERN_C PVN_COMPLEX_T(long double) PVN_FABI(pvn_fmmaw,PVN_FMMAW)(const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b, const PVN_COMPLEX_T(long double) *const c, const PVN_COMPLEX_T(long double) *const d);
 #ifdef PVN_QUADMATH
-PVN_EXTERN_C _Float128 complex PVN_FABI(pvn_muly,PVN_MULY)(const _Float128 complex *const a, const _Float128 complex *const b);
-PVN_EXTERN_C _Float128 complex PVN_FABI(pvn_divy,PVN_DIVY)(const _Float128 complex *const a, const _Float128 complex *const b);
-PVN_EXTERN_C _Float128 complex PVN_FABI(pvn_fmay,PVN_FMAY)(const _Float128 complex *const a, const _Float128 complex *const b, const _Float128 complex *const c);
-PVN_EXTERN_C _Float128 complex PVN_FABI(pvn_fmmay,PVN_FMMAY)(const _Float128 complex *const a, const _Float128 complex *const b, const _Float128 complex *const c, const _Float128 complex *const d);
+PVN_EXTERN_C PVN_COMPLEX_T(_Float128) PVN_FABI(pvn_muly,PVN_MULY)(const PVN_COMPLEX_T(_Float128) *const a, const PVN_COMPLEX_T(_Float128) *const b);
+PVN_EXTERN_C PVN_COMPLEX_T(_Float128) PVN_FABI(pvn_divy,PVN_DIVY)(const PVN_COMPLEX_T(_Float128) *const a, const PVN_COMPLEX_T(_Float128) *const b);
+PVN_EXTERN_C PVN_COMPLEX_T(_Float128) PVN_FABI(pvn_fmay,PVN_FMAY)(const PVN_COMPLEX_T(_Float128) *const a, const PVN_COMPLEX_T(_Float128) *const b, const PVN_COMPLEX_T(_Float128) *const c);
+PVN_EXTERN_C PVN_COMPLEX_T(_Float128) PVN_FABI(pvn_fmmay,PVN_FMMAY)(const PVN_COMPLEX_T(_Float128) *const a, const PVN_COMPLEX_T(_Float128) *const b, const PVN_COMPLEX_T(_Float128) *const c, const PVN_COMPLEX_T(_Float128) *const d);
 #else /* !PVN_QUADMATH */
-PVN_EXTERN_C long double complex PVN_FABI(pvn_muly,PVN_MULY)(const long double complex *const a, const long double complex *const b);
-PVN_EXTERN_C long double complex PVN_FABI(pvn_divy,PVN_DIVY)(const long double complex *const a, const long double complex *const b);
-PVN_EXTERN_C long double complex PVN_FABI(pvn_fmay,PVN_FMAY)(const long double complex *const a, const long double complex *const b, const long double complex *const c);
-PVN_EXTERN_C long double complex PVN_FABI(pvn_fmmay,PVN_FMMAY)(const long double complex *const a, const long double complex *const b, const long double complex *const c, const long double complex *const d);
+PVN_EXTERN_C PVN_COMPLEX_T(long double) PVN_FABI(pvn_muly,PVN_MULY)(const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b);
+PVN_EXTERN_C PVN_COMPLEX_T(long double) PVN_FABI(pvn_divy,PVN_DIVY)(const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b);
+PVN_EXTERN_C PVN_COMPLEX_T(long double) PVN_FABI(pvn_fmay,PVN_FMAY)(const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b, const PVN_COMPLEX_T(long double) *const c);
+PVN_EXTERN_C PVN_COMPLEX_T(long double) PVN_FABI(pvn_fmmay,PVN_FMMAY)(const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b, const PVN_COMPLEX_T(long double) *const c, const PVN_COMPLEX_T(long double) *const d);
 #endif /* ?PVN_QUADMATH */
 #else /* ifx */
-PVN_EXTERN_C void PVN_FABI(pvn_mulc,PVN_MULC)(float complex *const c, const float complex *const a, const float complex *const b);
-PVN_EXTERN_C void PVN_FABI(pvn_divc,PVN_DIVC)(float complex *const c, const float complex *const a, const float complex *const b);
-PVN_EXTERN_C void PVN_FABI(pvn_fmac,PVN_FMAC)(float complex *const d, const float complex *const a, const float complex *const b, const float complex *const c);
-PVN_EXTERN_C void PVN_FABI(pvn_fmmac,PVN_FMMAC)(float complex *const e, const float complex *const a, const float complex *const b, const float complex *const c, const float complex *const d);
+PVN_EXTERN_C void PVN_FABI(pvn_mulc,PVN_MULC)(PVN_COMPLEX_T(float) *const c, const PVN_COMPLEX_T(float) *const a, const PVN_COMPLEX_T(float) *const b);
+PVN_EXTERN_C void PVN_FABI(pvn_divc,PVN_DIVC)(PVN_COMPLEX_T(float) *const c, const PVN_COMPLEX_T(float) *const a, const PVN_COMPLEX_T(float) *const b);
+PVN_EXTERN_C void PVN_FABI(pvn_fmac,PVN_FMAC)(PVN_COMPLEX_T(float) *const d, const PVN_COMPLEX_T(float) *const a, const PVN_COMPLEX_T(float) *const b, const PVN_COMPLEX_T(float) *const c);
+PVN_EXTERN_C void PVN_FABI(pvn_fmmac,PVN_FMMAC)(PVN_COMPLEX_T(float) *const e, const PVN_COMPLEX_T(float) *const a, const PVN_COMPLEX_T(float) *const b, const PVN_COMPLEX_T(float) *const c, const PVN_COMPLEX_T(float) *const d);
 
-PVN_EXTERN_C void PVN_FABI(pvn_mulz,PVN_MULZ)(double complex *const c, const double complex *const a, const double complex *const b);
-PVN_EXTERN_C void PVN_FABI(pvn_divz,PVN_DIVZ)(double complex *const c, const double complex *const a, const double complex *const b);
-PVN_EXTERN_C void PVN_FABI(pvn_fmaz,PVN_FMAZ)(double complex *const d, const double complex *const a, const double complex *const b, const double complex *const c);
-PVN_EXTERN_C void PVN_FABI(pvn_fmmaz,PVN_FMMAZ)(double complex *const e, const double complex *const a, const double complex *const b, const double complex *const c, const double complex *const d);
+PVN_EXTERN_C void PVN_FABI(pvn_mulz,PVN_MULZ)(PVN_COMPLEX_T(double) *const c, const PVN_COMPLEX_T(double) *const a, const PVN_COMPLEX_T(double) *const b);
+PVN_EXTERN_C void PVN_FABI(pvn_divz,PVN_DIVZ)(PVN_COMPLEX_T(double) *const c, const PVN_COMPLEX_T(double) *const a, const PVN_COMPLEX_T(double) *const b);
+PVN_EXTERN_C void PVN_FABI(pvn_fmaz,PVN_FMAZ)(PVN_COMPLEX_T(double) *const d, const PVN_COMPLEX_T(double) *const a, const PVN_COMPLEX_T(double) *const b, const PVN_COMPLEX_T(double) *const c);
+PVN_EXTERN_C void PVN_FABI(pvn_fmmaz,PVN_FMMAZ)(PVN_COMPLEX_T(double) *const e, const PVN_COMPLEX_T(double) *const a, const PVN_COMPLEX_T(double) *const b, const PVN_COMPLEX_T(double) *const c, const PVN_COMPLEX_T(double) *const d);
 
-PVN_EXTERN_C void PVN_FABI(pvn_mulw,PVN_MULW)(long double complex *const c, const long double complex *const a, const long double complex *const b);
-PVN_EXTERN_C void PVN_FABI(pvn_divw,PVN_DIVW)(long double complex *const c, const long double complex *const a, const long double complex *const b);
-PVN_EXTERN_C void PVN_FABI(pvn_fmaw,PVN_FMAW)(long double complex *const d, const long double complex *const a, const long double complex *const b, const long double complex *const c);
-PVN_EXTERN_C void PVN_FABI(pvn_fmmaw,PVN_FMMAW)(long double complex *const e, const long double complex *const a, const long double complex *const b, const long double complex *const c, const long double complex *const d);
+PVN_EXTERN_C void PVN_FABI(pvn_mulw,PVN_MULW)(PVN_COMPLEX_T(long double) *const c, const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b);
+PVN_EXTERN_C void PVN_FABI(pvn_divw,PVN_DIVW)(PVN_COMPLEX_T(long double) *const c, const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b);
+PVN_EXTERN_C void PVN_FABI(pvn_fmaw,PVN_FMAW)(PVN_COMPLEX_T(long double) *const d, const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b, const PVN_COMPLEX_T(long double) *const c);
+PVN_EXTERN_C void PVN_FABI(pvn_fmmaw,PVN_FMMAW)(PVN_COMPLEX_T(long double) *const e, const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b, const PVN_COMPLEX_T(long double) *const c, const PVN_COMPLEX_T(long double) *const d);
 #ifdef PVN_QUADMATH
-PVN_EXTERN_C void PVN_FABI(pvn_muly,PVN_MULY)(_Float128 complex *const c, const _Float128 complex *const a, const _Float128 complex *const b);
-PVN_EXTERN_C void PVN_FABI(pvn_divy,PVN_DIVY)(_Float128 complex *const c, const _Float128 complex *const a, const _Float128 complex *const b);
-PVN_EXTERN_C void PVN_FABI(pvn_fmay,PVN_FMAY)(_Float128 complex *const d, const _Float128 complex *const a, const _Float128 complex *const b, const _Float128 complex *const c);
-PVN_EXTERN_C void PVN_FABI(pvn_fmmay,PVN_FMMAY)(_Float128 complex *const e, const _Float128 complex *const a, const _Float128 complex *const b, const _Float128 complex *const c, const _Float128 complex *const d);
+PVN_EXTERN_C void PVN_FABI(pvn_muly,PVN_MULY)(PVN_COMPLEX_T(_Float128) *const c, const PVN_COMPLEX_T(_Float128) *const a, const PVN_COMPLEX_T(_Float128) *const b);
+PVN_EXTERN_C void PVN_FABI(pvn_divy,PVN_DIVY)(PVN_COMPLEX_T(_Float128) *const c, const PVN_COMPLEX_T(_Float128) *const a, const PVN_COMPLEX_T(_Float128) *const b);
+PVN_EXTERN_C void PVN_FABI(pvn_fmay,PVN_FMAY)(PVN_COMPLEX_T(_Float128) *const d, const PVN_COMPLEX_T(_Float128) *const a, const PVN_COMPLEX_T(_Float128) *const b, const PVN_COMPLEX_T(_Float128) *const c);
+PVN_EXTERN_C void PVN_FABI(pvn_fmmay,PVN_FMMAY)(PVN_COMPLEX_T(_Float128) *const e, const PVN_COMPLEX_T(_Float128) *const a, const PVN_COMPLEX_T(_Float128) *const b, const PVN_COMPLEX_T(_Float128) *const c, const PVN_COMPLEX_T(_Float128) *const d);
 #else /* !PVN_QUADMATH */
-PVN_EXTERN_C void PVN_FABI(pvn_muly,PVN_MULY)(long double complex *const c, const long double complex *const a, const long double complex *const b);
-PVN_EXTERN_C void PVN_FABI(pvn_divy,PVN_DIVY)(long double complex *const c, const long double complex *const a, const long double complex *const b);
-PVN_EXTERN_C void PVN_FABI(pvn_fmay,PVN_FMAY)(long double complex *const d, const long double complex *const a, const long double complex *const b, const long double complex *const c);
-PVN_EXTERN_C void PVN_FABI(pvn_fmmay,PVN_FMMAY)(long double complex *const e, const long double complex *const a, const long double complex *const b, const long double complex *const c, const long double complex *const d);
+PVN_EXTERN_C void PVN_FABI(pvn_muly,PVN_MULY)(PVN_COMPLEX_T(long double) *const c, const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b);
+PVN_EXTERN_C void PVN_FABI(pvn_divy,PVN_DIVY)(PVN_COMPLEX_T(long double) *const c, const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b);
+PVN_EXTERN_C void PVN_FABI(pvn_fmay,PVN_FMAY)(PVN_COMPLEX_T(long double) *const d, const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b, const PVN_COMPLEX_T(long double) *const c);
+PVN_EXTERN_C void PVN_FABI(pvn_fmmay,PVN_FMMAY)(PVN_COMPLEX_T(long double) *const e, const PVN_COMPLEX_T(long double) *const a, const PVN_COMPLEX_T(long double) *const b, const PVN_COMPLEX_T(long double) *const c, const PVN_COMPLEX_T(long double) *const d);
 #endif /* ?PVN_QUADMATH */
 #endif /* ?ifx */
 #endif /* !PVN_CMA_H */

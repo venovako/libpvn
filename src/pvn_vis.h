@@ -33,9 +33,9 @@ typedef struct {
   int fdB;
 } pvn_rvis_ctx_l;
 
-typedef int (*pvn_cop_f)(const unsigned m, const unsigned n, const float complex *const A, const size_t ldA, float *const B, const size_t ldB, float *const C, const size_t ldC, float *const minB, float *const maxB, float *const minC, float *const maxC);
-typedef int (*pvn_cop)(const unsigned m, const unsigned n, const double complex *const A, const size_t ldA, double *const B, const size_t ldB, double *const C, const size_t ldC, double *const minB, double *const maxB, double *const minC, double *const maxC);
-typedef int (*pvn_cop_l)(const unsigned m, const unsigned n, const long double complex *const A, const size_t ldA, long double *const B, const size_t ldB, long double *const C, const size_t ldC, long double *const minB, long double *const maxB, long double *const minC, long double *const maxC);
+typedef int (*pvn_cop_f)(const unsigned m, const unsigned n, const PVN_COMPLEX_T(float) *const A, const size_t ldA, float *const B, const size_t ldB, float *const C, const size_t ldC, float *const minB, float *const maxB, float *const minC, float *const maxC);
+typedef int (*pvn_cop)(const unsigned m, const unsigned n, const PVN_COMPLEX_T(double) *const A, const size_t ldA, double *const B, const size_t ldB, double *const C, const size_t ldC, double *const minB, double *const maxB, double *const minC, double *const maxC);
+typedef int (*pvn_cop_l)(const unsigned m, const unsigned n, const PVN_COMPLEX_T(long double) *const A, const size_t ldA, long double *const B, const size_t ldB, long double *const C, const size_t ldC, long double *const minB, long double *const maxB, long double *const minC, long double *const maxC);
 
 typedef struct {
   float minB, maxB, minC, maxC;
@@ -97,13 +97,13 @@ PVN_EXTERN_C int pvn_cvis_start_l(pvn_cvis_ctx_l *const ctx, const unsigned m, c
 PVN_EXTERN_C pvn_cvis_ctx_l* PVN_FABI(pvn_cvis_start_l,PVN_CVIS_START_L)(const unsigned *const m, const unsigned *const n, const unsigned *const fop, const char *const fnB, const char *const fnC, const PVN_STRLENF lfnB, const PVN_STRLENF lfnC);
 #endif /* !_WIN32 || _DLL */
 
-PVN_EXTERN_C int pvn_cvis_frame_f(pvn_cvis_ctx_f *const ctx, const float complex *const A, const size_t ldA);
-PVN_EXTERN_C int PVN_FABI(pvn_cvis_frame_f,PVN_CVIS_FRAME_F)(pvn_cvis_ctx_f *const *const ctx, const float complex *const A, const size_t *const ldA);
-PVN_EXTERN_C int pvn_cvis_frame(pvn_cvis_ctx *const ctx, const double complex *const A, const size_t ldA);
-PVN_EXTERN_C int PVN_FABI(pvn_cvis_frame,PVN_CVIS_FRAME)(pvn_cvis_ctx *const *const ctx, const double complex *const A, const size_t *const ldA);
+PVN_EXTERN_C int pvn_cvis_frame_f(pvn_cvis_ctx_f *const ctx, const PVN_COMPLEX_T(float) *const A, const size_t ldA);
+PVN_EXTERN_C int PVN_FABI(pvn_cvis_frame_f,PVN_CVIS_FRAME_F)(pvn_cvis_ctx_f *const *const ctx, const PVN_COMPLEX_T(float) *const A, const size_t *const ldA);
+PVN_EXTERN_C int pvn_cvis_frame(pvn_cvis_ctx *const ctx, const PVN_COMPLEX_T(double) *const A, const size_t ldA);
+PVN_EXTERN_C int PVN_FABI(pvn_cvis_frame,PVN_CVIS_FRAME)(pvn_cvis_ctx *const *const ctx, const PVN_COMPLEX_T(double) *const A, const size_t *const ldA);
 #if (!defined(_WIN32) || defined(_DLL))
-PVN_EXTERN_C int pvn_cvis_frame_l(pvn_cvis_ctx_l *const ctx, const long double complex *const A, const size_t ldA);
-PVN_EXTERN_C int PVN_FABI(pvn_cvis_frame_l,PVN_CVIS_FRAME_L)(pvn_cvis_ctx_l *const *const ctx, const long double complex *const A, const size_t *const ldA);
+PVN_EXTERN_C int pvn_cvis_frame_l(pvn_cvis_ctx_l *const ctx, const PVN_COMPLEX_T(long double) *const A, const size_t ldA);
+PVN_EXTERN_C int PVN_FABI(pvn_cvis_frame_l,PVN_CVIS_FRAME_L)(pvn_cvis_ctx_l *const *const ctx, const PVN_COMPLEX_T(long double) *const A, const size_t *const ldA);
 #endif /* !_WIN32 || _DLL */
 
 PVN_EXTERN_C int pvn_cvis_stop_f(pvn_cvis_ctx_f *const ctx, const unsigned sx, const unsigned sy, const unsigned bppB, const char *const bnB, const unsigned bppC, const char *const bnC);
@@ -131,19 +131,19 @@ PVN_EXTERN_C int pvn_rop_logabsf(const unsigned m, const unsigned n, const float
 PVN_EXTERN_C int pvn_rop_logabs(const unsigned m, const unsigned n, const double *const A, const size_t ldA, double *const B, const size_t ldB, double *const minB, double *const maxB);
 PVN_EXTERN_C int pvn_rop_logabsl(const unsigned m, const unsigned n, const long double *const A, const size_t ldA, long double *const B, const size_t ldB, long double *const minB, long double *const maxB);
 
-PVN_EXTERN_C int pvn_cop_idf(const unsigned m, const unsigned n, const float complex *const A, const size_t ldA, float *const B, const size_t ldB, float *const C, const size_t ldC, float *const minB, float *const maxB, float *const minC, float *const maxC);
-PVN_EXTERN_C int pvn_cop_id(const unsigned m, const unsigned n, const double complex *const A, const size_t ldA, double *const B, const size_t ldB, double *const C, const size_t ldC, double *const minB, double *const maxB, double *const minC, double *const maxC);
-PVN_EXTERN_C int pvn_cop_idl(const unsigned m, const unsigned n, const long double complex *const A, const size_t ldA, long double *const B, const size_t ldB, long double *const C, const size_t ldC, long double *const minB, long double *const maxB, long double *const minC, long double *const maxC);
+PVN_EXTERN_C int pvn_cop_idf(const unsigned m, const unsigned n, const PVN_COMPLEX_T(float) *const A, const size_t ldA, float *const B, const size_t ldB, float *const C, const size_t ldC, float *const minB, float *const maxB, float *const minC, float *const maxC);
+PVN_EXTERN_C int pvn_cop_id(const unsigned m, const unsigned n, const PVN_COMPLEX_T(double) *const A, const size_t ldA, double *const B, const size_t ldB, double *const C, const size_t ldC, double *const minB, double *const maxB, double *const minC, double *const maxC);
+PVN_EXTERN_C int pvn_cop_idl(const unsigned m, const unsigned n, const PVN_COMPLEX_T(long double) *const A, const size_t ldA, long double *const B, const size_t ldB, long double *const C, const size_t ldC, long double *const minB, long double *const maxB, long double *const minC, long double *const maxC);
 
-PVN_EXTERN_C int pvn_cop_absf(const unsigned m, const unsigned n, const float complex *const A, const size_t ldA, float *const B, const size_t ldB, float *const C, const size_t ldC, float *const minB, float *const maxB, float *const minC, float *const maxC);
-PVN_EXTERN_C int pvn_cop_abs(const unsigned m, const unsigned n, const double complex *const A, const size_t ldA, double *const B, const size_t ldB, double *const C, const size_t ldC, double *const minB, double *const maxB, double *const minC, double *const maxC);
-PVN_EXTERN_C int pvn_cop_absl(const unsigned m, const unsigned n, const long double complex *const A, const size_t ldA, long double *const B, const size_t ldB, long double *const C, const size_t ldC, long double *const minB, long double *const maxB, long double *const minC, long double *const maxC);
+PVN_EXTERN_C int pvn_cop_absf(const unsigned m, const unsigned n, const PVN_COMPLEX_T(float) *const A, const size_t ldA, float *const B, const size_t ldB, float *const C, const size_t ldC, float *const minB, float *const maxB, float *const minC, float *const maxC);
+PVN_EXTERN_C int pvn_cop_abs(const unsigned m, const unsigned n, const PVN_COMPLEX_T(double) *const A, const size_t ldA, double *const B, const size_t ldB, double *const C, const size_t ldC, double *const minB, double *const maxB, double *const minC, double *const maxC);
+PVN_EXTERN_C int pvn_cop_absl(const unsigned m, const unsigned n, const PVN_COMPLEX_T(long double) *const A, const size_t ldA, long double *const B, const size_t ldB, long double *const C, const size_t ldC, long double *const minB, long double *const maxB, long double *const minC, long double *const maxC);
 
-PVN_EXTERN_C int pvn_cop_lgabsf(const unsigned m, const unsigned n, const float complex *const A, const size_t ldA, float *const B, const size_t ldB, float *const C, const size_t ldC, float *const minB, float *const maxB, float *const minC, float *const maxC);
-PVN_EXTERN_C int pvn_cop_lgabs(const unsigned m, const unsigned n, const double complex *const A, const size_t ldA, double *const B, const size_t ldB, double *const C, const size_t ldC, double *const minB, double *const maxB, double *const minC, double *const maxC);
-PVN_EXTERN_C int pvn_cop_lgabsl(const unsigned m, const unsigned n, const long double complex *const A, const size_t ldA, long double *const B, const size_t ldB, long double *const C, const size_t ldC, long double *const minB, long double *const maxB, long double *const minC, long double *const maxC);
+PVN_EXTERN_C int pvn_cop_lgabsf(const unsigned m, const unsigned n, const PVN_COMPLEX_T(float) *const A, const size_t ldA, float *const B, const size_t ldB, float *const C, const size_t ldC, float *const minB, float *const maxB, float *const minC, float *const maxC);
+PVN_EXTERN_C int pvn_cop_lgabs(const unsigned m, const unsigned n, const PVN_COMPLEX_T(double) *const A, const size_t ldA, double *const B, const size_t ldB, double *const C, const size_t ldC, double *const minB, double *const maxB, double *const minC, double *const maxC);
+PVN_EXTERN_C int pvn_cop_lgabsl(const unsigned m, const unsigned n, const PVN_COMPLEX_T(long double) *const A, const size_t ldA, long double *const B, const size_t ldB, long double *const C, const size_t ldC, long double *const minB, long double *const maxB, long double *const minC, long double *const maxC);
 
-PVN_EXTERN_C int pvn_cop_logabsf(const unsigned m, const unsigned n, const float complex *const A, const size_t ldA, float *const B, const size_t ldB, float *const C, const size_t ldC, float *const minB, float *const maxB, float *const minC, float *const maxC);
-PVN_EXTERN_C int pvn_cop_logabs(const unsigned m, const unsigned n, const double complex *const A, const size_t ldA, double *const B, const size_t ldB, double *const C, const size_t ldC, double *const minB, double *const maxB, double *const minC, double *const maxC);
-PVN_EXTERN_C int pvn_cop_logabsl(const unsigned m, const unsigned n, const long double complex *const A, const size_t ldA, long double *const B, const size_t ldB, long double *const C, const size_t ldC, long double *const minB, long double *const maxB, long double *const minC, long double *const maxC);
+PVN_EXTERN_C int pvn_cop_logabsf(const unsigned m, const unsigned n, const PVN_COMPLEX_T(float) *const A, const size_t ldA, float *const B, const size_t ldB, float *const C, const size_t ldC, float *const minB, float *const maxB, float *const minC, float *const maxC);
+PVN_EXTERN_C int pvn_cop_logabs(const unsigned m, const unsigned n, const PVN_COMPLEX_T(double) *const A, const size_t ldA, double *const B, const size_t ldB, double *const C, const size_t ldC, double *const minB, double *const maxB, double *const minC, double *const maxC);
+PVN_EXTERN_C int pvn_cop_logabsl(const unsigned m, const unsigned n, const PVN_COMPLEX_T(long double) *const A, const size_t ldA, long double *const B, const size_t ldB, long double *const C, const size_t ldC, long double *const minB, long double *const maxB, long double *const minC, long double *const maxC);
 #endif /* !PVN_VIS_H */

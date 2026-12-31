@@ -423,13 +423,19 @@ PFLAGS += $(subst / , ,$(INCS))
 AFLAGS := -DPVN_CC="\"$(CC)\"" -DPVN_CXX="\"$(CXX)\"" -DPVN_FC="\"$(FC)\"" -DPVN_CPPFLAGS="\"$(PFLAGS)\"" -DPVN_CFLAGS="\"$(CFLAGS)\"" -DPVN_CXXFLAGS="\"$(CXXFLAGS)\"" -DPVN_FCFLAGS="\"$(FCFLAGS)\"" -DPVN_LDFLAGS="\"$(LDFLAGS)\"" -DPVN_LIBS="\"$(LNKX)\""
 
 CCFLAGS=$(CFLAGS) $(PFLAGS)
-CLFLAGS=$(subst PIC,PIE,$(CCFLAGS)) $(AFLAGS)
+CLFLAGS=$(subst PIC,PIE,$(CCFLAGS))
+CXFLAGS=$(subst PIC,PIE,$(CXXFLAGS)) $(PFLAGS)
+FLFLAGS=$(subst PIC,PIE,$(FCFLAGS)) $(PFLAGS)
 
-.PHONY: all help clean
+.PHONY: all ex help clean
 
 all: $(LIBS) $(EXES)
 	./pvn.exe > pvn.mk
 	@echo "BUILT: $(LIBS) $(EXES)"
+
+ex: all ../var/ex_cpp.exe ../var/ex_ftn.exe
+	../var/ex_cpp.exe
+	../var/ex_ftn.exe
 
 help:
 ifeq ($(OS),Linux)
@@ -466,13 +472,13 @@ ifdef STATIC
 	$(CC) $(CLFLAGS) -DPVN_TEST=2 $< -o $@ $(LDFLAGS) $(LNKX)
 
 pvn.exe: pvn.c $(HDRS) libpvn.a $(MKFS)
-	$(CC) $(CLFLAGS) -DPVN_TEST=2 $(NATIVE_MARCH) $< -o $@ $(LDFLAGS) $(LNKX)
+	$(CC) $(CLFLAGS) -DPVN_TEST=2 $(NATIVE_MARCH) $(AFLAGS) $< -o $@ $(LDFLAGS) $(LNKX)
 else # !STATIC
 %.exe : %.c $(HDRS) libpvn.$(DYNAMIC) $(MKFS)
 	$(CC) $(CLFLAGS) -DPVN_TEST=1 $< -o $@ $(LDFLAGS) $(LNKX)
 
 pvn.exe: pvn.c $(HDRS) libpvn.$(DYNAMIC) $(MKFS)
-	$(CC) $(CLFLAGS) -DPVN_TEST=1 $(NATIVE_MARCH) $< -o $@ $(LDFLAGS) $(LNKX)
+	$(CC) $(CLFLAGS) -DPVN_TEST=1 $(NATIVE_MARCH) $(AFLAGS) $< -o $@ $(LDFLAGS) $(LNKX)
 endif # ?STATIC
 
 ../etc/gen_cbar.exe: ../etc/gen_cbar.c $(LIBS) $(MKFS)
@@ -481,9 +487,16 @@ endif # ?STATIC
 ../etc/test_vis.exe: ../etc/test_vis.c $(LIBS) $(MKFS)
 	$(CC) $(CLFLAGS) $< -o $@ $(LDFLAGS) $(LNKX)
 
+../var/ex_cpp.exe: ../var/ex_cpp.cpp $(LIBS) $(MKFS)
+	$(CXX) $(CXFLAGS) $< -o $@ $(LDFLAGS) $(LNKX)
+
+../var/ex_ftn.exe: ../var/ex_ftn.F90 $(LIBS) $(MKFS)
+	$(FC) $(FLFLAGS) $< -o $@ $(LDFLAGS) $(LNKX)
+
 clean:
 	-$(RM) pvn*.exe
 	-$(RM) ../etc/*.exe
+	-$(RM) ../var/*.exe
 	-$(RM) libpvn.so
 	-$(RM) libpvn.dylib
 	-$(RM) libpvn.a

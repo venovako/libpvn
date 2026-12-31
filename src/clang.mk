@@ -50,7 +50,7 @@ FCFLAGS += -fno-omit-frame-pointer
 endif # !VECLEN
 ifneq ($(findstring ibm,$(CC)),ibm)
 CFLAGS += -Wno-overriding-option -Wno-deprecated-octal-literals
-CXXFLAGS += -Wno-overriding-option -Wno-deprecated-octal-literals
+CXXFLAGS += -Wno-overriding-option -Wno-deprecated-octal-literals -Wno-return-type-c-linkage
 endif # !ibm
 ifdef OPENMP
 ifeq ($(OPENMP),cilk)

@@ -85,27 +85,34 @@ static inline long long pvn_time_mono_res()
 }
 
 #if (defined(__x86_64__) && !defined(PVN_NVIDIA_COMPILER))
-static inline unsigned long long pvn_rdtsc_beg(unsigned aux[static restrict 1])
+static inline unsigned long long pvn_rdtsc_beg(unsigned *const aux)
 {
+  PVN_ASSERT(aux);
   _mm_mfence();
   return (unsigned long long)__rdtscp(aux);
 }
 
-static inline unsigned long long pvn_rdtsc_end(unsigned aux[static restrict 1])
+static inline unsigned long long pvn_rdtsc_end(unsigned *const aux)
 {
+  PVN_ASSERT(aux);
   const unsigned long long tsc = (unsigned long long)__rdtscp(aux);
   _mm_lfence();
   return tsc;
 }
 
-static inline void pvn_cpu_get_freq_MHz(unsigned baseF[static restrict 1], unsigned maxF[static restrict 1], unsigned busF[static restrict 1], unsigned res[static restrict 1])
+static inline void pvn_cpu_get_freq_MHz(unsigned *const baseF, unsigned *const maxF, unsigned *const busF, unsigned *const res)
 {
+  PVN_ASSERT(baseF);
+  PVN_ASSERT(maxF);
+  PVN_ASSERT(busF);
+  PVN_ASSERT(res);
   *res = *busF = *maxF = *baseF = 0u;
   *res = (unsigned)__get_cpuid(0x16u, baseF, maxF, busF, res);
 }
 
-static inline unsigned long long pvn_tsc_get_freq_Hz(unsigned long long rem[static restrict 1])
+static inline unsigned long long pvn_tsc_get_freq_Hz(unsigned long long *const rem)
 {
+  PVN_ASSERT(rem);
   unsigned long long hz = 0ull;
   unsigned eax = 0u, ebx = 0u, ecx = 0u, edx = 0u;
   if ((*rem = (unsigned long long)__get_cpuid(0x15u, &eax, &ebx, &ecx, &edx)) && eax && ebx && ecx) {
@@ -145,8 +152,12 @@ static inline unsigned long long pvn_rdtsc_end(unsigned *const aux)
   return (unsigned long long)val;
 }
 
-static inline void pvn_cpu_get_freq_MHz(unsigned baseF[static restrict 1], unsigned maxF[static restrict 1], unsigned busF[static restrict 1], unsigned res[static restrict 1])
+static inline void pvn_cpu_get_freq_MHz(unsigned *const baseF, unsigned *const maxF, unsigned *const busF, unsigned *const res)
 {
+  PVN_ASSERT(baseF);
+  PVN_ASSERT(maxF);
+  PVN_ASSERT(busF);
+  PVN_ASSERT(res);
   *busF = (unsigned)(pvn_atoz(getenv("TSC_FREQ_HZ")) / 1000000u);
   *res = *maxF = *baseF = 0u;
 }
@@ -176,8 +187,12 @@ static inline unsigned long long pvn_rdtsc_end(unsigned *const aux)
   return (unsigned long long)val;
 }
 
-static inline void pvn_cpu_get_freq_MHz(unsigned baseF[static restrict 1], unsigned maxF[static restrict 1], unsigned busF[static restrict 1], unsigned res[static restrict 1])
+static inline void pvn_cpu_get_freq_MHz(unsigned *const baseF, unsigned *const maxF, unsigned *const busF, unsigned *const res)
 {
+  PVN_ASSERT(baseF);
+  PVN_ASSERT(maxF);
+  PVN_ASSERT(busF);
+  PVN_ASSERT(res);
   *busF = (unsigned)(pvn_atoz(getenv("TSC_FREQ_HZ")) / 1000000u);
   *res = *maxF = *baseF = 0u;
 }
@@ -204,8 +219,12 @@ static inline unsigned long long pvn_rdtsc_end(unsigned *const aux)
   return 0ull;
 }
 
-static inline void pvn_cpu_get_freq_MHz(unsigned baseF[static restrict 1], unsigned maxF[static restrict 1], unsigned busF[static restrict 1], unsigned res[static restrict 1])
+static inline void pvn_cpu_get_freq_MHz(unsigned *const baseF, unsigned *const maxF, unsigned *const busF, unsigned *const res)
 {
+  PVN_ASSERT(baseF);
+  PVN_ASSERT(maxF);
+  PVN_ASSERT(busF);
+  PVN_ASSERT(res);
   *busF = (unsigned)(pvn_atoz(getenv("TSC_FREQ_HZ")) / 1000000u);
   *res = *maxF = *baseF = 0u;
 }

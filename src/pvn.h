@@ -104,6 +104,16 @@
 #endif /* ?__cplusplus */
 #endif /* ?PVN_INTEL_COMPILER */
 
+#ifndef PVN_COMPLEX_T
+#ifdef __cplusplus
+#define PVN_COMPLEX_T(T) std::complex<T>
+#else /* !__cplusplus */
+#define PVN_COMPLEX_T(T) T complex
+#endif /* ?__cplusplus */
+#else /* PVN_COMPLEX_T */
+#error PVN_COMPLEX_T already defined
+#endif /* ?PVN_COMPLEX_T */
+
 #ifdef __cplusplus
 #include <cassert>
 #include <cctype>
@@ -183,25 +193,18 @@ typedef void (*sig_t)(int);
 #define PVN_STRLENF size_t
 #endif /* !PVN_STRLENF */
 
-#ifdef PVN_CILK
-PVN_EXTERN_C unsigned PVN_FABI(pvn_cilk_nworkers,PVN_CILK_NWORKERS)();
-#else /* !PVN_CILK */
-#define cilk_for for
-#define cilk_scope
-#define cilk_spawn
-#endif /* ?PVN_CILK */
-
 /* See, e.g,
    https://gcc.gnu.org/onlinedocs/gcc/Attributes.html
    https://clang.llvm.org/docs/AttributeReference.html
+   https://en.cppreference.com/cpp/language/attributes
 */
 #ifndef PVN_NO_PROF
 #ifdef PVN_PROFILE
-#if (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L))
+#if ((defined(__cplusplus) && (__cplusplus >= 201103L)) || (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L)))
 #define PVN_NO_PROF(Q) [[gnu::no_instrument_function]] Q
-#else /* __STDC_VERSION__ < 202311L */
+#else /* old */
 #define PVN_NO_PROF(Q) Q __attribute__((no_instrument_function))
-#endif /* ?__STDC_VERSION__ */
+#endif /* ?new */
 #else /* !PVN_PROFILE */
 #define PVN_NO_PROF(Q) Q
 #endif /* ?PVN_PROFILE */
@@ -210,17 +213,20 @@ PVN_EXTERN_C unsigned PVN_FABI(pvn_cilk_nworkers,PVN_CILK_NWORKERS)();
 #endif /* ?PVN_NO_PROF */
 
 #ifndef PVN_THREAD_LOCAL
-#if (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L))
+#if ((defined(__cplusplus) && (__cplusplus >= 201103L)) || (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L)))
 #define PVN_THREAD_LOCAL thread_local
-#else /* __STDC_VERSION__ < 202311L */
+#else /* old */
 #define PVN_THREAD_LOCAL __thread
-#endif /* ?__STDC_VERSION__ */
+#endif /* ?new */
 #else /* PVN_THREAD_LOCAL */
 #error PVN_THREAD_LOCAL already defined
 #endif /* ?PVN_THREAD_LOCAL */
 
 #ifndef PVN_ASSERT
 #ifdef NDEBUG
+#if (defined(__cplusplus) && (__cplusplus >= 202302L))
+#define PVN_ASSERT(cond) [[assume(cond)]]
+#else /* !__cplusplus */
 #if defined(PVN_INTEL_COMPILER)
 #define PVN_ASSERT(cond) __assume(cond)
 #elif defined(PVN_GNU_COMPILER)
@@ -234,6 +240,7 @@ PVN_EXTERN_C unsigned PVN_FABI(pvn_cilk_nworkers,PVN_CILK_NWORKERS)();
 #else /* unsupported compiler */
 #define PVN_ASSERT(cond) assert(cond)
 #endif /* ?compiler */
+#endif /* ?__cplusplus */
 #else /* !NDEBUG */
 #define PVN_ASSERT(cond) assert(cond)
 #endif /* ?NDEBUG */
@@ -408,6 +415,18 @@ EXTERN_C _Float128 strtoflt128 (const char *s, char **sp);
 #ifdef __PPC__
 #include <sys/platform/ppc.h>
 #endif /* __PPC__ */
+
+#ifdef PVN_CILK
+PVN_EXTERN_C unsigned PVN_FABI(pvn_cilk_nworkers,PVN_CILK_NWORKERS)();
+#else /* !PVN_CILK */
+#define cilk_for for
+#define cilk_scope
+#define cilk_spawn
+#endif /* ?PVN_CILK */
+
+#if (defined(__cplusplus) && (__cplusplus >= 201703L))
+#define register
+#endif /* no register keyword in C++17+ */
 
 #include "pvn_aux.h"
 #include "pvn_bio.h"
