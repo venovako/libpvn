@@ -105,11 +105,11 @@
 #endif /* ?PVN_INTEL_COMPILER */
 
 #ifndef PVN_COMPLEX_T
-#ifdef __cplusplus
+#if (defined(__cplusplus) && !defined(__MATHIMF_H_INCLUDED))
 #define PVN_COMPLEX_T(T) std::complex<T>
-#else /* !__cplusplus */
+#else /* !__cplusplus || __MATHIMF_H_INCLUDED */
 #define PVN_COMPLEX_T(T) T complex
-#endif /* ?__cplusplus */
+#endif /* ?(__cplusplus && !__MATHIMF_H_INCLUDED) */
 #else /* PVN_COMPLEX_T */
 #error PVN_COMPLEX_T already defined
 #endif /* ?PVN_COMPLEX_T */
